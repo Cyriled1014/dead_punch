@@ -1,0 +1,22 @@
+{
+  "name": "Dead Punch",
+  "short_name": "Dead Punch",
+  "description": "Fight zombie inmates with your real fists. Dead Punch follows your jabs, hooks, uppercuts and blocks through your webcam or phone camera. Free, no download, no sign-up.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101c26",
+  "theme_color": "#101c26",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

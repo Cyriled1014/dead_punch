@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dead Punch: free webcam boxing game in your browser</title>
+<meta name="description" content="Fight zombie inmates with your real fists. Dead Punch follows your jabs, hooks, uppercuts and blocks through your webcam or phone camera. Free, no download, no sign-up.">
+<link rel="canonical" href="https://cyriled1014.github.io/dead_punch/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c26">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dead Punch">
+<meta property="og:title" content="Dead Punch: free webcam boxing game in your browser">
+<meta property="og:description" content="Fight zombie inmates with your real fists. Dead Punch follows your jabs, hooks, uppercuts and blocks through your webcam or phone camera. Free, no download, no sign-up.">
+<meta property="og:url" content="https://cyriled1014.github.io/dead_punch/">
+<meta property="og:image" content="https://cyriled1014.github.io/dead_punch/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zombie inmates with raised fists in a prison cell block, and the name Dead Punch">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Dead Punch", "url": "https://cyriled1014.github.io/dead_punch/", "image": "https://cyriled1014.github.io/dead_punch/share.jpg", "description": "Fight zombie inmates with your real fists. Dead Punch follows your jabs, hooks, uppercuts and blocks through your webcam or phone camera. Free, no download, no sign-up.", "genre": ["Boxing", "Action", "Fitness"], "playMode": "SinglePlayer", "gamePlatform": ["Web browser", "Android", "iOS"], "operatingSystem": "Any", "applicationCategory": "Game", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
+@font-face{font-family:"Bowlby One";font-weight:400;font-display:swap;src:url(fonts/bowlby-one.woff2) format('woff2')}
+:root{--plum:#101c26;--cream:#fff1cf;--sun:#ffd27a;--blood:#d9343a;--moss:#b9d15a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--cream);font:500 17px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
+h1,h2,.big{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,8vw,92px);text-shadow:0 5px 0 var(--plum)}
+h2{font-size:clamp(24px,3.4vw,38px)}
+p{margin:0}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,select{font:700 17px/1.2 Barlow,system-ui,sans-serif;min-height:46px;border-radius:6px;border:0;padding:10px 20px;cursor:pointer}
+button{background:var(--cream);color:var(--plum)}
+button.go{background:var(--blood);color:#fff}
+button.go:hover{background:#ee4a4b}button:hover{background:#fff}
+button.quiet{background:none;color:var(--cream);text-decoration:underline;text-underline-offset:4px;padding-inline:10px}
+button.quiet:hover{color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+select{background:var(--cream);color:var(--plum);font-size:16px}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:24px clamp(20px,6vw,90px);overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+a{color:var(--sun)}
+#title{align-items:flex-start}
+#title h1{max-width:6ch}
+#title p{max-width:min(30em,46vw);font-size:clamp(17px,1.6vw,21px);text-shadow:0 1px 3px var(--plum)}
+#title .small,#msg{font-size:15px}
+#msg{background:var(--plum);padding:10px 14px;border-radius:6px;max-width:40em;text-shadow:none!important}
+#load{width:min(420px,100%);height:14px;background:var(--plum);border-radius:7px;overflow:hidden}
+#load i{display:block;height:100%;width:0;background:var(--sun)}
+#hud{position:fixed;inset:0;pointer-events:none}
+#hud>*{position:absolute}
+#hearts{left:20px;top:16px;font-size:30px;letter-spacing:3px;color:var(--blood);text-shadow:0 2px 0 var(--plum);line-height:1}
+#score{left:50%;top:12px;transform:translateX(-50%);font-size:34px;text-shadow:0 3px 0 var(--plum)}
+#wave{right:84px;top:18px;font-weight:700;font-size:20px;text-shadow:0 2px 0 var(--plum)}
+#gear{position:fixed;right:16px;top:12px;padding:8px;width:46px;height:46px;display:grid;place-items:center;background:var(--plum);color:var(--cream)}
+#call{left:50%;top:9%;transform:translateX(-50%);font-size:clamp(30px,5.4vw,68px);text-align:center;-webkit-text-stroke:6px var(--plum);paint-order:stroke fill;text-shadow:0 5px 0 var(--plum);width:94%}
+#call.alarm{color:#fff;-webkit-text-stroke:8px var(--blood);paint-order:stroke fill}
+#combo{right:20px;top:64px;font-size:20px;text-align:right;text-shadow:0 2px 0 var(--plum)}#combo b{font-size:44px;color:var(--sun);font-weight:400}
+#hint{left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);padding:8px 16px;border-radius:6px;font-weight:700;text-align:center;max-width:min(46%,520px)}
+#cambox{position:fixed;left:16px;bottom:16px;width:clamp(130px,17vw,230px)}
+#cam{display:block;width:100%;border-radius:8px;border:3px solid var(--cream);background:#000}
+#camsay{font-weight:700;font-size:15px;margin-top:4px;text-shadow:0 1px 3px #000}
+body.setup #cambox{left:clamp(16px,4vw,60px);top:50%;bottom:auto;transform:translateY(-50%);width:min(54vw,calc((100vh - 130px)*1.33))}
+#setup{left:auto;width:41vw;padding:70px clamp(16px,3vw,44px) 24px 0;justify-content:center}
+#steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#note{min-height:3em;font-weight:700;text-shadow:0 1px 3px var(--plum)}
+#steps li{padding:9px 14px;border-radius:6px;background:#101c26b8;opacity:.62}
+#steps li b{display:block;font-size:19px}
+#steps li.now{opacity:1;background:var(--cream);color:var(--plum)}
+#steps li.done{opacity:1;background:var(--moss);color:var(--plum)}
+#steps li:not(.now) span{display:none}
+#steps li.done b::after{content:" \2713"}
+#panel,#over{background:#101c26d9;align-items:center;text-align:center}
+#panel .set{display:grid;grid-template-columns:auto minmax(0,220px);gap:14px 20px;align-items:center;text-align:left}
+#panel input[type=range]{width:100%;height:44px;accent-color:var(--blood)}
+#stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px}
+#stats b{display:block;font:400 34px/1.1 "Bowlby One",Impact,sans-serif;color:var(--sun)}
+@media(max-width:760px){#hearts{font-size:20px}#score{font-size:26px}#title p{max-width:34em}body.setup #cambox{top:70px;transform:none;left:16px;width:min(calc(100vw - 32px),46vh)}#setup{width:100%;justify-content:flex-end;padding:16px}#wave{top:56px;right:20px}#hint{bottom:auto;top:96px;max-width:80%}#steps li:not(.now){display:none}}
+#faces{display:grid;gap:8px;text-shadow:0 1px 3px var(--plum)}
+#facesay{font-size:15px;max-width:min(30em,46vw)}
+.slot{width:62px;height:77px;padding:0;border-radius:50%;overflow:hidden;border:3px solid var(--cream);background:#101c26c0;color:var(--cream);font-size:30px;line-height:1}
+.slot:hover{border-color:var(--sun);background:var(--plum);color:#fff}
+.slot canvas{display:block;width:100%;height:100%}
+#crop{border:0;border-radius:10px;background:var(--plum);color:var(--cream);padding:22px;max-width:calc(100vw - 24px);text-align:center}
+#crop::backdrop{background:#101c26c0}
+#crop h2{font-size:28px}
+#cropview{display:block;margin:14px auto;width:min(360px,100%);border-radius:8px;cursor:grab;touch-action:none}
+#crop input{width:min(270px,70%);height:44px;vertical-align:middle;margin-left:10px;accent-color:var(--blood)}
+#crop .row{justify-content:center}
+@media(max-width:760px){#facesay{max-width:34em}}
+@media(max-height:700px){#title{gap:12px}#title h1{font-size:clamp(34px,6vw,64px);max-width:none}}
+#title{background:linear-gradient(90deg,#101c26ee,#101c26b0 42%,#101c2600 66%)}
+@media(max-width:760px){#title{background:#101c26a8}}
+#setup{background:linear-gradient(270deg,#101c26d0,#101c2600)}
+.screen{justify-content:safe center}
+#stage{touch-action:none;-webkit-user-select:none;user-select:none}
+button{touch-action:manipulation}
+#video{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+#shield{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:148px;height:84px;font:400 24px "Bowlby One",Impact,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;border:4px solid var(--plum)}
+#shield:active{background:var(--sun)}
+body.play:has(#shield:not([hidden])) #hint{bottom:122px;max-width:92%;width:max-content}
+@media(max-width:760px){#hint{bottom:215px;max-width:92%;width:max-content}#wave{top:22px;right:76px;font-size:17px}#combo{top:66px}#hearts{letter-spacing:1px;top:22px}#hearts,#score{max-width:40vw}#score{top:54px;left:20px;transform:none;font-size:24px}#call{top:13%}body.setup #cambox{max-height:none}#stats{gap:10px 22px}#stats b{font-size:26px}}
+@media(max-width:760px) and (orientation:portrait){#cam{max-height:40vh;object-fit:contain;width:auto;max-width:100%}body.setup #cambox{width:auto;max-width:calc(100vw - 32px)}#setup{gap:10px;padding-bottom:24px}#steps li{padding:7px 12px}#steps li:not(.now):not(.done){display:none}}
+@media(max-height:480px){.screen{padding-block:14px;gap:9px}#title p{font-size:15px}#title .small{font-size:13px}#setup{padding-top:14px;gap:8px}#steps{gap:5px}#steps li{padding:5px 12px}#steps li b{font-size:16px}#steps li:not(.now){display:none}body.setup #cambox{width:min(50vw,calc((100vh - 70px)*1.33))}#panel{gap:12px}#stats b{font-size:24px}}
+@media(max-width:760px){#hint,body.play:has(#shield:not([hidden])) #hint{top:auto}}
+@media(max-width:760px),(max-height:480px){#title .row{order:1}#title #load,#title #msg{order:2}#title #faces{order:3}#title .small{order:4}#title #slots{order:0}}
+@media(max-height:480px){#score{left:20px;top:50px;transform:none;font-size:24px}#call{top:16%;font-size:clamp(26px,5vw,40px)}#shield{left:auto;right:18px;bottom:16px;transform:none;width:120px;height:92px}body.play:has(#shield:not([hidden])) #hint,#hint{bottom:14px;font-size:15px;max-width:60%}#hint{padding:6px 12px}}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<section id="title" class="screen">
+  <h1>Dead Punch</h1>
+  <p id="intro">Zombie inmates have taken over the cell block. Let them come close, then throw jabs, hooks and uppercuts. They punch back harder each level, so cross your arms in an X to block.</p>
+  <div id="faces"><b id="faceask">Or fight faces you choose</b><div id="slots" class="row"></div><span id="facesay" role="status">Add up to 4 pictures. They stay in this browser and are never sent anywhere.</span></div>
+  <input id="pick" type="file" accept="image/*" hidden>
+  <div class="row"><button id="play" class="go">Play with webcam</button><button id="mouse">Practise with mouse</button><button id="relearn" class="quiet" hidden>Teach my punches again</button></div>
+  <div id="load" hidden><i></i></div>
+  <p id="msg" role="status" hidden></p>
+  <p class="small" id="stand">Stand about two metres back in good light, with your head, elbows and hips in view and room to swing. Your video stays in this browser and is never recorded or sent.</p>
+  <p class="small"><a href="how-to-play/">How to play and privacy</a></p>
+  <noscript><p>Dead Punch needs JavaScript to run.</p></noscript>
+</section>
+
+<dialog id="crop" aria-label="Fit the face in the oval">
+  <h2>Fit the face</h2>
+  <canvas id="cropview" width="360" height="380" tabindex="0" aria-label="Picture. Drag or use the arrow keys to move it."></canvas>
+  <label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="8" step="0.05">
+  <div class="row"><button id="cropdone" class="go">Done</button><button id="cropnew">Other picture</button><button id="cropgone" class="quiet">Remove</button></div>
+</dialog>
+
+<section id="setup" class="screen" hidden>
+  <ol id="steps">
+    <li><b>Step into view</b><span>Stand back until your head, elbows and hips are in the picture, facing the camera.</span></li>
+    <li><b>Fists up</b><span>Both fists by your chin, elbows down at your ribs. Hold still.</span></li>
+    <li><b>Punch with your left</b><span>Three straight punches at the camera. Pull back to your chin after each. <i id="count-left">0 of 3</i></span></li>
+    <li><b>Punch with your right</b><span>Three more with the other fist. <i id="count-right">0 of 3</i></span></li>
+    <li><b>Block</b><span>Cross your forearms in an X in front of your face. Then lower them.</span></li>
+  </ol>
+  <p id="note" role="status"></p>
+  <div class="row"><button id="skip" class="quiet">Skip this step</button></div>
+</section>
+
+<div id="hud" hidden>
+  <div id="hearts" role="img"></div><div id="score" class="big">0</div><div id="wave"></div><div id="combo" class="big" hidden></div>
+  <div id="call" class="big" role="status"></div><div id="hint" hidden></div>
+</div>
+<button id="shield" hidden>Block</button>
+<div id="cambox" hidden><canvas id="cam" width="480" height="360"></canvas><div id="camsay"></div></div>
+
+<section id="panel" class="screen" hidden>
+  <h2>Paused</h2>
+  <div class="set"><label for="sound">Sound</label><select id="sound"><option value="on">On</option><option value="off">Off</option></select></div>
+  <div class="row"><button id="resume" class="go">Resume</button><button id="recal">Teach my punches again</button><button id="quit" class="quiet">Quit to title</button></div>
+</section>
+<section id="over" class="screen" hidden>
+  <h2 id="overhead">They got you</h2>
+  <div id="stats"></div>
+  <div class="row"><button id="again" class="go">Play again</button><button id="home">Title screen</button></div>
+  <p id="overtip"></p>
+</section>
+<button id="gear" aria-label="Pause and settings" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><rect x="4" y="3" width="5" height="16" rx="1"/><rect x="13" y="3" width="5" height="16" rx="1"/></svg></button>
+<video id="video" playsinline muted aria-hidden="true" tabindex="-1"></video>
+
+<script type="module">
+// ---------- helpers ----------
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('deadpunch.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('deadpunch.' + k, JSON.stringify(v)); } catch {} },
+};
+const settings = { sound: 'on', ...store.get('settings', {}) };
+
+// ---------- sound (all synthesised) ----------
+let ac;
+function audio() {
+  if (!ac) try { ac = new AudioContext(); } catch {}
+  ac?.resume?.().catch(() => {});
+}
+function noise(dur, freq, vol, type = 'lowpass', when = 0) {
+  if (!ac || settings.sound === 'off') return;
+  const n = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = buf; f.type = type; f.frequency.value = freq; g.gain.value = vol;
+  s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + when);
+}
+function tone(f0, f1, dur, vol, type = 'sawtooth', when = 0) {
+  if (!ac || settings.sound === 'off') return;
+  const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur);
+}
+const sfx = {
+  whoosh() { noise(.14, 900, .22, 'bandpass'); },
+  hit() { noise(.09, 700, .8); tone(150, 60, .1, .5, 'sine'); },
+  heavy() { noise(.16, 500, 1); tone(120, 38, .22, .8, 'sine'); tone(420, 110, .1, .15, 'triangle', .02); },
+  combo(n) { tone(330 + n * 70, 500 + n * 110, .16, .2, 'triangle'); },
+  ding() { tone(880, 880, .25, .2, 'triangle'); },
+  groan() { const f = rand(70, 110); tone(f, f * .7, .8, .1); },
+  warn() { tone(420, 840, .16, .22, 'square'); tone(420, 840, .16, .22, 'square', .2); },
+  hurt() { tone(220, 60, .4, .4); noise(.25, 400, .7); },
+  block() { noise(.12, 900, .8, 'bandpass'); tone(180, 90, .18, .5, 'square'); tone(620, 310, .12, .15, 'triangle'); },
+  drink() { [0, .1, .2].forEach((w, i) => tone(300 + i * 90, 520 + i * 120, .09, .3, 'sine', w)); tone(660, 990, .3, .18, 'triangle', .32); },
+  wave() { [220, 277, 330].forEach((f, i) => tone(f, f, .3, .14, 'triangle', i * .13)); },
+};
+
+// ---------- reading the fists ----------
+// Body landmark numbers: 0 nose, then left and right: 11, 12 shoulders, 13, 14 elbows, 15, 16 wrists.
+// A punch straight at a webcam barely moves the fist in the picture, and the tracker's depth is a rough guess.
+// What always shows is the elbow: it hangs low in a guard and comes up to the shoulder in every kind of punch.
+const GUARD = { lift: -.85, reach: .34, x: -.2, y: .2 }, PEAK = { lift: -.1, reach: .5 };
+class Fist {
+  constructor() { this.guard = { ...GUARD }; this.peak = { ...PEAK }; this.reset(); }
+  reset() { this.log = []; this.out = false; this.level = 0; this.now = null; this.firedAt = -1e9; this.top = 0; this.echo = false; }
+  // f: { lift, reach, x, y } of one arm, in shoulder widths from its own shoulder (reach in metres). t in ms.
+  read(f, t) {
+    const { guard: G, peak: P } = this;
+    this.now = f; this.t = t;
+    const lift = (f.lift - G.lift) / Math.max(.3, P.lift - G.lift), reach = (f.reach - G.reach) / Math.max(.13, P.reach - G.reach);
+    const raised = f.y > -.35; // a hanging arm is straight too, so it only counts with the fist up
+    this.level = raised ? Math.max(lift, Math.min(reach, lift + .45)) : Math.min(lift, .2);
+    this.log.push({ t, level: this.level, ...f });
+    while (t - this.log[0].t > 450) this.log.shift();
+  }
+  // How much the arm has gone out or come back over the last moments.
+  change(ms) { const from = this.log.find(o => this.t - o.t <= ms) || this.log.at(-1); return from ? this.level - from.level : 0; }
+  low() { return Math.min(...this.log.map(o => o.level)); }
+  dip() { return this.guard.y - Math.min(...this.log.map(o => o.y)); } // an uppercut drops the fist first
+  rising() {
+    if (this.t - this.firedAt < 180) return false;
+    const scoop = this.dip() > .24 && this.log[0].y > -.35 && this.now.y > this.guard.y + .15 && this.change(200) > .1; // the elbow stays lower in an uppercut
+    return this.level > (scoop ? .28 : .5) && (scoop || this.level - this.low() >= .3);
+  }
+  // How strongly this arm looks like the one that punches.
+  proof() {
+    const { guard: G, now: f } = this, best = Math.max(...this.log.slice(-3).map(o => o.y));
+    return f.lift - G.lift + .8 * (best - G.y) + 2.5 * (f.reach - G.reach) + .7 * Math.abs(f.x - G.x);
+  }
+  settle() { // has a fist that was out come back?
+    this.top = Math.max(this.top, this.level);
+    const calm = this.level < this.top - .4 && this.t - this.firedAt > 350 && Math.abs(this.change(180)) < .08; // a guard held higher than before
+    if (calm || (this.level < .45 && this.level < Math.max(.3, this.top - .5))) { this.out = this.echo = false; this.log = this.log.slice(-1); }
+  }
+  fire() {
+    this.out = true; this.echo = false; this.top = this.level; this.firedAt = this.t;
+    const G = this.guard, wide = Math.max(...this.log.slice(-4).map(o => o.x)) - G.x, dip = this.dip();
+    return dip > .24 && dip > wide * .7 ? 'uppercut' : wide > .3 ? 'hook' : 'straight';
+  }
+}
+// Call once both arms were read. Returns { side, kind } for a new punch, or null.
+// When one fist comes at the camera, the tracker often lifts the other elbow too. So the two arms are always
+// compared: one of them punches, and the other one is an echo until it comes down or clearly takes over.
+function findPunch({ left, right }) {
+  for (const a of [left, right]) if (a.out) a.settle();
+  for (const [side, a, o] of [['left', left, right], ['right', right, left]]) {
+    if (a.echo && a.level > .55 && o.level < o.top - .25 && a.proof() > o.proof() + .15) return { side, kind: a.fire() };
+  }
+  const ready = [['left', left, right], ['right', right, left]].filter(([, a]) => !a.out && a.rising()).sort((p, q) => q[1].proof() - p[1].proof());
+  if (!ready.length) return null;
+  const [side, a, o] = ready[0];
+  if (o.out && !o.echo && o.level > o.top - .25 && a.proof() < o.proof() + .15) { Object.assign(a, { out: true, echo: true, top: a.level }); return null; }
+  if (!o.out && o.level > .28 && o.change(300) > .2) { // both arms came up together
+    const hung = v => v.log[0].y < -.35, inward = v => v.now.x < v.guard.x - .35;
+    if ((hung(a) && hung(o)) || (inward(a) && inward(o))) { for (const v of [a, o]) Object.assign(v, { out: true, echo: false, top: v.level }); return null; } // raising a guard, or a block
+    if (o.proof() > a.proof()) return null; // the other arm is the one that punches: its turn comes in a moment
+    Object.assign(o, { out: true, echo: true, top: o.level });
+  }
+  return { side, kind: a.fire() };
+}
+// b: landmarks in the picture, w: landmarks in metres, shape: picture width / height, sw: steady shoulder width.
+function armOf(b, w, side, shape, sw) {
+  const [S, E, W] = side === 'left' ? [11, 13, 15] : [12, 14, 16], out = side === 'left' ? 1 : -1;
+  return {
+    lift: (b[S].y - b[E].y) / sw, x: (b[W].x - b[S].x) * shape * out / sw, y: (b[S].y - b[W].y) / sw,
+    reach: w ? Math.hypot(w[W].x - w[S].x, w[W].y - w[S].y, w[W].z - w[S].z) : GUARD.reach,
+  };
+}
+// The block: forearms crossed in an X in front of the chest or face, each fist past the middle of the body.
+function isBlock(b, held, shape, sw) {
+  const sees = i => (b[i].visibility ?? 1) > .3; if (!sees(15) || !sees(16)) return false;
+  const mid = (b[11].x + b[12].x) / 2, L = (b[15].x - mid) * shape / sw, R = (mid - b[16].x) * shape / sw; // above 0: on its own side
+  const chest = (b[11].y + b[12].y) / 2 + sw * .55, far = held ? .12 : 0;
+  return L < far && R < far && L + R < (held ? .1 : -.12) && b[15].y < chest && b[16].y < chest;
+}
+
+// ---------- phones ----------
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+let awake = null; // keeps the screen on while the player stands back
+async function stayAwake(on) { try { if (on) awake ??= await navigator.wakeLock?.request('screen'); else { awake?.release(); awake = null; } } catch {} awake?.addEventListener('release', () => awake = null); }
+const buzz = ms => { if (TOUCH && input === 'mouse') navigator.vibrate?.(ms); };
+
+// ---------- following the player ----------
+const videoShape = () => $('video').videoWidth / $('video').videoHeight || 4 / 3;
+const track = { on: false, arms: { left: new Fist(), right: new Fist() }, pose: null, bodyAt: -1e9, sw: 0, blocking: false, crossAt: -1e9, punchAt: -1e9, last: '', fps: 0, cost: 0, glove: { left: null, right: null }, onPunch: null };
+function resetTracking() {
+  for (const k of ['left', 'right']) track.arms[k] = new Fist();
+  Object.assign(track, { sw: 0, blocking: false, crossAt: -1e9, last: '' });
+}
+function useBody(res, now, dt) {
+  const b = res.landmarks[0], w = res.worldLandmarks[0], shape = videoShape(); track.pose = b || null;
+  if (!b || ![0, 11, 12].every(i => (b[i].visibility ?? 1) > .5)) {
+    if (now - track.bodyAt > 500) { track.blocking = false; track.arms.left.reset(); track.arms.right.reset(); }
+    return;
+  }
+  track.bodyAt = now;
+  // Shoulder width is the measuring stick. Turning sideways into a punch makes it look narrow, so it shrinks only slowly.
+  const wide = Math.hypot((b[11].x - b[12].x) * shape, b[11].y - b[12].y);
+  track.sw = !track.sw ? wide : wide > track.sw ? lerp(track.sw, wide, .5) : lerp(track.sw, wide, Math.min(1, dt * .25));
+  const { arms, sw } = track, mid = (b[11].x + b[12].x) / 2;
+  for (const k of ['left', 'right']) {
+    const f = armOf(b, w, k, shape, sw), a = arms[k]; a.read(f, now);
+    track.glove[k] = { x: (mid - b[k === 'left' ? 15 : 16].x) * shape / sw, y: f.y }; // mirrored, like looking in a mirror
+  }
+  if (isBlock(b, track.blocking, shape, sw)) track.crossAt = now;
+  track.blocking = now - track.crossAt < 220; // crossed arms hide each other, so ride out short gaps
+  const p = findPunch(arms);
+  if (p && !track.blocking) { track.punchAt = now; track.last = p.side[0].toUpperCase() + p.side.slice(1) + ' ' + p.kind; track.onPunch?.(p); }
+}
+
+// Body tracking: Google MediaPipe Tasks Vision 0.10.35 and its Pose Landmarker models, Apache License 2.0.
+// ---------- webcam and tracking models ----------
+// The Full model follows fast fists best. The smaller Lite one steps in on computers that can't keep up.
+const SOURCES = [{ lib: './mp/vision_bundle.mjs', js: './mp/vision_wasm_internal.js', wasm: './mp/vision_wasm_internal.wasm', full: './mp/pose-full.task', lite: './mp/pose-lite.task', face: './mp/face.tflite' }];
+let models = null;
+function hasRealGpu() { // browsers without graphics acceleration track faster on the plain CPU path
+  try { const gl = document.createElement('canvas').getContext('webgl2'), i = gl.getExtension('WEBGL_debug_renderer_info'); return !/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); } catch { return false; }
+}
+async function loadModels(progress) {
+  if (models) return models;
+  const got = {}, TOTAL = 20.6e6;
+  const grab = async url => {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(url + ' ' + r.status);
+    const parts = [], rd = r.body.getReader();
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got[url] = (got[url] || 0) + value.length; progress(Object.values(got).reduce((a, b) => a + b, 0) / TOTAL); }
+    const all = new Blob(parts);
+    if (!url.endsWith('.json')) return new Uint8Array(await all.arrayBuffer());
+    const text = atob(JSON.parse(await all.text())[0]), out = new Uint8Array(text.length);
+    for (let i = 0; i < text.length; i++) out[i] = text.charCodeAt(i);
+    return out;
+  };
+  let last;
+  for (const s of SOURCES) try {
+    const lib = await import(new URL(s.lib, document.baseURI).href);
+    const [, full] = await Promise.all([grab(s.wasm), grab(s.full)]);
+    const files = { wasmLoaderPath: new URL(s.js, document.baseURI).href, wasmBinaryPath: new URL(s.wasm, document.baseURI).href };
+    const make = async (buf, cpu) => {
+      const opt = d => ({ baseOptions: { modelAssetBuffer: buf.slice(), delegate: d }, runningMode: 'VIDEO', numPoses: 1 });
+      if (cpu || !hasRealGpu()) return lib.PoseLandmarker.createFromOptions(files, opt('CPU'));
+      try { return await lib.PoseLandmarker.createFromOptions(files, opt('GPU')); } catch (e) { console.warn('GPU tracking unavailable, using CPU', e); return lib.PoseLandmarker.createFromOptions(files, opt('CPU')); }
+    };
+    return models = { pose: await make(full), name: 'full', gpu: hasRealGpu(), lighter: async () => make(await grab(s.lite), !models.gpu), onCpu: () => make(full, true) };
+  } catch (e) { last = e; console.warn('Tracking source failed', e); }
+  throw last;
+}
+async function leaveGpu(why) { // some phones have graphics chips that the tracker can't use
+  if (!models.gpu) return; models.gpu = false; console.warn('Tracking on the processor instead:', why);
+  const old = models.pose, name = models.name; models.name = 'switching';
+  try { const next = await models.onCpu(); models.pose = next; try { old.close(); } catch {} looks = 0; track.cost = 0; lastStamp = 0; } catch (e) { console.warn(e); }
+  models.name = name === 'switching' ? 'full' : name;
+}
+async function useLighter() { // only when the Full model turns out too slow on this computer
+  const old = models.pose; models.name = 'switching';
+  try { models.pose = await models.lighter(); models.name = 'lite'; old.close(); } catch (e) { console.warn('Staying with the full model', e); models.name = 'full, slow'; }
+}
+let stream = null;
+async function openCamera() {
+  if (stream?.active) return;
+  if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('no camera api'), { name: 'NotAllowedError' });
+  stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: TOUCH ? 30 : 60 }, facingMode: 'user' } });
+  const v = $('video'); v.srcObject = stream; await v.play();
+  stream.getVideoTracks()[0].addEventListener('ended', () => { if (state !== 'title') { toTitle(); say('The webcam stopped. Check that it is plugged in and not used by another app, then try again.'); } });
+}
+function closeCamera() { stream?.getTracks().forEach(t => t.stop()); stream = null; track.on = false; }
+
+let lastFrame = -1, lastSeen = 0, lastStamp = 0, looks = 0, empty = 0;
+function trackFrame(now) {
+  const v = $('video');
+  if (!track.on || !models || v.readyState < 2 || v.currentTime === lastFrame) return;
+  lastFrame = v.currentTime;
+  const dt = clamp((now - lastSeen) / 1000, .005, .2); lastSeen = now;
+  track.fps = lerp(track.fps || 1 / dt, 1 / dt, .08);
+  const stamp = lastStamp = Math.max(lastStamp + 1, performance.now());
+  let res; try { res = models.pose.detectForVideo(v, stamp); } catch (e) { if (models.gpu && models.name !== 'switching') { leaveGpu(e); return; } throw e; }
+  const cost = performance.now() - stamp;
+  empty = res.landmarks[0] ? 0 : empty + dt; if (empty > 10 && TOUCH && models.name === 'full') { empty = 0; leaveGpu('nobody seen'); }
+  if (++looks > 10) track.cost = lerp(track.cost || cost, cost, .05); // the first few looks are always slow
+  if (looks > 60 && track.cost > (TOUCH ? 60 : 90) && models.name === 'full' && !settings.keepFull) useLighter();
+  useBody(res, now, dt); drawCam(v, now);
+}
+function drawCam(v, now) {
+  const el = $('cam'), c = el.getContext('2d'), W = el.width, H = Math.round(W * v.videoHeight / v.videoWidth);
+  if (el.height !== H) el.height = H;
+  c.save(); c.translate(W, 0); c.scale(-1, 1); c.drawImage(v, 0, 0, W, H);
+  const seen = track.pose && now - track.bodyAt < 400;
+  if (seen) {
+    const p = track.pose, seg = (a, b) => { c.beginPath(); c.moveTo(p[a].x * W, p[a].y * H); c.lineTo(p[b].x * W, p[b].y * H); c.stroke(); }, r = track.sw * H * .2;
+    c.lineCap = 'round'; c.lineWidth = 5; c.strokeStyle = '#fff1cf'; seg(11, 12);
+    for (const [k, S, E, F] of [['left', 11, 13, 15], ['right', 12, 14, 16]]) {
+      const a = track.arms[k], hot = a.out && !a.echo && now - a.firedAt < 400;
+      c.strokeStyle = c.fillStyle = track.blocking ? '#ffd27a' : hot ? '#b9d15a' : '#d9343a'; c.lineWidth = hot || track.blocking ? 11 : 6;
+      seg(S, E); seg(E, F); c.beginPath(); c.arc(p[F].x * W, p[F].y * H, hot ? r * 1.4 : r, 0, 7); c.fill();
+    }
+  }
+  c.restore();
+  const text = !seen ? 'Step into view' : track.blocking ? 'Blocking' : now - track.punchAt < 700 ? track.last + '!' : 'Fists seen';
+  if ($('camsay').textContent !== text) $('camsay').textContent = text;
+}
+
+// ---------- the scene ----------
+const stage = $('stage'), g = stage.getContext('2d');
+let W = 0, H = 0, back = document.createElement('canvas');
+function seeded(s) { return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function resize() {
+  const d = Math.min(devicePixelRatio || 1, 1.5);
+  W = innerWidth; H = innerHeight; stage.width = back.width = W * d; stage.height = back.height = H * d;
+  g.setTransform(d, 0, 0, d, 0, 0);
+  const c = back.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); paintBack(c);
+}
+const HZ = .42; // eye level
+// The cell block. Everything is placed by q = 1 / distance, so straight lines stay straight: q .125 is the gate, 1 is the player.
+const hall = { half: q => W * (.12 + .62 * q), floor: q => H * HZ + H * .68 * q, tall: q => H * (.13 + 1.08 * q) };
+const wall = (side, q, u) => [W / 2 + side * hall.half(q), hall.floor(q) - u * hall.tall(q)]; // u: 0 floor, 1 ceiling
+function paintBack(c) {
+  const r = seeded(41), GATE = .125, shape = (pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.closePath(); c.fill(); };
+  const line = (a, b, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...a); c.lineTo(...b); c.stroke(); };
+  const far = (near, q) => mix(near, '#5b7d86', clamp(1 - q * 1.6, 0, 1) * .55); // colours fade with distance
+  c.fillStyle = '#101c26'; c.fillRect(0, 0, W, H); c.lineCap = 'butt';
+  // ceiling, floor and the worn yellow lines on it
+  const up = c.createLinearGradient(0, 0, 0, H * HZ); up.addColorStop(0, '#16262f'); up.addColorStop(1, '#2c444e');
+  shape([wall(-1, 1.3, 1), wall(-1, GATE, 1), wall(1, GATE, 1), wall(1, 1.3, 1)], up);
+  const down = c.createLinearGradient(0, hall.floor(GATE), 0, H); down.addColorStop(0, '#87a09b'); down.addColorStop(.35, '#5d7a7c'); down.addColorStop(1, '#2d454f');
+  shape([wall(-1, 1.3, 0), wall(-1, GATE, 0), wall(1, GATE, 0), wall(1, 1.3, 0)], down);
+  const ground = (s, q) => [W / 2 + s * hall.half(q), hall.floor(q)];
+  for (const z of [1.2, 1.5, 1.9, 2.5, 3.4, 4.8]) line(ground(-1, 1 / z), ground(1, 1 / z), Math.max(1, H * .005 / z), '#24394430');
+  for (const s of [-1, 1]) shape([ground(s * .62, GATE), ground(s * .66, GATE), ground(s * .66, 1.3), ground(s * .62, 1.3)], '#e0ac3c');
+  for (let i = 0; i < 9; i++) { const [x, y] = ground(rand01(r) * .5, .16 + r() * .7), w = W * .02 * (1 + r() * 2); c.fillStyle = '#24394438'; c.beginPath(); c.ellipse(x, y, w, w * .22, 0, 0, 7); c.fill(); }
+  // both walls: two floors of cells
+  const posts = [.125, .165, .22, .3, .42, .6, .9, 1.3];
+  for (const s of [-1, 1]) {
+    shape([wall(s, GATE, 0), wall(s, 1.3, 0), wall(s, 1.3, 1), wall(s, GATE, 1)], '#48646c');
+    for (let i = 0; i < posts.length - 1; i++) {
+      const a = posts[i], b = posts[i + 1], pad = (b - a) * .1, qa = a + pad, qb = b - pad;
+      shape([wall(s, a, 0), wall(s, b, 0), wall(s, b, 1), wall(s, a, 1)], far(i % 2 ? '#3b5660' : '#41606a', (a + b) / 2));
+      for (const [lo, hi] of [[.03, .42], [.57, .92]]) {
+        const lit = r() < .28, quad = [wall(s, qa, lo), wall(s, qb, lo), wall(s, qb, hi), wall(s, qa, hi)];
+        shape(quad, lit ? far('#d9973a', b) : '#101c26');
+        if (lit) shape([wall(s, qa, lo), wall(s, qb, lo), wall(s, qb, lo + .1), wall(s, qa, lo + .1)], far('#a8652c', b)); // bunk
+        else if (r() < .6) { const m = lerp(qa, qb, .5), [ex, ey] = wall(s, m, lo + (hi - lo) * .68), e = H * .011 * (m * 3 + .3); c.fillStyle = '#ffe37a'; for (const d of [-1, 1]) { c.beginPath(); c.ellipse(ex + d * e * 1.3, ey, e * .6, e * .75, 0, 0, 7); c.fill(); } } // someone is watching
+        const steel = far('#8fa9ab', b), bars = 7;
+        for (let k = 0; k <= bars; k++) { const q = lerp(qa, qb, k / bars); line(wall(s, q, lo), wall(s, q, hi), Math.max(1.2, H * .011 * q), steel); }
+        for (const u of [lo, lerp(lo, hi, .5), hi]) shape([wall(s, qa, u - .008), wall(s, qb, u - .008), wall(s, qb, u + .008), wall(s, qa, u + .008)], steel);
+      }
+    }
+    // walkway of the upper floor, with its railing
+    shape([wall(s, GATE, .46), wall(s, 1.3, .46), wall(s, 1.3, .5), wall(s, GATE, .5)], '#22343f');
+    shape([wall(s, GATE, .455), wall(s, 1.3, .455), wall(s, 1.3, .465), wall(s, GATE, .465)], '#e0ac3c');
+    const rail = (q, u) => { const [x, y] = wall(s, q, u); return [x - s * W * .035 * q, y]; };
+    for (const u of [.57, .635]) shape([rail(GATE, u - .005), rail(1.3, u - .007), rail(1.3, u + .007), rail(GATE, u + .005)], '#1a2a34');
+    for (let q = GATE; q < 1.3; q *= 1.22) line(rail(q, .5), rail(q, .635), Math.max(1, H * .012 * q), '#1a2a34');
+  }
+  // the end of the hall: the gate the enemies come through, a barred window and the moon
+  const [x0, y0] = wall(-1, GATE, 0), [x1, y1] = wall(1, GATE, 1), w = x1 - x0, h = y0 - y1, mid = W / 2;
+  c.fillStyle = '#64858b'; c.fillRect(x0, y1, w, h);
+  c.fillStyle = '#4c6a72'; for (let i = 0; i < 6; i++) for (let k = 0; k < 7; k++) if ((i + k) % 2) c.fillRect(x0 + k * w / 7, y1 + i * h / 6, w / 7 - 1, h / 6 - 1);
+  const wr = h * .19, wy = y1 + h * .27; c.fillStyle = '#101c26'; c.beginPath(); c.arc(mid, wy, wr * 1.14, 0, 7); c.fill(); c.save(); c.beginPath(); c.arc(mid, wy, wr, 0, 7); c.clip(); c.fillStyle = '#28455a'; c.fillRect(mid - wr, wy - wr, wr * 2, wr * 2); c.fillStyle = '#ffe9b0'; c.beginPath(); c.arc(mid + wr * .2, wy - wr * .05, wr * .55, 0, 7); c.fill(); c.restore();
+  for (const k of [-.55, 0, .55]) line([mid + k * wr, wy - wr], [mid + k * wr, wy + wr], h * .016, '#101c26');
+  const gw = w * .3, gh = h * .44; c.fillStyle = '#e0ac3c'; c.fillRect(mid - gw - h * .025, y0 - gh - h * .025, gw * 2 + h * .05, gh + h * .025); c.fillStyle = '#0b141b'; c.fillRect(mid - gw, y0 - gh, gw * 2, gh);
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) line([mid + s * (gw - i * gw * .13), y0 - gh], [mid + s * (gw - i * gw * .13), y0], h * .014, '#8fa9ab'); // gate slid open
+  c.fillStyle = '#101c26'; c.font = `400 ${h * .075}px "Bowlby One",Impact,sans-serif`; c.textAlign = 'center'; c.fillStyle = '#fff1cf'; c.fillText('BLOCK D', mid, y0 - gh - h * .06);
+  // hanging lamps with their light
+  for (const q of [.2, .34, .62]) {
+    const y = hall.floor(q) - hall.tall(q), s = H * .16 * q, ly = y + s * 1.1;
+    c.fillStyle = '#ffd27a1c'; c.beginPath(); c.moveTo(mid - s * .8, ly); c.lineTo(mid + s * .8, ly); c.lineTo(mid + hall.half(q) * .6, hall.floor(q)); c.lineTo(mid - hall.half(q) * .6, hall.floor(q)); c.fill();
+    line([mid, y], [mid, ly - s * .5], Math.max(1, s * .08), '#0b141b'); c.fillStyle = '#0b141b'; c.beginPath(); c.moveTo(mid - s * .9, ly); c.quadraticCurveTo(mid - s * .5, ly - s * .7, mid, ly - s * .7); c.quadraticCurveTo(mid + s * .5, ly - s * .7, mid + s * .9, ly); c.fill();
+    c.fillStyle = '#ffe9b0'; c.beginPath(); c.ellipse(mid, ly, s * .7, s * .16, 0, 0, 7); c.fill();
+  }
+  // darker toward the edges, so the fighters stand out
+  const v = c.createRadialGradient(mid, H * .5, H * .3, mid, H * .5, Math.max(W, H) * .72); v.addColorStop(0, '#0b141b00'); v.addColorStop(1, '#0b141bb0'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+const rand01 = r => r() * 2 - 1;
+function mix(a, b, t) {
+  const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), x = p(a), y = p(b);
+  return '#' + x.map((v, i) => Math.round(lerp(v, y[i], t)).toString(16).padStart(2, '0')).join('');
+}
+
+// ---------- zombies ----------
+const STRIPES = '#ece6d4'; // the old striped uniform
+const KINDS = {
+  walker: { hp: 3, speed: .72, size: 1, points: 100, shirts: ['#ee8130', '#ee8130', STRIPES] },
+  runner: { hp: 2, speed: 1.25, size: .88, points: 150, shirts: ['#e2553a'] },
+  brute: { hp: 9, speed: .5, size: 1.24, points: 300, shirts: [STRIPES] },
+  thrower: { hp: 3, speed: .75, size: .98, points: 200, shirts: ['#f2c14a'] },
+};
+const FAR = 8, NEAR = 1.35;
+const place = z => ({ x: W * lerp(z.x1, z.x0, clamp((z.d - NEAR) / (FAR - NEAR), 0, 1)), y: H * HZ + H * .68 / z.d, h: Math.min(H, W * 1.5) * .98 * KINDS[z.kind].size / z.d });
+function drawZombie(c, z, t) {
+  const { x, y, h } = place(z), K = KINDS[z.kind], fog = clamp((z.d - 2) / 9, 0, .62), wide = z.kind === 'brute' ? 1.35 : 1;
+  const col = s => { let v = mix(s, '#5b7d86', fog); return z.flash > 0 ? mix(v, '#ffffff', .7) : v; };
+  const skin = col('#a9c04e'), dark = col('#6f8a3a'), shirt = col(z.shirt), shade = col(mix(z.shirt, '#101c26', .3)), pants = col(mix(z.shirt, '#101c26', z.shirt === STRIPES ? .22 : .12)), ink = col('#101c26');
+  const step = Math.sin(z.phase), sway = Math.sin(z.phase * .5) * 3, up = z.windup > 0 ? clamp(1 - z.windup / z.windupMax, 0, 1) : 0;
+  const gone = z.dying > 0 ? 1 - z.dying / .75 : 0, fly = z.launch ? Math.sin(Math.min(1, gone * 1.2) * Math.PI) * h * .45 : 0;
+  c.save(); c.translate(x, y - fly); c.scale(h / 100, h / 100);
+  c.fillStyle = '#101c2666'; c.beginPath(); c.ellipse(0, 0, 24 * wide, 4, 0, 0, 7); c.fill();
+  if (z.dying > 0) { c.translate(0, 2); c.rotate(z.fall * Math.min(1, gone * 1.3) * 1.45); c.globalAlpha = Math.min(1, z.dying * 4); }
+  if (z.rise > 0) { const s = 1 - clamp(z.rise, 0, 1) ** 2; c.scale(s, s); }
+  c.lineCap = c.lineJoin = 'round';
+  const limb = (pts, w, s) => { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); };
+  limb([[-7 * wide, -38], [-8 * wide - step * 2, -20], [-8 * wide, -4 - Math.max(0, step) * 6]], 10 * wide, pants);
+  limb([[7 * wide, -38], [8 * wide - step * 2, -20], [9 * wide, -4 - Math.max(0, -step) * 6]], 10 * wide, pants);
+  limb([[-11 * wide, -2 - Math.max(0, step) * 6], [-7 * wide, -2 - Math.max(0, step) * 6]], 6, ink); limb([[7 * wide, -2 - Math.max(0, -step) * 6], [12 * wide, -2 - Math.max(0, -step) * 6]], 6, ink);
+  c.translate(sway * .4, 0); c.rotate(sway * .008 + (z.reel > 0 ? z.fall * z.reel * .7 : 0)); // knocked sideways by a hit
+  // torso in a torn shirt
+  c.fillStyle = shirt; c.beginPath(); c.moveTo(-15 * wide, -74); c.quadraticCurveTo(0, -80, 15 * wide, -74); c.lineTo(13 * wide, -40);
+  [9, 5, 1, -4, -8, -13].forEach((v, i) => c.lineTo(v * wide, i % 2 ? -40 : -33)); c.closePath(); c.fill();
+  c.fillStyle = shade; c.beginPath(); c.moveTo(15 * wide, -74); c.lineTo(13 * wide, -40); c.lineTo(5 * wide, -35); c.quadraticCurveTo(9 * wide, -58, 6 * wide, -77); c.fill();
+  c.fillStyle = dark; c.beginPath(); c.moveTo(-9 * wide, -62); c.lineTo(1, -66); c.lineTo(2, -54); c.lineTo(-3, -48); c.lineTo(-9 * wide, -52); c.fill();
+  c.strokeStyle = col('#fff1cf'); c.lineWidth = 1.8; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-7 * wide, -60 + i * 4); c.lineTo(0, -61.5 + i * 4); c.stroke(); }
+  if (z.shirt === STRIPES) { c.save(); c.beginPath(); c.moveTo(-15 * wide, -74); c.quadraticCurveTo(0, -80, 15 * wide, -74); c.lineTo(13 * wide, -37); c.lineTo(-13 * wide, -37); c.clip(); c.fillStyle = ink; for (let i = 0; i < 4; i++) c.fillRect(-22 * wide, -73 + i * 10, 44 * wide, 4.6); c.restore(); }
+  c.fillStyle = col('#fff1cf'); c.fillRect(3 * wide, -68, 9 * wide, 5); c.fillStyle = ink; for (let i = 0; i < 4; i++) c.fillRect((4 + i * 1.9) * wide, -67, 1 * wide, 3); // number patch
+  // arms: fists up, one pulled back high before a punch, both in front when covering up
+  const swing = Math.sin(z.phase * .7) * 3, claw = z.windup <= 0 && !z.jab && !(z.guard > 0) && z.d > 2.6;
+  for (const s of [-1, 1]) {
+    if (z.jab?.t >= 0 && s === z.side) continue; // that fist is on its way to the player
+    const u = z.jab ? .5 : z.windup > 0 ? (s === z.side ? up : up * .2) : 0, cov = z.guard > 0 ? 1 : 0;
+    const hx = lerp(s * lerp(15, 27, u), s * 6, cov) * wide, hy = lerp(lerp(-60 + s * swing, -106, u), -86, cov), ex = lerp(s * lerp(24, 29, u), s * 15, cov) * wide, ey = lerp(lerp(-55, -84, u), -62, cov);
+    limb([[s * 14 * wide, -71], [ex, ey]], 9 * wide, s > 0 ? shade : shirt); limb([[ex, ey], [hx, hy]], 7 * wide, skin);
+    limb([[lerp(ex, hx, .72), lerp(ey, hy, .72)], [lerp(ex, hx, .8), lerp(ey, hy, .8)]], 8.6 * wide, col('#8fa9ab')); // broken shackle
+    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 7 * wide, 0, 7); c.fill(); c.fillStyle = skin; c.beginPath(); c.arc(hx, hy, 6 * wide, 0, 7); c.fill();
+    if (claw) for (let f = -1; f < 2; f++) limb([[hx, hy], [hx + f * 4.4, hy + 9]], 2.6, skin); else { c.strokeStyle = dark; c.lineWidth = 1.3; for (const q of [-2.4, .4, 3.2]) { c.beginPath(); c.moveTo(hx + q, hy - 4); c.lineTo(hx + q, hy + 1); c.stroke(); } }
+  }
+  if (z.kind === 'thrower' && z.windup > 0) drawIron(c, z.side * 27, -112, 5, t * 2);
+  // head
+  c.translate(sway * .5, -87); c.rotate(z.tilt + sway * .02);
+  const hs = z.kind === 'brute' ? 1.12 : 1; c.scale(hs, hs);
+  c.fillStyle = dark; c.fillRect(-4, 7, 8, 9);
+  c.fillStyle = skin; c.beginPath(); c.roundRect(-10.5, -13, 21, 21, [10, 10, 7, 7]); c.fill();
+  c.fillStyle = skin; c.beginPath(); c.roundRect(-7.5, 6, 15, 6 + up * 5, 3); c.fill();
+  c.fillStyle = dark; c.beginPath(); c.roundRect(4, -11, 6.5, 18, [6, 6, 4, 2]); c.fill();
+  c.fillStyle = ink; c.beginPath(); c.arc(-4.6, -3.5, 4, 0, 7); c.arc(5, -3, 3.3, 0, 7); c.fill();
+  c.fillStyle = z.windup > 0 ? '#ff5a3c' : '#ffe37a'; c.beginPath(); c.arc(-4.4, -3.2, 2.1, 0, 7); c.arc(5, -2.8, 1.5, 0, 7); c.fill();
+  c.fillStyle = ink; c.beginPath(); c.roundRect(-6, 4, 12, 3.6 + up * 5.5, 2); c.fill();
+  c.fillStyle = col('#fff1cf'); for (const q of [-4, -.6, 3.4]) c.fillRect(q, 4, 1.9, 2.1);
+  if (z.kind === 'brute') { c.fillStyle = ink; c.fillRect(-11, -9.6, 22, 1.7); }
+  else { c.strokeStyle = ink; c.lineWidth = 2.2; for (const q of [-7, -3, 1, 6]) { c.beginPath(); c.moveTo(q, -11); c.lineTo(q + z.tilt * 12, -17 - (q % 2) * 2); c.stroke(); } }
+  c.restore();
+}
+function drawArms(c, k) {
+  c.save(); c.translate(W / 2, H * (1.02 + (1 - k) * .75)); c.scale(Math.min(H, W * 1.4) / 100, Math.min(H, W * 1.4) / 100); c.lineCap = c.lineJoin = 'round';
+  for (const s of [1, -1]) { // each arm runs from its own lower corner up across the middle
+    c.save(); c.scale(s, 1);
+    const arm = (w, col, a = 0, b = 1) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(lerp(-40, 17, a), lerp(4, -46, a)); c.lineTo(lerp(-40, 17, b), lerp(4, -46, b)); c.stroke(); };
+    arm(19.5, '#101c26'); arm(17, '#34566a'); arm(5, '#4f7c92', .04, .8);
+    c.lineCap = 'butt'; for (const q of [.62, .72, .82]) arm(17.2, '#fff1cf', q, q + .055); c.lineCap = 'round';
+    // gloved fist
+    c.translate(21, -50); c.rotate(.72); c.fillStyle = '#101c26'; c.beginPath(); c.roundRect(-11.2, -13.2, 22.4, 24.4, 8); c.fill();
+    c.fillStyle = '#ffd27a'; c.beginPath(); c.roundRect(-10, -12, 20, 22, 7); c.fill();
+    c.strokeStyle = '#c9654a'; c.lineWidth = 1.3; for (const q of [-5, 0, 5]) { c.beginPath(); c.moveTo(q, -11); c.lineTo(q, -4); c.stroke(); }
+    c.restore();
+  }
+  c.restore();
+}
+
+// Your own boxing glove, seen from behind. x, y: centre on screen, s: size, side: -1 left, 1 right.
+function drawGlove(c, x, y, s, side) {
+  const ex = W / 2 + side * W * .3 + (x - W / 2) * .35, ey = H * 1.12, a = Math.atan2(y - ey, x - ex), wx = x - Math.cos(a) * s * .62, wy = y - Math.sin(a) * s * .62;
+  c.save(); c.lineCap = 'round';
+  for (const [w, col] of [[.66, '#101c26'], [.56, '#a86a45']]) { c.strokeStyle = col; c.lineWidth = s * w; c.beginPath(); c.moveTo(ex, ey); c.lineTo(wx, wy); c.stroke(); }
+  c.translate(x, y); c.rotate(a + Math.PI / 2); c.scale(s / 100 * side, s / 100); c.lineJoin = 'round';
+  c.strokeStyle = '#101c26'; c.lineWidth = 9;
+  c.beginPath(); c.roundRect(-31, 38, 62, 42, 9); c.stroke(); c.fillStyle = '#fff1cf'; c.fill(); // cuff
+  c.fillStyle = '#c9654a'; c.fillRect(-31, 52, 62, 9);
+  c.beginPath(); c.moveTo(-30, 42); c.bezierCurveTo(-52, 22, -56, -20, -44, -38); c.bezierCurveTo(-30, -60, 32, -60, 45, -36); c.bezierCurveTo(56, -14, 48, 24, 31, 42); c.closePath(); c.stroke(); c.fillStyle = '#d9343a'; c.fill();
+  c.fillStyle = '#a3223a'; c.beginPath(); c.moveTo(31, 42); c.bezierCurveTo(48, 24, 56, -14, 45, -36); c.bezierCurveTo(38, 0, 20, 26, -6, 42); c.fill();
+  c.fillStyle = '#f0605a'; c.beginPath(); c.ellipse(-18, -30, 17, 8, -.35, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(-34, 26); c.bezierCurveTo(-64, 16, -66, -18, -50, -24); c.bezierCurveTo(-36, -28, -32, -8, -26, 6); c.closePath(); c.lineWidth = 7; c.stroke(); c.fillStyle = '#d9343a'; c.fill(); // thumb
+  c.strokeStyle = '#a3223a'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(-24, -46); c.quadraticCurveTo(2, -34, 30, -45); c.stroke();
+  c.restore();
+}
+
+// ---------- game ----------
+let state = 'title', input = 'mouse', before = 'play', game = null, bits = [], shake = 0, stars = [], cover = 0, countdown = 0, overAt = 0, overPunches = 0;
+const mouse = { x: .5, y: .5, block: false, side: 'left' };
+const MAXHP = 7, REACH = 2.6;
+const HIT = { straight: { dmg: 1, push: 1.2, pts: 10 }, hook: { dmg: 2, push: 2.2, pts: 20 }, uppercut: { dmg: 3, push: 2.6, pts: 30 } };
+// The two gloves on screen: where they rest, and how far through a punch they are (go: 1 to 0).
+const gloves = { left: { x: .34, y: .78, go: 0 }, right: { x: .66, y: .78, go: 0 } };
+
+function newGame() {
+  game = { hp: 5, score: 0, wave: 0, queue: [], zombies: [], bones: [], next: 0, turn: Math.floor(rand(0, SLOTS)), rest: 1.2, bottle: null, bottleIn: 0, thrown: 0, landed: 0, combo: 0, comboT: 0, best: 0, kinds: { straight: 0, hook: 0, uppercut: 0 }, kills: 0, blocks: 0, wasBlock: false, blockFor: 0, call: '', callT: 0, attack: 0, idle: 0, slow: 0, t: 0 };
+  bits = []; stars = []; show('play'); hud();
+}
+// How hard the enemies fight. n is the level.
+const FIGHT = {
+  tell: n => Math.max(.8, 1.2 - n * .06), // seconds between raising the fist and punching. A block takes about .7
+  gap: n => Math.max(.5, 1.7 - n * .2), // seconds between attacks
+  punches: n => { const k = Math.random(); return n >= 5 && k < .1 * (n - 3) ? 4 : n >= 3 && k < .14 * n ? 3 : k < .25 + .15 * n ? 2 : 1; },
+  guard: n => n < 2 ? 0 : Math.min(.6, .12 * n), // chance of covering up when it comes close or gets hit
+  flight: n => Math.max(1.1, 1.7 - n * .08),
+};
+const LEVELS = { 1: 'They rush in and punch, sometimes twice. Cross your arms when a fist goes up', 2: 'New: they cover up. Hooks and uppercuts break a guard', 3: 'New: three punches in a row. Keep blocking until all are done', 5: 'New: four punches in a row', 6: 'They are tougher now', 7: 'Full speed' };
+function nextWave() {
+  const n = ++game.wave, list = [];
+  for (let i = 0; i < 3 + n * 2; i++) { const r = Math.random(); list.push(n >= 4 && r < .14 ? 'brute' : n >= 2 && r < .32 ? 'thrower' : n >= 3 && r < .58 ? 'runner' : 'walker'); }
+  if (n === 2) list[1] = 'thrower';
+  if (n === 3) list[list.length - 1] = 'brute';
+  game.queue = list; game.next = 0; game.bottleIn = rand(5, 11); game.news = LEVELS[n] || (n > 8 ? 'Faster again. How long can you last?' : ''); game.newsT = 5; call('Level ' + n, 1.6); sfx.wave(); hud();
+}
+function call(text, secs, alarm, now) {
+  if (!alarm && !now && game.alarm && game.callT > 0) return; // nothing covers up a warning
+  game.alarm = alarm; game.call = text; game.callT = secs; $('call').textContent = text; $('call').className = 'big' + (alarm ? ' alarm' : '');
+}
+function spawn(kind) {
+  const K = KINDS[kind], taken = game.zombies.filter(z => !z.dying).map(z => z.x1);
+  // keep a free lane in front of the player if there is one
+  const x1 = [0, 1, 2, 3, 4].map(() => rand(.27, .73)).sort((a, b) => Math.min(1, ...taken.map(t => Math.abs(t - b))) - Math.min(1, ...taken.map(t => Math.abs(t - a))))[0];
+  game.zombies.push({ kind, face: game.turn++, hp: K.hp + (game.wave >= 6 ? 2 : game.wave >= 3 ? 1 : 0), d: rand(6.4, 7.8), x0: clamp(.5 + (x1 - .5) * .3 + rand(-.05, .05), .4, .6), x1, phase: rand(0, 6), shirt: K.shirts[Math.floor(rand(0, K.shirts.length))], side: 1, left: 0, jab: null, guard: 0, cracks: 0, tilt: rand(-.22, .22), speed: K.speed * rand(.9, 1.1) * (1.6 + game.wave * .08), rise: 1, windup: 0, windupMax: 1, wait: rand(0, .3), throws: 2, push: 0, reel: 0, open: 0, flash: 0, dying: 0, fall: 1 });
+  if (!hasFaces() && Math.random() < .6) sfx.groan();
+}
+function burst(x, y, n, col, size) { for (let i = 0; i < n; i++) bits.push({ x, y, vx: rand(-1, 1) * size * 9, vy: rand(-1.4, .5) * size * 9, r: rand(.4, 1) * size, life: rand(.3, .7), col }); }
+function pop(x, y, text) { bits.push({ x, y, vx: 0, vy: -50, life: .8, text }); }
+
+// An enemy fist flying at the player: from its shoulder to right in front of the camera.
+const JAB = .26;
+function drawJab(c, z) {
+  const { x, y, h } = place(z), k = clamp(z.jab.t / JAB, 0, 1) ** 1.8, sx = x + z.side * h * .15, sy = y - h * .7, fx = lerp(sx, W / 2 + z.side * W * .07, k), fy = lerp(sy, H * .5, k), s = lerp(h * .09, Math.min(H, W * 1.5) * .2, k), rival = hasFaces();
+  const pull = 1 - k * .25, bx = lerp(sx, fx, 1 - pull), by = lerp(sy, fy, 1 - pull);
+  c.save(); c.lineCap = c.lineJoin = 'round';
+  for (const [grow, col] of [[s * .16, '#101c26'], [0, rival ? rivalShirt(z) : z.shirt]]) { // sleeve, wider toward the viewer
+    const a = Math.atan2(fy - by, fx - bx) + Math.PI / 2, n = h * .05 + grow, m = s * .55 + grow; c.fillStyle = col; c.beginPath(); c.moveTo(bx + Math.cos(a) * n, by + Math.sin(a) * n); c.lineTo(fx + Math.cos(a) * m, fy + Math.sin(a) * m); c.lineTo(fx - Math.cos(a) * m, fy - Math.sin(a) * m); c.lineTo(bx - Math.cos(a) * n, by - Math.sin(a) * n); c.closePath(); c.fill();
+  }
+  c.translate(fx, fy); c.scale(s / 50 * z.side, s / 50); c.strokeStyle = '#101c26'; c.lineWidth = 7; c.beginPath(); c.roundRect(-46, -42, 92, 84, rival ? 38 : 26); c.stroke(); c.fillStyle = rival ? '#2f93ab' : '#a9c04e'; c.fill();
+  if (rival) { c.fillStyle = '#7fd0dd'; c.beginPath(); c.ellipse(-16, -20, 14, 8, -.4, 0, 7); c.fill(); }
+  else { c.fillStyle = '#6f8a3a'; c.beginPath(); c.roundRect(-46, 8, 92, 34, [6, 6, 26, 26]); c.fill(); c.lineWidth = 5; for (const q of [-23, 0, 23]) { c.beginPath(); c.moveTo(q, -34); c.lineTo(q, 8); c.stroke(); } c.fillStyle = '#a9c04e'; c.beginPath(); c.roundRect(-42, 6, 58, 24, 12); c.fill(); c.stroke(); }
+  c.restore();
+}
+// ---------- your own faces ----------
+// Up to four pictures become the faces of the opponents. They are kept in this browser only.
+const SLOTS = 4, FACE_W = 320, FACE_H = 400;
+const faces = []; // { img: canvas with the cropped face, src: the picture it was cut from, box }
+const hasFaces = () => faces.length > 0;
+function canvasOf(w, h) { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; }
+function cutFace(f) { // box: middle and width of the oval, in pixels of the source picture
+  const c = f.img = canvasOf(FACE_W, FACE_H), k = c.getContext('2d'), w = f.box.w, h = w * FACE_H / FACE_W;
+  k.fillStyle = '#fff1cf'; k.fillRect(0, 0, FACE_W, FACE_H); k.imageSmoothingQuality = 'high';
+  k.drawImage(f.src, (w / 2 - f.box.x) * FACE_W / w, (h / 2 - f.box.y) * FACE_H / h, f.src.width * FACE_W / w, f.src.height * FACE_H / h);
+}
+function fitBox(src, box) { // keep the oval filled by the picture
+  const most = Math.min(src.width, src.height * FACE_W / FACE_H), w = clamp(box.w, most * .12, most), h = w * FACE_H / FACE_W;
+  return { w, x: clamp(box.x, w / 2, src.width - w / 2), y: clamp(box.y, h / 2, src.height - h / 2) };
+}
+const keepFaces = () => store.set('faces', faces.map(f => f.img.toDataURL('image/jpeg', .85)));
+async function loadFaces() {
+  for (const url of (store.get('faces', []) || []).slice(0, SLOTS)) try {
+    const im = new Image(); im.src = url; await im.decode();
+    const src = canvasOf(im.width, im.height); src.getContext('2d').drawImage(im, 0, 0);
+    const f = { src, box: fitBox(src, { x: src.width / 2, y: src.height / 2, w: src.width }) }; cutFace(f); faces.push(f);
+  } catch {}
+  drawSlots();
+}
+let finder = null; // finds the face in a picture so that it is cropped by itself; without it the middle is used
+function faceFinder() {
+  return finder ??= (async () => {
+    const s = SOURCES[0], lib = await import(new URL(s.lib, document.baseURI).href), r = await fetch(s.face); if (!r.ok) throw new Error('face finder ' + r.status);
+    const buf = s.face.endsWith('.json') ? Uint8Array.from(atob((await r.json())[0]), q => q.charCodeAt(0)) : new Uint8Array(await r.arrayBuffer());
+    return lib.FaceDetector.createFromOptions({ wasmLoaderPath: new URL(s.js, document.baseURI).href, wasmBinaryPath: new URL(s.wasm, document.baseURI).href }, { baseOptions: { modelAssetBuffer: buf, delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: .4 });
+  })().catch(e => { console.warn('Face finder unavailable', e); return null; });
+}
+async function addPictures(files, slot) {
+  const swap = slot < faces.length, list = [...files].slice(0, swap ? 1 : SLOTS - faces.length); let bad = 0, missed = 0; if (!list.length) return;
+  faceSay('Finding the face…');
+  const find = await Promise.race([faceFinder(), new Promise(r => setTimeout(r, 15000, null))]);
+  for (const file of list) try {
+    const im = await createImageBitmap(file), k = Math.min(1, 1000 / Math.max(im.width, im.height)), src = canvasOf(im.width * k, im.height * k);
+    const c = src.getContext('2d'); c.fillStyle = '#fff1cf'; c.fillRect(0, 0, src.width, src.height); c.drawImage(im, 0, 0, src.width, src.height); im.close();
+    let hit = null; try { hit = find?.detect(src).detections.map(d => d.boundingBox).sort((a, b) => b.width - a.width)[0]; } catch (e) { console.warn('Face finder failed, using the middle', e); }
+    if (!hit) missed++;
+    const f = { src, box: fitBox(src, hit ? { x: hit.originX + hit.width / 2, y: hit.originY + hit.height * .42, w: hit.width * 1.4 } : { x: src.width / 2, y: src.height * .45, w: src.width * .7 }) };
+    cutFace(f); if (swap) faces[slot] = f; else if (faces.length < SLOTS) faces.push(f);
+  } catch (e) { console.warn('Picture not readable', e); bad++; }
+  keepFaces(); drawSlots();
+  faceSay(bad ? 'One picture could not be opened. Try a JPG or PNG.' : missed ? 'No face was found in a picture. Select it to place the oval yourself.' : 'Select a face to move, zoom or remove it. Pictures stay in this browser.');
+}
+function faceSay(t) { $('facesay').textContent = t; }
+function drawSlots() {
+  const box = $('slots'); box.textContent = '';
+  for (let i = 0; i < Math.min(SLOTS, faces.length + 1); i++) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; const f = faces[i];
+    b.setAttribute('aria-label', f ? `Face ${i + 1}: adjust or remove` : 'Add a picture');
+    if (f) { const c = canvasOf(FACE_W / 2, FACE_H / 2); c.getContext('2d').drawImage(f.img, 0, 0, c.width, c.height); b.append(c); b.onclick = () => openCrop(i); }
+    else { b.textContent = '+'; b.onclick = () => pickFor(i); }
+    box.append(b);
+  }
+  $('intro').textContent = `${hasFaces() ? 'Your own opponents run' : 'Zombie inmates have taken over'} the cell block. Let them come close, then throw jabs, hooks and uppercuts. They punch back harder each level, so cross your arms in an X to block.`;
+  $('faceask').textContent = hasFaces() ? 'Your opponents' : 'Or fight faces you choose';
+}
+let slotFor = 0, crop = null;
+function pickFor(i) { slotFor = i; $('pick').multiple = i >= faces.length; $('pick').value = ''; $('pick').click(); }
+function openCrop(i) { const f = faces[i], most = Math.min(f.src.width, f.src.height * FACE_W / FACE_H); crop = { i, f, most, was: { ...f.box } }; $('zoom').value = most / f.box.w; paintCrop(); $('crop').showModal(); }
+function paintCrop() {
+  const el = $('cropview'), c = el.getContext('2d'), { f } = crop, s = 260 / f.box.w, x = el.width / 2, y = el.height / 2;
+  c.fillStyle = '#101c26'; c.fillRect(0, 0, el.width, el.height); const put = () => c.drawImage(f.src, x - f.box.x * s, y - f.box.y * s, f.src.width * s, f.src.height * s);
+  c.globalAlpha = .35; put(); c.globalAlpha = 1; c.save(); c.beginPath(); c.ellipse(x, y, 130, 162, 0, 0, 7); c.clip(); put(); c.restore();
+  c.lineWidth = 5; c.strokeStyle = '#ffd27a'; c.beginPath(); c.ellipse(x, y, 130, 162, 0, 0, 7); c.stroke();
+}
+function moveCrop(dx, dy) { const { f } = crop; f.box = fitBox(f.src, { ...f.box, x: f.box.x - dx * f.box.w / 260, y: f.box.y - dy * f.box.w / 260 }); paintCrop(); }
+function closeCrop(save) { if (!crop) return; const { f, was } = crop; if (save) { cutFace(f); keepFaces(); drawSlots(); } else f.box = was; crop = null; $('crop').close(); }
+$('pick').onchange = e => addPictures(e.target.files, slotFor);
+$('zoom').oninput = e => { const { f, most } = crop; f.box = fitBox(f.src, { ...f.box, w: most / +e.target.value }); paintCrop(); };
+$('cropview').onpointerdown = e => e.target.setPointerCapture(e.pointerId);
+$('cropview').onpointermove = e => { if (e.buttons && crop) { const k = e.target.width / e.target.getBoundingClientRect().width; moveCrop(e.movementX * k, e.movementY * k); } };
+$('cropview').onkeydown = e => { const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (d) { e.preventDefault(); moveCrop(...d); } };
+$('cropdone').onclick = () => closeCrop(true);
+$('cropnew').onclick = () => { const i = crop.i; closeCrop(false); pickFor(i); };
+$('cropgone').onclick = () => { const i = crop.i; closeCrop(false); faces.splice(i, 1); keepFaces(); drawSlots(); faceSay('Your pictures stay in this browser and are never sent anywhere.'); };
+$('crop').addEventListener('cancel', e => { e.preventDefault(); closeCrop(false); });
+
+// An opponent with one of the pictures: a cartoon boxer in a tracksuit. The picture itself is never drawn on.
+const rivalShirt = z => ({ walker: '#4d6fa8', runner: '#d9343a', brute: '#6b4a8c', thrower: '#3f8f6b' })[z.kind];
+function drawRival(c, z, t, face) {
+  const { x, y, h } = place(z), K = KINDS[z.kind], fog = clamp((z.d - 2) / 9, 0, .5), wide = z.kind === 'brute' ? 1.35 : 1;
+  const col = s => { const v = mix(s, '#5b7d86', fog); return z.flash > 0 ? mix(v, '#ffffff', .6) : v; };
+  const own = rivalShirt(z), top = col(own), shade = col(mix(own, '#101c26', .3)), pants = col('#33476b'), ink = col('#101c26'), cream = col('#fff1cf'), glove = col('#2f93ab');
+  const step = Math.sin(z.phase), sway = Math.sin(z.phase * .5) * 3, up = z.windup > 0 ? clamp(1 - z.windup / z.windupMax, 0, 1) : 0;
+  const gone = z.dying > 0 ? 1 - z.dying / .75 : 0, fly = z.launch ? Math.sin(Math.min(1, gone * 1.2) * Math.PI) * h * .45 : 0;
+  c.save(); c.translate(x, y - fly); c.scale(h / 100, h / 100);
+  if (z.rise > 0) { const s = 1 - clamp(z.rise, 0, 1) ** 2; c.scale(s, s); } // steps in instead of climbing out of the ground
+  c.fillStyle = '#101c2666'; c.beginPath(); c.ellipse(0, 0, 24 * wide, 4, 0, 0, 7); c.fill();
+  if (z.dying > 0) { c.translate(0, 2); c.rotate(z.fall * Math.min(1, gone * 1.3) * 1.45); c.globalAlpha = Math.min(1, z.dying * 4); }
+  c.lineCap = c.lineJoin = 'round';
+  const limb = (pts, w, s) => { c.strokeStyle = s; c.lineWidth = w; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(...p) : c.moveTo(...p)); c.stroke(); };
+  for (const s of [-1, 1]) { const lift = Math.max(0, -s * step) * 6; limb([[s * 7 * wide, -38], [s * 8 * wide - step * 2, -20], [s * 8 * wide, -5 - lift]], 10 * wide, pants); limb([[s * 7 * wide, -2.5 - lift], [s * 12 * wide, -2.5 - lift]], 6, cream); }
+  c.translate(sway * .4, 0); c.rotate(sway * .008 + (z.reel > 0 ? z.fall * z.reel * .7 : 0));
+  c.fillStyle = top; c.beginPath(); c.moveTo(-15 * wide, -73); c.quadraticCurveTo(0, -79, 15 * wide, -73); c.lineTo(13 * wide, -35); c.lineTo(-13 * wide, -35); c.closePath(); c.fill();
+  c.fillStyle = shade; c.beginPath(); c.moveTo(15 * wide, -73); c.lineTo(13 * wide, -35); c.lineTo(6 * wide, -35); c.quadraticCurveTo(10 * wide, -56, 7 * wide, -76); c.fill();
+  c.strokeStyle = cream; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, -72); c.lineTo(0, -36); c.stroke(); c.fillStyle = cream; c.fillRect(-13 * wide, -38, 26 * wide, 3);
+  // the picture, in an oval
+  c.save(); c.translate(sway * .5, -90); c.rotate(z.tilt * .5 + sway * .02); const rx = z.kind === 'brute' ? 16 : 14.5, ry = rx * 1.25;
+  c.fillStyle = shade; c.fillRect(-5, ry - 5, 10, 9); c.fillStyle = ink; c.beginPath(); c.ellipse(0, 0, rx + 1.4, ry + 1.4, 0, 0, 7); c.fill();
+  c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 7); c.clip(); c.drawImage(face, -rx, -ry, rx * 2, ry * 2); c.restore();
+  // gloves: a guard below the chin, thrown high before a swing
+  const bob = Math.sin(z.phase * .7) * 1.5;
+  for (const s of [-1, 1]) {
+    if (z.jab?.t >= 0 && s === z.side) continue; // that fist is on its way to the player
+    const u = z.jab ? .5 : s === z.side ? up : up * .25, cov = z.guard > 0 ? 1 : 0; // the raised fist is the one that will punch
+    const hx = lerp(s * lerp(14, 27, u), s * 7.5, cov) * wide, hy = lerp(lerp(-60 + s * bob, -104, u), -84, cov), ex = s * lerp(lerp(22, 29, u), 15, cov) * wide, ey = lerp(lerp(-50, -82, u), -60, cov);
+    limb([[s * 14 * wide, -69], [ex, ey]], 9 * wide, s > 0 ? shade : top); limb([[ex, ey], [hx, hy]], 8 * wide, s > 0 ? shade : top);
+    c.fillStyle = ink; c.beginPath(); c.arc(hx, hy, 8.4 * wide, 0, 7); c.fill(); c.fillStyle = glove; c.beginPath(); c.arc(hx, hy, 7.2 * wide, 0, 7); c.fill(); c.fillStyle = cream; c.beginPath(); c.arc(hx - 2.4 * wide, hy - 2.6 * wide, 1.9 * wide, 0, 7); c.fill();
+  }
+  c.restore();
+}
+function drawBall(c, x, y, r, a) {
+  c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = '#101c26'; c.beginPath(); c.arc(0, 0, r * 1.18, 0, 7); c.fill(); c.fillStyle = '#ffd27a'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill();
+  c.strokeStyle = '#c9654a'; c.lineWidth = r * .14; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * r * 1.15, 0, r * .85, s > 0 ? 2.1 : -1.04, s > 0 ? 4.18 : 1.04); c.stroke(); } c.restore();
+}
+function drawIron(c, x, y, r, a) { // a prison ball with the end of its chain
+  c.save(); c.translate(x, y); c.rotate(a * .5); c.strokeStyle = '#101c26'; c.lineCap = 'round';
+  for (const [w, col] of [[.3, '#101c26'], [.16, '#8fa9ab']]) { c.strokeStyle = col; c.lineWidth = r * w; for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(r * (1.3 + i * .5), 0, r * .32, r * (i % 2 ? .06 : .2), 0, 0, 7); c.stroke(); } }
+  c.fillStyle = '#101c26'; c.beginPath(); c.arc(0, 0, r * 1.14, 0, 7); c.fill(); c.fillStyle = '#4c626c'; c.beginPath(); c.arc(0, 0, r, 0, 7); c.fill(); c.fillStyle = '#8fa9ab'; c.beginPath(); c.ellipse(-r * .35, -r * .4, r * .32, r * .18, -.7, 0, 7); c.fill(); c.restore();
+}
+const drawFoe = (c, z, t) => hasFaces() ? drawRival(c, z, t, faces[(z.face || 0) % faces.length].img) : drawZombie(c, z, t);
+const drawThrown = (c, x, y, r, a) => hasFaces() ? drawBall(c, x, y, r * .85, a) : drawIron(c, x, y, r * .85, a);
+
+// ---------- the water bottle: one floats past each wave ----------
+const BOTTLE_SECS = 9;
+function updateBottle(G, dt) {
+  if (G.bottleIn > 0 && G.wave) { G.bottleIn -= dt; if (G.bottleIn <= 0) G.bottle = { t: 0, dir: Math.random() > .5 ? 1 : -1, x: 0, y: 0, h: 0 }; }
+  const b = G.bottle; if (!b) return;
+  b.t += dt; const k = b.t / BOTTLE_SECS; if (k >= 1) { G.bottle = null; return; }
+  b.x = W * (b.dir > 0 ? lerp(.08, .92, k) : lerp(.92, .08, k)); b.y = H * (.3 + k * .1 + Math.sin(b.t * 1.7) * .03); b.h = H * .13;
+}
+function drinkBottle() { // the one place that turns a bottle into a life
+  const b = game.bottle; game.bottle = null;
+  if (game.hp < MAXHP) { game.hp++; pop(b.x, b.y - 20, '+1 life'); call('Extra life!', 1); } else { game.score += 250; pop(b.x, b.y - 20, '+250'); }
+  burst(b.x, b.y, 22, '#8fe0dc', H * .009); sfx.drink(); hud();
+}
+function drawBottle(c, b) {
+  c.save(); c.translate(b.x, b.y); c.rotate(Math.sin(b.t * 2.2) * .12); c.scale(b.h / 100, b.h / 100); c.lineJoin = c.lineCap = 'round';
+  c.strokeStyle = '#101c26'; c.lineWidth = 2.5; c.beginPath(); for (const q of [-58, -20, 20, 58]) { c.moveTo(q, -118); c.lineTo(0, -56); } c.stroke();
+  for (let i = 0; i < 4; i++) { c.fillStyle = i % 2 ? '#fff1cf' : '#d9343a'; c.beginPath(); c.moveTo(-60 + i * 30, -116); c.quadraticCurveTo(-45 + i * 30, -126, -30 + i * 30, -116); c.quadraticCurveTo((-30 + i * 30) * .8, -158, 0, -172); c.quadraticCurveTo((-60 + i * 30) * .8, -158, -60 + i * 30, -116); c.fill(); }
+  const shape = () => { c.beginPath(); c.moveTo(-8, -42); c.lineTo(8, -42); c.quadraticCurveTo(9, -31, 20, -24); c.lineTo(20, 44); c.quadraticCurveTo(20, 50, 14, 50); c.lineTo(-14, 50); c.quadraticCurveTo(-20, 50, -20, 44); c.lineTo(-20, -24); c.quadraticCurveTo(-9, -31, -8, -42); c.closePath(); };
+  shape(); c.lineWidth = 8; c.stroke(); c.fillStyle = '#d8f5f2'; c.fill(); c.save(); shape(); c.clip();
+  c.fillStyle = '#4fb8c9'; c.fillRect(-20, -18, 40, 70); c.fillStyle = '#2f93ab'; c.fillRect(9, -18, 12, 70); c.fillStyle = '#fff'; c.fillRect(-20, -4, 40, 27); c.fillStyle = '#2f93ab'; c.beginPath(); c.moveTo(0, -1); c.quadraticCurveTo(9, 10, 7, 14); c.arc(0, 13, 7, 0, Math.PI); c.quadraticCurveTo(-9, 10, 0, -1); c.fill(); c.fillStyle = '#ffffffb0'; c.fillRect(-15, -20, 4, 66); c.restore();
+  c.fillStyle = '#d9343a'; c.strokeStyle = '#101c26'; c.lineWidth = 4; c.beginPath(); c.roundRect(-10, -56, 20, 13, 3); c.stroke(); c.fill();
+  c.restore();
+}
+
+// ---------- throwing punches ----------
+const inReach = z => !z.dying && z.rise <= .2 && z.d < REACH;
+function throwPunch({ side, kind }) {
+  audio(); const glove = gloves[side], way = side === 'left' ? -1 : 1;
+  const swing = (x, y, r) => Object.assign(glove, { go: 1, kind, tx: x, ty: y, tr: r });
+  if (state === 'setup') { swing(W / 2, H * .42, H * .13); sfx.whoosh(); punchLearned(side, kind); return; }
+  if (state === 'over') { if (input === 'cam' && performance.now() - overAt > 1800) { swing(W / 2 + way * W * .3, H * .5, H * .13); sfx.hit(); overPunches++; overLine(); if (overPunches >= 3) again(); } return; }
+  if (state !== 'play' || countdown > 0 || game.wasBlock) return;
+  const G = game, aim = input === 'mouse' ? mouse.x : glove.x; G.thrown++; G.idle = 0;
+  // Anything close enough counts. The fist only decides which one, so nobody has to aim while moving fast.
+  const bone = G.bones.filter(b => b.t > .3).sort((a, b) => b.t - a.t)[0];
+  const near = G.zombies.filter(inReach).sort((a, b) => (a.d + Math.abs(a.x1 - aim) * 2.4) - (b.d + Math.abs(b.x1 - aim) * 2.4))[0];
+  const bottle = G.bottle && (Math.abs(G.bottle.x / W - aim) < .2 || !near);
+  if (bone) {
+    swing(bone.sx, bone.sy, H * .15); bone.gone = true; landed(); G.score += 75; burst(bone.sx, bone.sy, 14, '#fff1cf', 7); pop(bone.sx, bone.sy, 'Smashed +75'); sfx.block(); return hud();
+  }
+  if (bottle) { swing(G.bottle.x, G.bottle.y, H * .13); landed(); return drinkBottle(); }
+  if (!near) { swing(W * lerp(.5, aim, .4), H * .44, H * .13); sfx.whoosh(); return; }
+  const z = near, K = HIT[kind], p = place(z), low = kind === 'uppercut' ? .78 : .84, x = p.x, y = p.y - p.h * low, times = 1 + Math.min(4, Math.floor(G.combo / 5));
+  swing(x, y, p.h * .16);
+  if (z.guard > 0 && kind === 'straight' && ++z.cracks < 3) { // covered up: straight punches bounce off, the third one gets through
+    G.comboT = 2.6; z.reel = .1; sfx.block(); stars.push({ x, y, t: .1, r: H * .05 }); pop(x, y - 24, 'Guarded'); return;
+  }
+  if (z.guard > 0) { pop(x, y - 60, 'Guard broken'); z.guard = 0; z.cracks = 0; z.wait = 1; }
+  landed(kind);
+  if (z.open > 0) pop(x, y - 60, 'Double damage');
+  z.hp -= K.dmg * (z.open > 0 ? 2 : 1); z.flash = .09; z.reel = .35; z.fall = kind === 'uppercut' ? (Math.random() > .5 ? 1 : -1) : -way; z.push = K.push * (z.kind === 'brute' ? .45 : 1);
+  shake = Math.max(shake, calm ? 0 : 4 + K.dmg * 4); stars.push({ x, y, t: .16, r: H * (.06 + K.dmg * .025) }); burst(x, y, 5 + K.dmg * 5, hasFaces() ? '#ffd27a' : '#d9343a', p.h * .012 + 2);
+  if (kind === 'straight') sfx.hit(); else sfx.heavy();
+  const pts = K.pts * times;
+  if (z.hp <= 0) {
+    const all = pts + KINDS[z.kind].points; if (z.windup > 0 || z.jab) { G.attack = Math.min(1, FIGHT.gap(G.wave)); call('Countered!', .7, false, true); } z.jab = null; z.guard = 0; z.dying = .75; z.launch = kind === 'uppercut'; z.windup = 0; G.kills++; G.score += all; pop(x, y - 24, (kind === 'straight' ? 'Down' : kind === 'hook' ? 'Hooked' : 'Launched') + ' +' + all);
+    if (kind !== 'straight') G.slow = calm ? 0 : .12;
+  } else {
+    G.score += pts; pop(x, y - 24, (kind === 'straight' ? '' : kind === 'hook' ? 'Hook ' : 'Uppercut ') + '+' + pts);
+    if (z.windup > (G.wave < 2 ? 0 : z.windupMax * .45) && kind !== 'straight') { // from level 2 only while the fist is still going up
+      z.windup = 0; z.jab = null; z.wait = rand(1, 2); G.attack = Math.min(1, FIGHT.gap(G.wave)); call('Countered!', .7, false, true); } // big punches break up a swing
+    else if (!z.windup && !z.jab && z.kind !== 'thrower' && Math.random() < FIGHT.guard(G.wave) * .6) coverUp(z);
+  }
+  hud();
+}
+function landed(kind) {
+  const G = game; G.landed++; if (kind) G.kinds[kind]++;
+  G.combo++; G.comboT = 2.6; G.best = Math.max(G.best, G.combo);
+  if (G.combo % 5 === 0 && G.combo <= 20) { call('Combo x' + (1 + G.combo / 5), .8); sfx.combo(G.combo / 5); }
+}
+const coverUp = z => { z.guard = rand(1.1, 1.9); z.cracks = 0; };
+function strike(z) {
+  const safe = game.wasBlock && game.blockFor < 3.6;
+  if (safe) { game.score += 50; sfx.block(); shake = calm ? 0 : 9; call(z && z.left <= 0 ? 'Blocked! Hit back!' : 'Blocked!', .8, false, true); }
+  else { game.hp--; buzz(80); game.combo = 0; sfx.hurt(); shake = calm ? 0 : 22; call(game.wasBlock ? 'Lower your arms between blocks!' : 'Ouch!', .9, false, true); game.hurt = .35; if (game.hp <= 0) return finish(); }
+  if (z && z.left <= 0) { z.wait = safe ? .9 : .3; z.push = safe ? 1.2 : .4; if (safe) { z.reel = .5; z.open = 1.4; } } // a blocked enemy is open for a moment
+  hud();
+}
+function update(dt) {
+  const G = game; G.t += dt; G.idle += dt;
+  const block = input === 'cam' ? track.blocking : mouse.block;
+  if (block && !G.wasBlock) { G.blocks++; G.blockFor = 0; }
+  G.wasBlock = block; if (block) { G.blockFor += dt; G.idle = 0; }
+  G.callT -= dt; if (G.callT <= 0 && G.call) call('', 0);
+  G.hurt = Math.max(0, (G.hurt || 0) - dt);
+  if (G.combo) { G.comboT -= dt * (G.zombies.some(inReach) ? 1 : .3); if (G.comboT <= 0) { G.combo = 0; hud(); } }
+  updateBottle(G, dt);
+  // spawning
+  if (!G.queue.length && !G.zombies.length && !G.bones.length) { G.rest -= dt; if (G.rest <= 0) { G.rest = 4; nextWave(); } else if (G.wave && G.rest < 3.4 && !G.call) call('Level ' + G.wave + ' clear', 1.8); }
+  G.next -= dt;
+  if (G.queue.length && G.next <= 0 && G.zombies.length < 3 + Math.min(2, G.wave / 2)) { spawn(G.queue.shift()); G.next = rand(.5, 1.2) * Math.max(.55, 1.1 - G.wave * .07); }
+  G.attack -= dt;
+  for (const z of G.zombies) {
+    z.flash -= dt; z.reel = Math.max(0, z.reel - dt); z.open = Math.max(0, z.open - dt);
+    if (z.push > 0) { z.d = Math.min(5, z.d + z.push * dt * 1.8); z.push = Math.max(0, z.push - dt * 6); }
+    if (z.dying > 0) { z.dying -= dt; if (z.dying <= 0) z.gone = true; continue; }
+    if (z.rise > 0) { z.rise -= dt * 1.5; continue; }
+    if (z.jab) { // the fist is on its way
+      const j = z.jab, was = j.t; j.t += dt; if (was < 0 && j.t >= 0) sfx.whoosh();
+      if (j.t >= JAB) {
+        z.left--; z.jab = z.left > 0 ? { t: -.32 } : null; strike(z); if (state !== 'play') return;
+        if (z.jab) z.side = -z.side; else G.attack = FIGHT.gap(G.wave) + (G.wasBlock ? .8 : 0); // a good block earns a moment to hit back
+      }
+      continue;
+    }
+    if (z.guard > 0) { z.guard -= dt; if (z.guard <= 0) z.wait = Math.min(z.wait, .4); }
+    if (z.reel > 0 && z.windup <= 0) { z.wait -= dt; continue; } // getting hit doesn't stop it from planning its own punch
+    const far = z.kind === 'thrower' && z.throws > 0, stop = far ? 4 : NEAR + .1;
+    if (z.d > stop) { const queued = z.d < 2.2 && G.zombies.some(o => o !== z && !o.dying && o.d < z.d && o.d < 1.9 && Math.abs(o.x1 - z.x1) < .12); if (!queued) z.d = Math.max(stop, z.d - z.speed * dt * (.55 + z.d * .18)); z.phase += dt * 5 * z.speed / .62; if (z.d > (far ? stop + .5 : 2.4) && z.windup <= 0) continue; }
+    if (z.windup > 0) {
+      z.windup -= dt;
+      if (z.windup <= 0) {
+        if (far) { const p = place(z); G.bones.push({ x0: p.x, y0: p.y - p.h, x1: rand(.35, .65) * W, t: 0, sx: p.x, sy: p.y - p.h, r: 4 }); z.throws--; z.wait = rand(1.4, 2.4); }
+        else z.jab = { t: 0 };
+      }
+    } else {
+      z.wait -= dt; if (z.d <= stop) z.phase += dt * 2;
+      if (z.d <= 2.4 && !far && !z.met) { z.met = true; if (Math.random() < FIGHT.guard(G.wave)) coverUp(z); }
+      const busy = G.zombies.some(o => o !== z && (o.windup > 0 || o.jab)); // one at a time, so every attack can be seen coming
+      if (z.wait <= 0 && z.guard <= 0 && G.attack <= 0 && !G.bones.length && !busy) {
+        z.windup = z.windupMax = far ? .8 : FIGHT.tell(G.wave) * (z.kind === 'runner' ? .92 : z.kind === 'brute' ? 1.15 : 1); G.attack = FIGHT.gap(G.wave); z.side = Math.random() > .5 ? 1 : -1;
+        if (!far) { z.left = FIGHT.punches(G.wave); call(z.left > 1 ? 'Keep blocking!' : 'Block!', z.windup + z.left * .5, true); sfx.warn(); }
+      }
+    }
+  }
+  for (const b of G.bones) {
+    if (b.gone) continue;
+    const was = b.t; b.t += dt / FIGHT.flight(G.wave); const k = b.t * b.t;
+    if (was < .3 && b.t >= .3) { call('Punch it or block!', 1.2, true); sfx.warn(); }
+    b.sx = lerp(b.x0, b.x1, b.t); b.sy = lerp(b.y0, H * .42, b.t) - Math.sin(b.t * Math.PI) * H * .12; b.r = lerp(5, H * .13, k);
+    if (b.t >= 1) { b.gone = true; strike(null); if (state !== 'play') return; }
+  }
+  G.zombies = G.zombies.filter(z => !z.gone); G.bones = G.bones.filter(b => !b.gone);
+  // guidance
+  let tip = ''; const close = G.zombies.some(inReach);
+  if (input === 'cam') {
+    const now = performance.now(), { left, right } = track.arms, hang = a => a.now && a.now.y < -.5;
+    tip = now - track.bodyAt > 1500 ? 'Step back into view' : close && G.idle > 3 ? (hang(left) && hang(right) ? 'Fists up, then punch!' : 'Punch! Bring your fist back after each one') : G.bottle ? 'Punch the water bottle for an extra life' : G.t < 7 && !close ? 'Let them come close, then punch' : '';
+  } else tip = G.t < 9 ? TOUCH ? 'Tap to punch, swipe sideways for a hook, swipe up for an uppercut' : 'Click to punch, right-click for a hook, hold Space to block' : G.bottle ? 'Punch the water bottle for an extra life' : '';
+  if (G.newsT > 0) { G.newsT -= dt; tip = G.news || tip; }
+  $('hint').hidden = !tip; if ($('hint').textContent !== tip) $('hint').textContent = tip;
+}
+function hud() {
+  $('hearts').textContent = '♥'.repeat(Math.max(0, game.hp)); $('hearts').setAttribute('aria-label', game.hp + ' lives left');
+  $('score').textContent = game.score.toLocaleString('en'); $('wave').textContent = game.wave ? 'Level ' + game.wave : '';
+  const c = game.combo; $('combo').hidden = c < 2; $('combo').innerHTML = `<b>${c}</b> hits${c >= 5 ? ' &times;' + (1 + Math.min(4, Math.floor(c / 5))) : ''}`;
+}
+function overLine() { $('overtip').textContent = input === 'cam' ? overPunches ? 3 - overPunches + ' more to play again' : 'Throw 3 punches to play again.' : ''; }
+function finish() {
+  const best = store.get('best', 0), G = game; G.hurt = 0; hud(); call('', 0); $('hint').hidden = true;
+  if (G.score > best) store.set('best', G.score);
+  $('overhead').textContent = G.score > best ? 'New best score' : 'They got you';
+  $('stats').innerHTML = [['Score', G.score.toLocaleString('en')], ['Best', Math.max(best, G.score).toLocaleString('en')], ['Level', G.wave], [hasFaces() ? 'Knockouts' : 'Zombies', G.kills], ['Punches landed', G.landed + ' of ' + G.thrown], ['Hooks', G.kinds.hook], ['Uppercuts', G.kinds.uppercut], ['Best combo', G.best], ['Blocks', G.blocks]].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
+  overAt = performance.now(); overPunches = 0; overLine(); show('over');
+}
+
+// ---------- webcam setup: the player teaches the game their own punches ----------
+const STEP = { view: 0, guard: 1, left: 2, right: 3, block: 4 }, FULL = [0, 1, 2, 3, 4], QUICK = [0, 1];
+let setupStep = 0, setupT = 0, setupBlocked = false;
+const teach = { path: FULL, saved: null, win: [], tops: [], open: null, since: 0 };
+const middle = list => [...list].sort((a, b) => a - b)[list.length >> 1];
+// Saved as how far each arm travels from its guard, in shoulder widths, so it fits any distance from the camera.
+const savedFists = () => { const v = store.get('fists', null); return v?.v === 1 && v.left && v.right ? v : null; };
+function startSetup(full = false) {
+  resetTracking(); const saved = full ? null : savedFists();
+  Object.assign(teach, { path: saved ? QUICK : FULL, saved, win: [], tops: [], open: null, since: 0 });
+  setupStep = 0; setupT = 0; setupBlocked = false; game = null; show('setup'); drawSteps();
+}
+function drawSteps() {
+  [...$('steps').children].forEach((li, i) => { li.className = i < setupStep ? 'done' : i === setupStep ? 'now' : ''; li.hidden = !teach.path.includes(i); });
+  for (const k of ['left', 'right']) $('count-' + k).textContent = (setupStep === STEP[k] ? teach.tops.length : 0) + ' of 3';
+}
+function punchLearned(side) { // a punch during the lessons: note how far that arm goes until it comes back
+  const want = setupStep === STEP.left ? 'left' : setupStep === STEP.right ? 'right' : null; if (!want) return;
+  const a = track.arms[want]; teach.wrong = side !== want && a.now.lift - a.guard.lift < .25;
+  if (!teach.wrong) teach.open = { a, until: performance.now() + 450, lift: a.now.lift, reach: a.now.reach };
+}
+function stepSetup(dt, now) {
+  let done = false, note = ''; teach.since += dt; const { left, right } = track.arms, here = now - track.bodyAt < 500;
+  if (setupStep === STEP.view) { setupT = here ? setupT + dt : 0; done = setupT > .8; }
+  else if (setupStep === STEP.guard) {
+    const up = here && [left, right].every(a => a.now && a.now.y > -.25 && a.now.lift < -.3) && !track.blocking;
+    if (up && left.now !== teach.win.at(-1)?.left) teach.win.push({ t: now, left: left.now, right: right.now });
+    teach.win = up ? teach.win.filter(o => now - o.t < 900) : [];
+    const w = teach.win, spread = (k, n) => { const v = w.map(o => o[k][n]); return Math.max(...v) - Math.min(...v); };
+    const still = w.length >= 5 && ['left', 'right'].every(k => spread(k, 'lift') < .22 && spread(k, 'y') < .3); setupT = still ? setupT + dt : 0;
+    note = up ? 'Good. Hold it there.' : here && [left, right].some(a => a.now?.lift >= -.3) ? 'Let your elbows drop down to your ribs.' : '';
+    if (setupT > .7) {
+      for (const k of ['left', 'right']) {
+        const a = track.arms[k], gain = teach.saved?.[k];
+        for (const n of ['lift', 'reach', 'x', 'y']) a.guard[n] = middle(w.map(o => o[k][n]));
+        a.home = a.guard.lift; // until it is taught, expect a smallish punch so that none is missed
+        a.peak = { lift: a.guard.lift + (gain?.lift ?? .5), reach: a.guard.reach + (gain?.reach ?? .13) };
+      }
+      done = true;
+    }
+  } else if (setupStep === STEP.left || setupStep === STEP.right) {
+    const o = teach.open;
+    if (o) {
+      o.lift = Math.max(o.lift, o.a.now.lift); o.reach = Math.max(o.reach, o.a.now.reach);
+      if (now > o.until) { teach.tops.push({ lift: o.lift - o.a.guard.lift, reach: o.reach - o.a.guard.reach }); teach.open = null; drawSteps(); }
+    }
+    const k = setupStep === STEP.left ? 'left' : 'right';
+    note = teach.wrong ? `That was the other fist. Use your ${k} one.` : teach.tops.length ? 'Nice. Bring your fist back to your chin each time.' : teach.since > 7 ? 'Punch straight out at shoulder height, all the way, then pull back.' : '';
+    if (teach.tops.length >= 3) { const a = track.arms[k], gain = { lift: clamp(middle(teach.tops.map(t => t.lift)), .4, 1.1), reach: clamp(middle(teach.tops.map(t => t.reach)), .1, .3) }; a.gain = gain; a.peak = { lift: a.guard.lift + gain.lift, reach: a.guard.reach + gain.reach }; done = true; }
+  } else { // block
+    if (track.blocking) { setupT += dt; if (setupT > .25) setupBlocked = true; }
+    note = setupBlocked ? 'Blocked! Now lower your arms.' : ''; done = setupBlocked && !track.blocking;
+  }
+  if ($('note').textContent !== note) $('note').textContent = note;
+  if (done) advance();
+}
+function advance() {
+  const next = teach.path.find(n => n > setupStep);
+  Object.assign(teach, { win: [], tops: [], open: null, wrong: false, since: 0 }); setupT = 0; sfx.ding(); $('note').textContent = '';
+  if (next === undefined) {
+    const { left, right } = track.arms; if (left.gain && right.gain) store.set('fists', { v: 1, left: left.gain, right: right.gain });
+    setupStep = STEP.block + 1; newGame(); countdown = 3; return;
+  }
+  setupStep = next; drawSteps();
+}
+
+// ---------- screens ----------
+function show(s) {
+  state = s; document.body.className = s;
+  $('title').hidden = s !== 'title'; $('setup').hidden = s !== 'setup'; $('panel').hidden = s !== 'pause'; $('over').hidden = s !== 'over';
+  $('hud').hidden = !(s === 'play' || s === 'pause' || s === 'over'); $('gear').hidden = !(s === 'play' || s === 'setup');
+  $('shield').hidden = !(TOUCH && input === 'mouse' && s === 'play'); stayAwake(input === 'cam' && s !== 'title' && s !== 'pause');
+  $('cambox').hidden = input !== 'cam' || s === 'title'; $('recal').hidden = input !== 'cam';
+}
+function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
+function pause() { if (state === 'play' || state === 'setup') { before = state; show('pause'); } }
+function resume() { if (state === 'pause') { show(before); if (before === 'play') countdown = input === 'cam' ? 2 : 0; } }
+function toTitle() { wantFull = false; $('relearn').hidden = !savedFists(); closeCamera(); input = 'mouse'; game = null; bits = []; $('load').hidden = true; $('play').disabled = false; show('title'); }
+function again() { newGame(); if (input === 'cam') countdown = 3; }
+
+let wantFull = false; // set by the title's Teach button
+$('play').onclick = async () => {
+  audio(); $('play').disabled = true; say('Allow the webcam if your browser asks. If the page reloads after that, press Play with webcam again.');
+  try { await openCamera(); }
+  catch (e) {
+    $('play').disabled = false;
+    say(e.name === 'NotFoundError' ? 'No webcam was found. Plug one in and try again, or practise without it.' : e.name === 'NotReadableError' ? 'Another app is using the webcam. Close it and try again.' : e.name === 'NotAllowedError' ? 'The camera is blocked here. Open this page in Chrome, Edge or Safari and allow the camera, or practise without it.' : 'The webcam did not start (' + e.name + ').');
+    return;
+  }
+  say('Loading body tracking, about 21 MB the first time.'); $('load').hidden = false;
+  try { await loadModels(p => { $('load').firstElementChild.style.width = Math.min(100, p * 100) + '%'; if (p > .98) say('Starting the tracker. This can freeze for a few seconds.'); }); }
+  catch (e) { console.error(e); closeCamera(); $('play').disabled = false; $('load').hidden = true; say('The tracking files could not load. Check your connection and try again. Details: ' + String(e?.message || e).slice(0, 140)); return; }
+  if (!stream?.active) return;
+  say(''); $('load').hidden = true; $('play').disabled = false; input = 'cam'; track.on = true; startSetup(wantFull); wantFull = false;
+};
+$('mouse').onclick = () => { audio(); if ($('play').disabled) return; say(''); input = 'mouse'; newGame(); };
+$('skip').onclick = () => { if (state === 'setup') advance(); };
+$('gear').onclick = pause; $('resume').onclick = resume; $('recal').onclick = () => startSetup(true); $('relearn').onclick = () => { wantFull = true; $('play').click(); }; $('quit').onclick = $('home').onclick = toTitle;
+$('again').onclick = again;
+$('sound').value = settings.sound; $('sound').oninput = () => { settings.sound = $('sound').value; store.set('settings', settings); };
+track.onPunch = throwPunch;
+// Touch: tap for a straight punch, swipe sideways for a hook, swipe up for an uppercut. The half of the screen picks the fist.
+const touches = new Map();
+function touchPunch(t, kind) { t.done = true; mouse.x = t.x / W; mouse.y = t.y / H; const side = t.x < W / 2 ? 'left' : 'right'; if (gloves[side].go < .35) { throwPunch({ side, kind }); buzz(12); } }
+stage.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && input === 'mouse' && state === 'play') touches.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+stage.addEventListener('pointermove', e => { const t = touches.get(e.pointerId); if (!t || t.done) return; const dx = e.clientX - t.x, dy = e.clientY - t.y; if (Math.hypot(dx, dy) > 34) touchPunch(t, -dy > Math.abs(dx) ? 'uppercut' : 'hook'); });
+stage.addEventListener('pointerup', e => { const t = touches.get(e.pointerId); touches.delete(e.pointerId); if (t && !t.done) touchPunch(t, 'straight'); });
+stage.addEventListener('pointercancel', e => touches.delete(e.pointerId));
+$('shield').onpointerdown = e => { e.preventDefault(); $('shield').setPointerCapture(e.pointerId); mouse.block = true; };
+$('shield').onpointerup = $('shield').onpointercancel = $('shield').onlostpointercapture = () => { mouse.block = false; };
+$('shield').oncontextmenu = e => e.preventDefault();
+if (TOUCH) { $('play').textContent = 'Play with camera'; $('mouse').textContent = 'Practise with touch'; $('stand').textContent = 'Prop the phone up at chest height and stand about two metres back in good light, with your head, elbows and hips in view. Turn the sound up. Your video stays on this phone and is never recorded or sent.'; }
+stage.addEventListener('pointermove', e => { mouse.x = e.clientX / W; mouse.y = e.clientY / H; });
+stage.addEventListener('contextmenu', e => { if (state === 'play') e.preventDefault(); });
+stage.addEventListener('pointerdown', e => {
+  mouse.x = e.clientX / W; mouse.y = e.clientY / H; if (e.pointerType === 'touch' || input !== 'mouse' || state !== 'play') return;
+  const side = gloves.left.go > .2 ? 'right' : gloves.right.go > .2 ? 'left' : mouse.side === 'left' ? 'right' : 'left'; if (gloves[side].go > .35) return;
+  mouse.side = side; throwPunch({ side, kind: e.button === 2 ? 'hook' : 'straight' });
+});
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'p') { state === 'pause' ? resume() : pause(); }
+  if (e.key === ' ' && state === 'play' && input === 'mouse') { mouse.block = true; e.preventDefault(); }
+});
+addEventListener('keyup', e => { if (e.key === ' ') mouse.block = false; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { mouse.block = false; pause(); } else if (input === 'cam' && state === 'over') stayAwake(true); });
+addEventListener('resize', resize); visualViewport?.addEventListener('resize', resize);
+
+// ---------- drawing ----------
+const poster = [['brute', 2.1, .88], ['walker', 1.6, .69], ['runner', 3.4, .56], ['thrower', 3.2, .97], ['walker', 6, .5], ['walker', 5.5, .79]].map(([kind, d, x], i) => ({ kind, face: i, d, x0: x, x1: x, shirt: KINDS[kind].shirts[i % KINDS[kind].shirts.length], phase: i * 2, tilt: (i % 3 - 1) * .18, windup: 0, windupMax: 1, flash: 0, dying: 0, rise: 0 }));
+function moveGloves(dt) {
+  for (const [k, way] of [['left', -1], ['right', 1]]) {
+    const o = gloves[k], f = track.glove[k], live = input === 'cam' && f && performance.now() - track.bodyAt < 400;
+    const x = live ? clamp(.5 + f.x * .2 + way * .06, .12, .88) : .5 + way * .17 + (input === 'mouse' ? (mouse.x - .5) * .25 : 0), y = live ? clamp(.72 - f.y * .16, .42, 1.15) : .78;
+    const s = 1 - Math.exp(-dt * 16); o.x = lerp(o.x, x, s); o.y = lerp(o.y, y, s); o.go = Math.max(0, o.go - dt / .3);
+  }
+}
+function drawGloves(c) {
+  const base = Math.min(H * .22, W * .26);
+  for (const [k, way] of [['left', -1], ['right', 1]]) {
+    const o = gloves[k]; let x = o.x * W, y = (o.y + cover * .6) * H, s = base;
+    if (o.go > 0) { // out fast, back slower, with a curve that shows the kind of punch
+      const k = o.go > .72 ? (1 - o.go) / .28 : o.go / .72, e = Math.sin(k * Math.PI / 2), bow = Math.sin(e * Math.PI) * H * .2;
+      x = lerp(x, o.tx, e) + (o.kind === 'hook' ? way * bow : 0); y = lerp(y, o.ty, e) + (o.kind === 'uppercut' ? bow : 0); s = lerp(s, Math.max(o.tr * 1.15, base * .55), e);
+    }
+    drawGlove(c, x, y, s, way);
+  }
+}
+function render(t, dt) {
+  g.save();
+  shake = Math.max(0, shake - dt * 50); if (shake && !calm) g.translate(rand(-1, 1) * shake, rand(-1, 1) * shake);
+  g.drawImage(back, 0, 0, W, H);
+  const list = game ? game.zombies : state === 'title' && W > 760 ? poster : [];
+  if (list === poster && !calm) poster.forEach(z => z.phase += dt * 1.6);
+  [...list].sort((a, b) => b.d - a.d).forEach(z => {
+    if (game && inReach(z)) { const p = place(z); g.strokeStyle = z.windup > 0 ? '#ff5a3c' : '#ffd27a'; g.lineWidth = 5; g.beginPath(); g.ellipse(p.x, p.y, p.h * .3, p.h * .06, 0, 0, 7); g.stroke(); } // close enough to punch
+    drawFoe(g, z, t);
+  });
+  if (game?.bottle) drawBottle(g, game.bottle);
+  if (game) for (const z of game.zombies) if (z.jab && z.jab.t >= 0) drawJab(g, z);
+  if (game) for (const b of game.bones) drawThrown(g, b.sx, b.sy, b.r, b.t * 14);
+  cover = lerp(cover, (state === 'setup' ? track.blocking : game?.wasBlock) ? 1 : 0, 1 - Math.exp(-dt * 18));
+  moveGloves(dt); if (state === 'play' || state === 'over' || (state === 'pause' && before === 'play')) drawGloves(g);
+  if (cover > .01) drawArms(g, cover);
+  for (const s of stars) { s.t -= dt; g.fillStyle = '#ffe9a8'; g.beginPath(); for (let i = 0; i < 18; i++) { const a = i * Math.PI / 9 + s.x, r = (i % 2 ? .42 : 1) * s.r * (1.3 - s.t * 2); g.lineTo(s.x + Math.cos(a) * r, s.y + Math.sin(a) * r); } g.fill(); }
+  stars = stars.filter(s => s.t > 0);
+  for (const b of bits) {
+    b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt; if (!b.text) b.vy += 900 * dt;
+    if (b.text) { g.font = '400 24px "Bowlby One",Impact,sans-serif'; g.textAlign = 'center'; g.lineWidth = 5; g.strokeStyle = '#101c26'; g.lineJoin = 'round'; g.strokeText(b.text, b.x, b.y); g.fillStyle = '#fff1cf'; g.fillText(b.text, b.x, b.y); }
+    else { g.fillStyle = b.col; g.beginPath(); g.arc(b.x, b.y, b.r, 0, 7); g.fill(); }
+  }
+  bits = bits.filter(b => b.life > 0);
+  g.restore();
+  if (game?.hurt > 0) { g.fillStyle = `rgba(217,52,58,${game.hurt * 1.6})`; g.fillRect(0, 0, W, H); }
+}
+let last = performance.now();
+function loop(now) {
+  let dt = clamp((now - last) / 1000, .001, .1); last = now;
+  try { trackFrame(performance.now()); } catch (e) { console.error('tracking', e); }
+  if (state === 'setup') stepSetup(dt, performance.now());
+  if (state === 'play') {
+    if (countdown > 0) { countdown -= dt; $('call').className = 'big'; $('call').textContent = countdown > 0 ? Math.ceil(countdown) : ''; }
+    else { if (game.slow > 0) { game.slow -= dt; dt *= .25; } update(dt); }
+  }
+  render(now / 1000, dt);
+  requestAnimationFrame(loop);
+}
+resize(); document.fonts?.ready.then(resize); drawSlots(); loadFaces(); $('relearn').hidden = !savedFists(); show('title'); requestAnimationFrame(loop);
+window.deadPunch = { faces, loadModels, track, teach, gloves, throwPunch, settings, get models() { return models; }, get state() { return state; }, get game() { return game; }, get step() { return setupStep; } }; // for testing from the console
+</script>
+</body>
+</html>
