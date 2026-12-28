@@ -71,18 +71,14 @@ body.setup #cambox{left:clamp(16px,4vw,60px);top:50%;bottom:auto;transform:trans
 #setup{left:auto;width:41vw;padding:70px clamp(16px,3vw,44px) 24px 0;justify-content:center}
 #steps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 #note{min-height:3em;font-weight:700;text-shadow:0 1px 3px var(--plum)}
-#steps li{padding:9px 14px;border-radius:0;background:#1b1428b8;opacity:.62}
+#steps li{padding:9px 14px;border-radius:0;background:var(--cream);color:var(--plum)}
 #steps li b{display:block;font-size:19px}
-#steps li.now{opacity:1;background:var(--cream);color:var(--plum)}
-#steps li.done{opacity:1;background:var(--moss);color:var(--plum)}
-#steps li:not(.now) span{display:none}
-#steps li.done b::after{content:" \2713"}
 #panel,#over{background:#1b1428d9;align-items:center;text-align:center}
 #panel .set{display:grid;grid-template-columns:auto minmax(0,220px);gap:14px 20px;align-items:center;text-align:left}
 #panel input[type=range]{width:100%;height:44px;accent-color:var(--blood)}
 #stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px}
 #stats b{display:block;font:400 43px/1.1 "Jersey 10",Impact,sans-serif;color:var(--sun)}
-@media(max-width:760px){#hearts{height:18px;background-size:24px 18px}#score{font-size:26px}#title p{max-width:34em}body.setup #cambox{top:70px;transform:none;left:16px;width:min(calc(100vw - 32px),46vh)}#setup{width:100%;justify-content:flex-end;padding:16px}#wave{top:56px;right:20px}#hint{bottom:auto;top:96px;max-width:80%}#steps li:not(.now){display:none}}
+@media(max-width:760px){#hearts{height:18px;background-size:24px 18px}#score{font-size:26px}#title p{max-width:34em}body.setup #cambox{top:70px;transform:none;left:16px;width:min(calc(100vw - 32px),46vh)}#setup{width:100%;justify-content:flex-end;padding:16px}#wave{top:56px;right:20px}#hint{bottom:auto;top:96px;max-width:80%}}
 @media(max-height:700px){#title{gap:12px}#title h1{font-size:clamp(44px,8vw,86px);max-width:none}}
 #title{background:linear-gradient(90deg,#1b1428ee,#1b1428b0 42%,#1b142800 66%)}
 @media(max-width:760px){#title{background:#1b1428a8}}
@@ -95,8 +91,8 @@ button{touch-action:manipulation}
 #shield:active{background:var(--sun)}
 body.play:has(#shield:not([hidden])) #hint{bottom:122px;max-width:92%;width:max-content}
 @media(max-width:760px){#hint{bottom:215px;max-width:92%;width:max-content}#wave{top:22px;right:76px;font-size:17px}#combo{top:66px}#hearts{top:22px}#score{max-width:40vw}#score{top:54px;left:20px;transform:none;font-size:24px}#call{top:13%}body.setup #cambox{max-height:none}#stats{gap:10px 22px}#stats b{font-size:26px}}
-@media(max-width:760px) and (orientation:portrait){#cam{max-height:40vh;object-fit:contain;width:auto;max-width:100%}body.setup #cambox{width:auto;max-width:calc(100vw - 32px)}#setup{gap:10px;padding-bottom:24px}#steps li{padding:7px 12px}#steps li:not(.now):not(.done){display:none}}
-@media(max-height:480px){.screen{padding-block:14px;gap:9px}#title p{font-size:15px}#title .small{font-size:13px}#setup{padding-top:14px;gap:8px}#steps{gap:5px}#steps li{padding:5px 12px}#steps li b{font-size:16px}#steps li:not(.now){display:none}body.setup #cambox{width:min(50vw,calc((100vh - 70px)*1.33))}#panel{gap:12px}#stats b{font-size:24px}}
+@media(max-width:760px) and (orientation:portrait){#cam{max-height:40vh;object-fit:contain;width:auto;max-width:100%}body.setup #cambox{width:auto;max-width:calc(100vw - 32px)}#setup{gap:10px;padding-bottom:24px}#steps li{padding:7px 12px}}
+@media(max-height:480px){.screen{padding-block:14px;gap:9px}#title p{font-size:15px}#title .small{font-size:13px}#setup{padding-top:14px;gap:8px}#steps{gap:5px}#steps li{padding:5px 12px}#steps li b{font-size:16px}body.setup #cambox{width:min(50vw,calc((100vh - 70px)*1.33))}#panel{gap:12px}#stats b{font-size:24px}}
 @media(max-width:760px){#hint,body.play:has(#shield:not([hidden])) #hint{top:auto}}
 @media(max-width:760px),(max-height:480px){#title .row{order:1}#title #load,#title #msg{order:2}#title .small{order:4}}
 @media(max-height:480px){#score{left:20px;top:50px;transform:none;font-size:24px}#call{top:16%;font-size:clamp(26px,5vw,40px)}#shield{left:auto;right:18px;bottom:16px;transform:none;width:120px;height:92px}body.play:has(#shield:not([hidden])) #hint,#hint{bottom:14px;font-size:15px;max-width:60%}#hint{padding:6px 12px}}
@@ -131,6 +127,13 @@ body.ult #hud>:not(#call),body.ult #pad,body.ult #shield,body.ult #cambox,body.u
 @media(max-width:760px),(max-height:480px){#power{top:86px;font-size:19px}#power span{width:92px;height:12px}}
 @media(max-height:480px){#power{top:80px}body:has(#shield:not([hidden])) #tools{flex-direction:row;right:160px;bottom:78px}}
 @media(max-width:760px) and (min-height:481px){body:has(#shield:not([hidden])) #tools{flex-direction:row}body.play:has(#sword:not([hidden])) #hint{bottom:196px}}
+#stepno{margin:0;font:400 22px "Jersey 10",system-ui,sans-serif}#steps li span{font-size:21px;line-height:1.3;display:block;margin-top:4px}#steps li b{font-size:38px}#note{font-size:29px;margin:0}
+#sayword{display:block;font:400 64px/1.1 "Jersey 10",system-ui,sans-serif;color:var(--blood);margin-top:6px}
+#pips{display:flex;gap:9px;flex-wrap:wrap;min-height:20px}#pips i{width:20px;height:20px;background:var(--plum);box-shadow:inset 0 0 0 3px var(--cream)}#pips i.on{background:var(--moss)}
+#spot{position:relative;height:18px;margin:12px 0 4px;background:linear-gradient(90deg,var(--blood) 10%,var(--moss) 10% 90%,var(--blood) 90%)}#spot i{position:absolute;top:-5px;width:8px;height:28px;margin-left:-4px;background:var(--plum)}#spot.none i{display:none}
+@media(max-width:760px){#steps li b{font-size:30px}#steps li span{font-size:18px}#note{font-size:23px;min-height:2.3em}#sayword{font-size:52px}}
+@media(max-height:480px){#steps li b{font-size:25px}#steps li span{font-size:16px}#note{font-size:20px;min-height:2.3em}#sayword{font-size:40px}#stepno{font-size:18px}}
+@media(min-width:1000px) and (min-height:560px){#steps li{padding:14px 20px}#steps li b{font-size:46px}#steps li span{font-size:24px}#note{font-size:34px}#sayword{font-size:92px}#stepno{font-size:26px}#pips i{width:24px;height:24px}}
 </style>
 </head>
 <body>
@@ -140,22 +143,29 @@ body.ult #hud>:not(#call),body.ult #pad,body.ult #shield,body.ult #cambox,body.u
 <section id="title" class="screen">
   <h1>Dead Punch</h1>
   <p id="intro">Zombie inmates have taken over the cell block. Let them come close, then throw jabs, hooks and uppercuts, and cross your arms in an X to block. Level 2 unlocks a sword, level 3 your ultimate.</p>
-  <div class="row"><button id="play" class="go">Play with webcam</button><button id="mouse">Practise with mouse</button><button id="relearn" class="quiet" hidden>Teach my punches again</button></div>
+  <div class="row"><button id="play" class="go">Play with webcam</button><button id="mouse">Practise with mouse</button><button id="relearn" class="quiet" hidden>Teach my moves again</button></div>
   <div id="load" hidden><i></i></div>
   <p id="msg" role="status" hidden></p>
-  <p class="small" id="stand">Stand about two metres back in good light, with your head, elbows and hips in view and room to swing. Say “straight”, “left”, “right” or “backward” to move. Your video stays in this browser. Your browser turns your voice into words and may send it to its maker for that.</p>
+  <p class="small" id="stand">Stand about two metres back in good light, with your head, elbows and hips in view and room to swing. Say “straight”, “left”, “right” or “backward” to move. The game first learns your moves and your voice, which takes a minute or two. Your video and your recorded words stay in this browser. The browser’s own speech recognition helps out, and may send sound to its maker.</p>
   <p class="small"><a href="how-to-play/">How to play and privacy</a></p>
   <noscript><p>Dead Punch needs JavaScript to run.</p></noscript>
 </section>
 
 <section id="setup" class="screen" hidden>
+  <p id="stepno"></p>
   <ol id="steps">
-    <li><b>Step into view</b><span>Stand back until your head, elbows and hips are in the picture, facing the camera.</span></li>
+    <li><b>Find your spot</b><span>Stand about two metres back, facing the camera, with your head, elbows and hips in the picture.</span><div id="spot"><i></i></div></li>
     <li><b>Fists up</b><span>Both fists by your chin, elbows down at your ribs. Hold still.</span></li>
-    <li><b>Punch with your left</b><span>Three straight punches at the camera. Pull back to your chin after each. <i id="count-left">0 of 3</i></span></li>
-    <li><b>Punch with your right</b><span>Three more with the other fist. <i id="count-right">0 of 3</i></span></li>
+    <li><b>Punch with your left</b><span>Three straight punches at the camera. Pull back to your chin after each.</span></li>
+    <li><b>Punch with your right</b><span>Three more with the other fist.</span></li>
+    <li><b>Hook</b><span>Swing a fist out wide and around, two times. Either fist.</span></li>
+    <li><b>Uppercut</b><span>Dip a fist down, then drive it up, two times. Either fist.</span></li>
     <li><b>Block</b><span>Cross your forearms in an X in front of your face. Then lower them.</span></li>
+    <li><b>Draw your sword</b><span>Raise your index finger beside your head, other fingers closed. Hold it still.</span></li>
+    <li><b>Ultimate</b><span>Raise both arms high over your head and hold.</span></li>
+    <li><b>Teach your voice</b><span>Say the word you see, the way you would say it in a fight.</span><strong id="sayword"></strong></li>
   </ol>
+  <div id="pips" aria-hidden="true"></div>
   <p id="note" role="status"></p>
   <div class="row"><button id="skip" class="quiet">Skip this step</button></div>
 </section>
@@ -174,7 +184,7 @@ body.ult #hud>:not(#call),body.ult #pad,body.ult #shield,body.ult #cambox,body.u
 <section id="panel" class="screen" hidden>
   <h2>Paused</h2>
   <div class="set"><label for="sound">Sound</label><select id="sound"><option value="on">On</option><option value="off">Off</option></select></div>
-  <div class="row"><button id="resume" class="go">Resume</button><button id="recal">Teach my punches again</button><button id="quit" class="quiet">Quit to title</button></div>
+  <div class="row"><button id="resume" class="go">Resume</button><button id="recal">Teach my moves again</button><button id="quit" class="quiet">Quit to title</button></div>
 </section>
 <section id="over" class="screen" hidden>
   <h2 id="overhead">They got you</h2>
@@ -205,8 +215,9 @@ function audio() {
   if (!ac) try { ac = new AudioContext(); } catch {}
   ac?.resume?.().catch(() => {});
 }
+let soundTill = 0; // while the game itself makes a sound, the voice commands are heard more strictly
 function noise(dur, freq, vol, type = 'lowpass', when = 0) {
-  if (!ac || settings.sound === 'off') return;
+  if (!ac || settings.sound === 'off') return; soundTill = Math.max(soundTill, performance.now() + (dur + when) * 1000);
   const n = Math.floor(ac.sampleRate * dur), buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2;
   const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
@@ -214,7 +225,7 @@ function noise(dur, freq, vol, type = 'lowpass', when = 0) {
   s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + when);
 }
 function tone(f0, f1, dur, vol, type = 'sawtooth', when = 0) {
-  if (!ac || settings.sound === 'off') return;
+  if (!ac || settings.sound === 'off') return; soundTill = Math.max(soundTill, performance.now() + (dur + when) * 1000);
   const t = ac.currentTime + when, o = ac.createOscillator(), g = ac.createGain();
   o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
   g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
@@ -246,6 +257,9 @@ const sfx = {
 // A punch straight at a webcam barely moves the fist in the picture, and the tracker's depth is a rough guess.
 // What always shows is the elbow: it hangs low in a guard and comes up to the shoulder in every kind of punch.
 const GUARD = { lift: -.85, reach: .34, x: -.2, y: .2 }, PEAK = { lift: -.1, reach: .5 };
+// What the lesson learned about this player's own moves. These are the values for somebody who skipped it.
+const HABITS = { wide: .3, dip: .24, up: .45, point: { index: 1.2, others: 1.12, apart: .28, long: .6 } };
+const habits = structuredClone(HABITS);
 class Fist {
   constructor() { this.guard = { ...GUARD }; this.peak = { ...PEAK }; this.reset(); }
   reset() { this.log = []; this.out = false; this.level = 0; this.now = null; this.firedAt = -1e9; this.top = 0; this.echo = false; }
@@ -265,7 +279,7 @@ class Fist {
   dip() { return this.guard.y - Math.min(...this.log.map(o => o.y)); } // an uppercut drops the fist first
   rising() {
     if (this.t - this.firedAt < 180) return false;
-    const scoop = this.dip() > .24 && this.log[0].y > -.35 && this.now.y > this.guard.y + .15 && this.change(200) > .1; // the elbow stays lower in an uppercut
+    const scoop = this.dip() > habits.dip && this.log[0].y > -.35 && this.now.y > this.guard.y + .15 && this.change(200) > .1; // the elbow stays lower in an uppercut
     return this.level > (scoop ? .28 : .5) && (scoop || this.level - this.low() >= .3);
   }
   // How strongly this arm looks like the one that punches.
@@ -280,8 +294,8 @@ class Fist {
   }
   fire() {
     this.out = true; this.echo = false; this.top = this.level; this.firedAt = this.t;
-    const G = this.guard, wide = Math.max(...this.log.slice(-4).map(o => o.x)) - G.x, dip = this.dip();
-    return dip > .24 && dip > wide * .7 ? 'uppercut' : wide > .3 ? 'hook' : 'straight';
+    const G = this.guard, wide = Math.max(...this.log.slice(-4).map(o => o.x)) - G.x, dip = this.dip(); this.shape = { wide, dip };
+    return dip > habits.dip && dip > wide * .7 ? 'uppercut' : wide > habits.wide ? 'hook' : 'straight';
   }
 }
 // Call once both arms were read. Returns { side, kind } for a new punch, or null.
@@ -326,26 +340,28 @@ function isBlock(b, held, shape, sw) {
 const POINT = { side: '', since: 0, looks: 0, closed: 0, armed: true, home: 0, at: 0, next: 0, turn: 0, cost: 0, seen: '' };
 const patch = document.createElement('canvas'); patch.width = patch.height = 224;
 const patchPen = patch.getContext('2d', { willReadFrequently: true });
-function isPointing(h) { // only the index finger is straight; the thumb may do anything
+function fingers(h) { // only the index finger is straight; the thumb may do anything
   const far = (a, b) => Math.hypot(h[a].x - h[b].x, h[a].y - h[b].y, h[a].z - h[b].z), out = (mid, tip) => far(tip, 0) / far(mid, 0); // above 1: straight, below 1: curled
   const index = out(6, 8), others = Math.max(out(10, 12), out(14, 16), out(18, 20));
-  return index > 1.2 && others < 1.12 && index - others > .28 && far(8, 5) / far(5, 0) > .6;
+  return { index, others, apart: index - others, long: far(8, 5) / far(5, 0) };
 }
-function lookAtHand(v, side) { // true: pointing, false: another hand shape, null: no clear hand
+const isPointing = (m, p = habits.point) => m.index > p.index && m.others < p.others && m.apart > p.apart && m.long > p.long;
+function lookAtHand(v, side) { // how far the fingers are out, or null: no clear hand
   const b = track.pose, [E, F] = side === 'left' ? [13, 15] : [14, 16], w = v.videoWidth, h = v.videoHeight, sw = track.sw * h, s = sw * 1.4; // track.sw is measured in picture heights
   if (!b || (b[F].visibility ?? 1) < .4 || s < 30) return null;
   const x = b[F].x * w, y = b[F].y * h, dx = x - b[E].x * w, dy = y - b[E].y * h, l = Math.hypot(dx, dy) || 1, k = Math.min(l, sw * .5) / l * .55; // the fist lies a little past the wrist
   patchPen.fillStyle = '#777'; patchPen.fillRect(0, 0, 224, 224); patchPen.drawImage(v, x + dx * k - s / 2, y + dy * k - s / 2, s, s, 0, 0, 224, 224);
-  const r = models.hand.detect(patch), hand = r.worldLandmarks[0]; return hand && r.handedness[0][0].score > .6 ? isPointing(hand) : null;
+  const r = models.hand.detect(patch), hand = r.worldLandmarks[0]; return hand && r.handedness[0][0].score > .6 ? fingers(hand) : null;
 }
+const heldStill = (a, now) => a.now && a.now.y > -.9 && now - a.firedAt > 350 && Math.abs(a.change(180)) < .2, heldAway = a => Math.hypot(a.now.x - a.guard.x, a.now.y - a.guard.y) > .28;
 function watchFinger(v, now) {
   const G = game, P = POINT; if (!models?.hand || state !== 'play' || !G || G.wave < SWORD_LEVEL || G.ult || track.blocking || now < P.next || now - track.bodyAt > 200) return;
-  const { left, right } = track.arms, still = a => a.now && a.now.y > -.9 && now - a.firedAt > 350 && Math.abs(a.change(180)) < .2, away = a => Math.hypot(a.now.x - a.guard.x, a.now.y - a.guard.y) > .28;
+  const { left, right } = track.arms, still = a => heldStill(a, now), away = heldAway;
   // A hand by the chin is a guard, not a signal: only a hand held away from it is looked at. Back in the guard, the signal is ready again.
   const own = P.side && track.arms[P.side]; if (own?.now && !away(own)) { P.home ||= now; P.looks = 0; if (now - P.home > 350) P.armed = true; } else P.home = 0;
   const can = [['left', left], ['right', right]].filter(([, a]) => still(a) && away(a)); if (!can.length) { P.seen = ''; P.next = now + 60; return; }
   const side = (P.looks || !P.armed) && can.some(([k]) => k === P.side) ? P.side : can[P.turn++ % can.length][0];
-  const began = performance.now(); let got = null; try { got = lookAtHand(v, side); } catch (e) { console.warn('Finger tracking stopped', e); models.hand = null; tools(); return; }
+  const began = performance.now(); let got = null; try { const m = lookAtHand(v, side); got = m && isPointing(m); } catch (e) { console.warn('Finger tracking stopped', e); models.hand = null; tools(); return; }
   const ms = performance.now() - began; P.cost = P.cost ? lerp(P.cost, ms, .2) : ms; P.seen = got === null ? '' : got ? 'point' : 'fist';
   P.next = now + Math.max(got || P.looks ? 90 : 170, P.cost * (got ? 1.3 : 2.5)); // rests in between, so that punches are never missed for long
   if (got && !P.armed && side !== P.side) return; // the finger of the other hand, seen in the same cut-out
@@ -357,7 +373,12 @@ function watchFinger(v, now) {
 }
 // Both wrists clearly above the head, elbows up too. Works even when the hands leave the top of the picture.
 function armsOverhead(b, sw) {
-  const top = b[0].y - sw * .45; return b[15].y < top && b[16].y < top && b[13].y < b[11].y && b[14].y < b[12].y && (b[13].visibility ?? 1) > .3 && (b[14].visibility ?? 1) > .3;
+  const top = b[0].y - sw * habits.up; return b[15].y < top && b[16].y < top && b[13].y < b[11].y && b[14].y < b[12].y && (b[13].visibility ?? 1) > .3 && (b[14].visibility ?? 1) > .3;
+}
+// Shoulder width in the picture tells how far away the player is: about .15 at 2.5 metres and .3 at 1.3 with a usual webcam.
+const TOO_FAR = .145, TOO_NEAR = .31;
+function placeOf(b, sw) { // what to change about where the player stands, or ''
+  const mid = (b[11].x + b[12].x) / 2; return sw > TOO_NEAR ? 'Step back' : sw < TOO_FAR ? 'Step closer' : mid < .24 ? 'Step to your left' : mid > .76 ? 'Step to your right' : b[0].y < sw * .7 ? 'Tilt the camera up' : '';
 }
 // ---------- phones ----------
 const TOUCH = matchMedia('(pointer: coarse)').matches;
@@ -367,7 +388,7 @@ const buzz = ms => { if (TOUCH && input === 'mouse') navigator.vibrate?.(ms); };
 
 // ---------- following the player ----------
 const videoShape = () => $('video').videoWidth / $('video').videoHeight || 4 / 3;
-const track = { on: false, arms: { left: new Fist(), right: new Fist() }, pose: null, bodyAt: -1e9, sw: 0, blocking: false, raised: false, upFor: 0, crossAt: -1e9, punchAt: -1e9, last: '', fps: 0, cost: 0, glove: { left: null, right: null }, onPunch: null };
+const track = { on: false, arms: { left: new Fist(), right: new Fist() }, pose: null, bodyAt: -1e9, sw: 0, blocking: false, raised: false, upFor: 0, place: '', placeAt: 0, crossAt: -1e9, punchAt: -1e9, last: '', fps: 0, cost: 0, glove: { left: null, right: null }, onPunch: null };
 function resetTracking() {
   for (const k of ['left', 'right']) track.arms[k] = new Fist();
   Object.assign(track, { sw: 0, blocking: false, raised: false, upFor: 0, crossAt: -1e9, last: '' });
@@ -389,6 +410,7 @@ function useBody(res, now, dt) {
   }
   if (isBlock(b, track.blocking, shape, sw)) track.crossAt = now;
   track.blocking = now - track.crossAt < 220; // crossed arms hide each other, so ride out short gaps
+  const place = placeOf(b, sw); if (place !== track.place) { track.place = place; track.placeAt = now; }
   if (armsOverhead(b, sw)) track.upFor += dt; else track.upFor = 0; track.raised = track.upFor > .25;
   const p = findPunch(arms);
   if (p && !track.blocking) { track.punchAt = now; track.last = p.side[0].toUpperCase() + p.side.slice(1) + ' ' + p.kind; track.onPunch?.(p); }
@@ -484,22 +506,155 @@ function drawCam(v, now) {
     }
   }
   c.restore();
-  const text = !seen ? 'Step into view' : track.blocking ? 'Blocking' : track.raised ? 'Arms up' : POINT.seen === 'point' && now - POINT.at < 400 ? 'Pointing' : now - track.punchAt < 700 ? track.last + '!' : 'Fists seen';
+  const text = !seen ? 'Step into view' : state === 'play' && track.place && now - track.placeAt > 1500 ? track.place : track.blocking ? 'Blocking' : track.raised ? 'Arms up' : POINT.seen === 'point' && now - POINT.at < 400 ? 'Pointing' : now - track.punchAt < 700 ? track.last + '!' : 'Fists seen';
   if ($('camsay').textContent !== text) $('camsay').textContent = text;
 }
 
+
+// ---------- ears: the player's own four words ----------
+// The browser's speech recognition waits for whole sentences and is often a second late. So the player says each word
+// three times in the lesson, and later words are compared with those recordings right here. Nothing leaves the browser.
+const HOP = .01, BANDS = 26, COEFS = 12, LOW = .001;
+class Hearing { // sound in, one line of numbers per 10 ms out (mel cepstrum), and where words begin and end
+  constructor(rate) {
+    this.rate = rate; this.hop = Math.round(rate * HOP); this.win = Math.round(rate * .025); this.size = 1; while (this.size < this.win) this.size *= 2;
+    this.buf = new Float32Array(0); this.floor = -60; this.rough = 0; this.room = []; this.hush = null; this.count = 0; this.run = 0; this.frames = []; this.word = null; this.quiet = 0; this.level = -99;
+    this.shape = Float32Array.from({ length: this.win }, (_, i) => .54 - .46 * Math.cos(2 * Math.PI * i / (this.win - 1)));
+    const mel = f => 1127 * Math.log(1 + f / 700), hz = m => 700 * (Math.exp(m / 1127) - 1), top = Math.min(7000, rate * .47);
+    const edge = Array.from({ length: BANDS + 2 }, (_, i) => hz(mel(120) + (mel(top) - mel(120)) * i / (BANDS + 1)) * this.size / rate);
+    this.bank = Array.from({ length: BANDS }, (_, b) => { const [a, m, z] = edge.slice(b, b + 3), out = []; for (let i = Math.ceil(a); i <= z; i++) out.push([i, i < m ? (i - a) / (m - a) : (z - i) / (z - m)]); if (!out.length) out.push([Math.round(m), 1]); return out; });
+    this.true = edge.slice(1, -1).map(i => { const f = i * rate / this.size; return f < 4200 ? 1 / (1.9025 - 1.9 * Math.cos(2 * Math.PI * f / rate)) : 0; }); // undoes the treble boost, for judging loudness
+    this.dct = Array.from({ length: COEFS }, (_, k) => Float32Array.from({ length: BANDS }, (_, b) => Math.cos(Math.PI * (k + 1) * (b + .5) / BANDS) * (1 + 11 * Math.sin(Math.PI * (k + 1) / 22)) / BANDS));
+  }
+  feed(chunk) { // returns the words that ended in this piece of sound
+    const all = new Float32Array(this.buf.length + chunk.length), words = []; all.set(this.buf); all.set(chunk, this.buf.length); let at = 0;
+    for (; at + this.win <= all.length; at += this.hop) { const w = this.frame(all.subarray(at, at + this.win)); if (w) words.push(w); }
+    this.buf = all.slice(at); return words;
+  }
+  frame(x) {
+    const n = this.size, re = new Float32Array(n), im = new Float32Array(n); let prev = x[0];
+    for (let i = 0; i < x.length; i++) { const v = x[i] - .95 * prev; prev = x[i]; re[i] = v * this.shape[i]; }
+    fft(re, im);
+    const e = this.bank.map(f => { let s = 0; for (const [i, w] of f) s += w * (re[i] * re[i] + im[i] * im[i]); return s / n; });
+    const own = 10 * Math.log10(e.reduce((s, v, b) => s + v * this.true[b], 0) / n + 1e-10), db = this.soft = this.soft === undefined ? own : this.soft * .5 + own * .5, W = this.word;
+    this.level = db; this.frames.push({ db, e }); if (this.frames.length > 260) this.frames.shift();
+    if (!W) { // learn the room's own noise while nobody speaks
+      this.room.push(db); if (this.room.length > 200) this.room.shift();
+      this.hush = this.hush?.map((v, b) => v + (Math.min(e[b], v * 4) - v) * .03) || e.slice();
+      if (this.count++ % 8 === 0) { const r = [...this.room].sort((a, b) => a - b), at = q => r[Math.floor((r.length - 1) * q)]; this.floor = at(.4); this.rough = Math.min(9, at(.8) - this.floor); }
+      const loud = db > this.floor + Math.max(8, this.rough + 4); this.run = loud ? this.run + 1 : 0; if (this.run >= 3) { this.word = { n: 3 + 7, top: db }; this.quiet = 0; } return null;
+    }
+    W.n++; W.top = Math.max(W.top, db); const still = db < Math.max(this.floor + Math.max(5, this.rough + 2), W.top - 25); this.quiet = still ? this.quiet + 1 : Math.max(0, this.quiet - 3);
+    if (this.quiet < 14 && W.n < 170) return null; // 140 ms of quiet ends a word: long enough for the gap before a final t
+    this.word = null; this.run = 0; const len = W.n - this.quiet + 2;
+    if (W.n >= 170) { this.room = this.room.slice(-40).concat(this.frames.slice(-120).map(f => f.db)); return null; } // music or a fan: that is the room now
+    if (len < 20) return null; // a knock
+    const from = Math.max(0, this.frames.length - W.n);
+    return { lines: shapeOf(this.frames.slice(from, from + len), this.hush, this.dct), top: W.top, over: W.top - this.floor };
+  }
+}
+function shapeOf(frames, hush, dct) { // take out the sound of the room and the microphone, add how the sound changes
+  const e = frames.map(f => f.e.map((v, b) => Math.max(v - hush[b] * 1.5, 0))), loudest = Math.max(...e.flat()), c = e.map(l => { const y = l.map(v => Math.log(v + loudest * LOW)); return dct.map(d => { let s = 0; for (let b = 0; b < BANDS; b++) s += d[b] * y[b]; return s; }); });
+  const mean = c[0].map((_, k) => c.reduce((s, l) => s + l[k], 0) / c.length), flat = c.map(l => l.map((v, k) => v - mean[k])), top = Math.max(...frames.map(f => f.db));
+  return flat.map((l, i) => { const a = flat[Math.max(0, i - 2)], b = flat[Math.min(flat.length - 1, i + 2)]; return Float32Array.from([...l, ...l.map((_, k) => (b[k] - a[k]) * .9), Math.max(-25, frames[i].db - top) * .05]); });
+}
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const a = -2 * Math.PI / len, wr = Math.cos(a), wi = Math.sin(a), h = len >> 1;
+    for (let i = 0; i < n; i += len) for (let j = 0, cr = 1, ci = 0; j < h; j++) {
+      const p = i + j, q = p + h, xr = re[q] * cr - im[q] * ci, xi = re[q] * ci + im[q] * cr; re[q] = re[p] - xr; im[q] = im[p] - xi; re[p] += xr; im[p] += xi; [cr, ci] = [cr * wr - ci * wi, cr * wi + ci * wr];
+    }
+  }
+}
+function unlike(a, b) { // how different two spoken words are, whatever their speed (dynamic time warping)
+  const n = a.length, m = b.length; if (Math.max(n, m) > Math.min(n, m) * 2.2) return 99;
+  const band = Math.max(12, Math.abs(n - m) + 8, Math.round(Math.max(n, m) * .3)); let prev = new Float32Array(m + 1).fill(1e9); prev[0] = 0; for (let j = 1; j <= 5 && j <= m; j++) prev[j] = j * .3;
+  let best = 1e9;
+  for (let i = 1; i <= n; i++) {
+    const row = new Float32Array(m + 1).fill(1e9), mid = i * m / n; if (i <= 5) row[0] = i * .3;
+    for (let j = Math.max(1, Math.floor(mid - band)); j <= Math.min(m, Math.ceil(mid + band)); j++) {
+      const x = a[i - 1], y = b[j - 1]; let d = 0; for (let k = 0; k < x.length; k++) { const e = x[k] - y[k]; d += e * e; }
+      d = Math.sqrt(d); row[j] = Math.min(prev[j - 1] + d * 2, prev[j] + d, row[j - 1] + d);
+    }
+    if (i > n - 5) best = Math.min(best, row[m] + (n - i)); prev = row;
+  }
+  for (let j = Math.max(0, m - 5); j <= m; j++) best = Math.min(best, prev[j] + (m - j)); // the edges of a word are vague
+  return best / (n + m);
+}
+const nearest = (lines, takes) => { const d = takes.map(t => unlike(lines, t)).sort((a, b) => a - b); return d.length > 1 ? d[0] * .65 + d[1] * .35 : d[0]; };
+// words: { left: [take, take, take], ... } Returns { way, sure, d, gap }
+function whichWord(lines, words, limit) {
+  const list = Object.entries(words).map(([way, takes]) => ({ way, d: nearest(lines, takes) })).sort((a, b) => a.d - b.d), [a, b] = list;
+  return { way: a.way, d: a.d, gap: b.d / a.d, sure: a.d < limit * 1.1 && b.d / a.d > 1.03 };
+}
+function strictness(words) { // how much this player's own takes differ from each other
+  const own = Object.values(words).flatMap(t => t.map((x, i) => Math.min(...t.filter((_, j) => j !== i).map(y => unlike(x, y))))).sort((a, b) => a - b);
+  return own[Math.floor(own.length * .75)] * 1.3;
+}
+
+const STRICT = .95, OWN = 1.05;
+const WAY_LIST = ['straight', 'left', 'right', 'backward'];
+const ears = { on: false, stream: null, node: null, hearing: null, words: null, limit: 0, quietest: -99, onTake: null, deafTill: 0, log: [], own: [], why: '' };
+function savedWords() { const v = store.get('words', null); ears.quietest = v?.quietest ?? -99; return v?.v === 1 && WAY_LIST.every(w => v.words[w]?.length >= 2) ? Object.fromEntries(WAY_LIST.map(w => [w, v.words[w].map(t => t.map(l => Float32Array.from(l, x => x / 50)))])) : null; }
+function keepWords(words, save = true) { ears.words = words; ears.limit = strictness(words); if (save) store.set('words', { v: 1, quietest: ears.quietest, words: Object.fromEntries(Object.entries(words).map(([w, t]) => [w, t.map(x => x.map(l => Array.from(l, v => Math.round(v * 50))))])) }); }
+async function openEars() { // false when there is no microphone to use
+  if (ears.on) return true; if (!ac || !navigator.mediaDevices?.getUserMedia) return false;
+  try {
+    ears.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+    const from = ac.createMediaStreamSource(ears.stream); ears.hearing = new Hearing(ac.sampleRate); let node = null;
+    try { await ac.audioWorklet.addModule(new URL('./mp/ears-worklet.js', document.baseURI).href); node = new AudioWorkletNode(ac, 'ears', { numberOfOutputs: 0 }); node.port.onmessage = e => listenTo(e.data); from.connect(node); }
+    catch { node = ac.createScriptProcessor(2048, 1, 1); node.onaudioprocess = e => listenTo(e.inputBuffer.getChannelData(0).slice()); from.connect(node); node.connect(ac.destination); } // older browsers, and the page opened from disk
+    ears.from = from; ears.node = node; ears.on = true; learnOwnSounds(); ears.stream.getAudioTracks()[0].addEventListener('ended', closeEars); return true;
+  } catch (e) { console.warn('No microphone', e); ears.why = e.name; closeEars(); return false; }
+}
+function closeEars() { ears.stream?.getTracks().forEach(t => t.stop()); try { ears.from?.disconnect(); ears.node?.disconnect(); } catch {} Object.assign(ears, { on: false, stream: null, node: null, from: null, hearing: null }); micShow(); }
+function listenTo(sound) {
+  if (!ears.on) return; const words = ears.hearing.feed(sound), now = performance.now(); if (now < ears.deafTill) return;
+  for (const w of words) {
+    if (ears.onTake) { ears.onTake(w); continue; }
+    if (!ears.words || !voice.want || state !== 'play' || w.top < ears.quietest) continue; // softer than in the lesson: the game's own sounds, or somebody else
+    const r = whichWord(w.lines, ears.words, ears.limit), busy = now - soundTill < 300 + w.lines.length * 10; // did the game make a sound during this word?
+    if (busy && (r.d > ears.limit * STRICT || r.gap < 1.06)) r.sure = false;
+    if (r.sure && busy && ears.own.some(o => unlike(w.lines, o) < r.d * OWN)) continue;
+    ears.log.push({ at: now, way: r.way, sure: r.sure, d: r.d / ears.limit, gap: r.gap, busy, lines: w.lines, used: false }); if (ears.log.length > 8) ears.log.shift();
+    if (r.sure) told(r.way, now);
+  }
+}
+// The game knows its own sounds, so it learns them as "not a word". Loudspeakers can carry them back into the microphone.
+async function learnOwnSounds() {
+  if (ears.own.length || !ac || settings.sound === 'off') return; const real = ac, list = [], till = soundTill;
+  for (const k of Object.keys(sfx)) {
+    const off = new OfflineAudioContext(1, Math.round(real.sampleRate * 1.8), real.sampleRate); let job;
+    try { ac = off; sfx[k](3); job = off.startRendering(); } catch { continue; } finally { ac = real; soundTill = till; }
+    const x = (await job).getChannelData(0), y = new Float32Array(x.length + Math.round(real.sampleRate * .9)), lead = Math.round(real.sampleRate * .6); for (let i = 0; i < y.length; i++) y[i] = (x[i - lead] || 0) * .3 + (Math.random() - .5) * .0004;
+    for (const w of new Hearing(real.sampleRate).feed(y)) list.push(w.lines); await new Promise(r => setTimeout(r));
+  }
+  ears.own = list;
+}
+// The browser's recogniser still listens as a second opinion where it can. It is slower, so a word already acted on is not used twice.
+function secondOpinion(way, now) {
+  if (!ears.words || !ears.on) return true;
+  const recent = ears.log.filter(o => !o.used && now - o.at < 3000), same = recent.find(o => o.sure && o.way === way); if (same) { same.used = true; return false; }
+  const missed = recent.find(o => !o.sure); if (missed) { missed.used = true; const t = ears.words[way]; if (t.length < 6) { t.push(missed.lines); keepWords(ears.words); } return true; } // and learn from it
+  const other = recent[0]; if (other) { other.used = true; return false; } return true;
+}
 // ---------- voice: "straight", "left", "right" and "backward" move the boxer ----------
-// Uses the browser's own speech recognition. Some browsers send the sound to their maker (Google or Apple) to turn it into words.
+// The player's own recorded words (ears.js) are quickest. Next to them, or without them, works the browser's own speech recognition. Some browsers send the sound to their maker (Google or Apple) to turn it into words.
 const WORDS = { straight: 'straight', strait: 'straight', straights: 'straight', street: 'straight', forward: 'straight', forwards: 'straight', ahead: 'straight', left: 'left', lift: 'left', right: 'right', write: 'right', rights: 'right', back: 'backward', backward: 'backward', backwards: 'backward' };
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-const voice = { can: !!Speech, want: false, on: false, heard: '', heardAt: -1e9, problem: '', rec: null, onWord: null };
+const voice = { can: !!(Speech || navigator.mediaDevices), want: false, on: false, heard: '', heardAt: -1e9, problem: '', rec: null, onWord: null };
 const wordsIn = text => text.toLowerCase().split(/[^a-z]+/).map(w => WORDS[w]).filter(Boolean);
 function voiceStart() { // must first be called from a press, or browsers refuse
-  if (!Speech || voice.want) return;
+  if (!voice.can || voice.want) return;
   voice.want = true; voice.problem = ''; let quick = 0;
+  ears.words ||= savedWords(); if (ears.words && !ears.limit) ears.limit = strictness(ears.words);
+  const own = (ears.words || ears.on) && navigator.mediaDevices ? openEars() : Promise.resolve(false);
+  own.then(ok => { if (!voice.want) { if (ok) closeEars(); return; } if (ok) { voice.on = true; micShow(); } else if (!Speech) { voice.want = false; voice.problem = 'Teach your voice first'; micShow(); } });
   const listen = () => {
-    if (!voice.want) return;
-    const rec = voice.rec = new Speech(), began = performance.now(); let used = [], ended = [], lastWay = '', lastAt = 0;
+    if (!voice.want || !Speech || (TOUCH && ears.on)) return; // on phones only one of the two can have the microphone
+    const rec = voice.rec = new Speech(), began = performance.now(); let stopped = false, used = [], ended = [], lastWay = '', lastAt = 0;
     // Phones repeat finished phrases when listening without a break, so they listen one phrase at a time.
     rec.lang = 'en-US'; rec.continuous = !TOUCH; rec.interimResults = true; rec.maxAlternatives = 3;
     rec.onstart = () => { voice.on = true; micShow(); };
@@ -510,28 +665,31 @@ function voiceStart() { // must first be called from a press, or browsers refuse
         for (let k = 0; k < r.length && !ways.length; k++) ways = wordsIn(r[k].transcript); // the first guess that holds a command
         for (const way of ways.slice(used[i] || 0)) { // act on each word once, while the phrase is still being spoken
           const now = performance.now(); if (way === lastWay && now - lastAt < 350) continue;
-          lastWay = way; lastAt = now; voice.heard = way; voice.heardAt = now; micShow(); voice.onWord?.(way);
+          lastWay = way; lastAt = now; if (secondOpinion(way, now)) told(way, now);
         }
         used[i] = Math.max(used[i] || 0, ways.length); if (r.isFinal) ended[i] = heardNow; else delete ended[i];
       }
     };
     rec.onerror = e => {
+      if (ears.on && e.error !== 'no-speech') { if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') stopped = true; return; }
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') { voice.want = false; voice.problem = e.error === 'audio-capture' ? 'No microphone found' : 'Voice is blocked here'; }
       else if (e.error === 'network') voice.problem = 'Voice needs internet';
     };
     rec.onend = () => { // browsers stop listening after a while: carry on, but not in a tight loop
-      voice.on = false; quick = performance.now() - began < 900 ? quick + 1 : 0;
+      if (stopped) return; voice.on = ears.on; quick = performance.now() - began < 900 ? quick + 1 : 0;
+      if (quick > 6 && ears.on) return;
       if (quick > 6) { voice.want = false; voice.problem ||= 'Voice stopped'; }
       if (voice.want) setTimeout(listen, quick ? 250 * quick : 60); micShow();
     };
     try { rec.start(); } catch (e) { voice.want = false; voice.problem = 'Voice is not available'; micShow(); }
   };
-  listen(); micShow();
+  if (TOUCH && ears.words) own.then(ok => { if (!ok) listen(); }); else listen(); micShow();
 }
-function voiceStop() { voice.want = false; voice.on = false; try { voice.rec?.stop(); } catch {} micShow(); }
+function told(way, now) { voice.heard = way; voice.heardAt = now; micShow(); voice.onWord?.(way); }
+function voiceStop() { voice.want = false; voice.on = false; closeEars(); try { voice.rec?.stop(); } catch {} micShow(); }
 function micShow() {
   const b = $('mic'), fresh = performance.now() - voice.heardAt < 1200;
-  b.hidden = !(state === 'play' || state === 'setup'); b.className = voice.want ? fresh ? 'heard' : 'on' : ''; b.disabled = !voice.can;
+  b.hidden = state !== 'play'; b.className = voice.want ? fresh ? 'heard' : 'on' : ''; b.disabled = !voice.can;
   const text = !voice.can ? 'No voice in this browser' : voice.want ? fresh ? voice.heard[0].toUpperCase() + voice.heard.slice(1) : 'Listening' : voice.problem || 'Turn on voice';
   if ($('mictext').textContent !== text) $('mictext').textContent = text;
 }
@@ -1233,31 +1391,72 @@ function tools() { // buttons for playing without a camera, or when the finger c
   const G = game, on = state === 'play' && G && !G.ult, hands = !(input === 'cam' && models?.hand);
   $('sword').hidden = !(on && hands && G.wave >= SWORD_LEVEL); $('sword').textContent = G?.sword ? 'Fists' : 'Sword'; $('ult').hidden = !(on && input === 'mouse' && G.power >= FULL_POWER);
 }
-// ---------- webcam setup: the player teaches the game their own punches ----------
-const STEP = { view: 0, guard: 1, left: 2, right: 3, block: 4 }, FULL = [0, 1, 2, 3, 4], QUICK = [0, 1];
+// ---------- webcam setup: the player teaches the game every move it needs ----------
+const STEP = { view: 0, guard: 1, left: 2, right: 3, hook: 4, upper: 5, block: 6, point: 7, over: 8, voice: 9 };
+const NEEDS = { left: 3, right: 3, hook: 2, upper: 2, voice: 12 }, stepName = n => Object.keys(STEP)[n];
 let setupStep = 0, setupT = 0, setupBlocked = false;
-const teach = { path: FULL, saved: null, win: [], tops: [], open: null, since: 0 };
+const teach = { path: [0, 1], saved: null, win: [], tops: [], open: null, since: 0, count: 0, takes: null, odd: 0 };
 const middle = list => [...list].sort((a, b) => a - b)[list.length >> 1];
 // Saved as how far each arm travels from its guard, in shoulder widths, so it fits any distance from the camera.
 const savedFists = () => { const v = store.get('fists', null); return v?.v === 1 && v.left && v.right ? v : null; };
+function savedMoves() { const v = store.get('moves', null); return v?.v === 1 ? v : { v: 1 }; }
+function useMoves(m = savedMoves()) { Object.assign(habits, structuredClone(HABITS)); for (const k of ['wide', 'dip', 'up', 'point']) if (m[k]) habits[k] = m[k]; }
+const learn = part => { store.set('moves', { ...savedMoves(), ...part }); useMoves(); };
 function startSetup(full = false) {
-  resetTracking(); const saved = full ? null : savedFists();
-  Object.assign(teach, { path: saved ? QUICK : FULL, saved, win: [], tops: [], open: null, since: 0 });
-  setupStep = 0; setupT = 0; setupBlocked = false; game = null; show('setup'); drawSteps();
+  resetTracking(); const saved = full ? null : savedFists(), m = full ? {} : savedMoves(), path = [STEP.view, STEP.guard];
+  if (!saved) path.push(STEP.left, STEP.right, STEP.block); if (!m.wide) path.push(STEP.hook); if (!m.dip) path.push(STEP.upper);
+  if (!m.point && models.hand) path.push(STEP.point); if (!m.up) path.push(STEP.over); if ((full || !savedWords()) && ears.on) path.push(STEP.voice); // only what is not known yet
+  Object.assign(habits, structuredClone(HABITS)); if (!full) useMoves();
+  Object.assign(teach, { path: path.sort((a, b) => a - b), saved, plain: [], takes: null }); game = null; show('setup'); enter(0);
+}
+function enter(n) {
+  Object.assign(teach, { win: [], tops: [], open: null, wrong: false, since: 0, count: 0, odd: 0, next: 0, looks: [], shapes: [] }); setupT = 0; setupStep = n; setupBlocked = false; $('note').textContent = '';
+  if (n === STEP.voice) { teach.loud = []; teach.takes = Object.fromEntries(WAY_LIST.map(w => [w, []])); ears.onTake = takeWord; } else ears.onTake = null;
+  drawSteps();
 }
 function drawSteps() {
-  [...$('steps').children].forEach((li, i) => { li.className = i < setupStep ? 'done' : i === setupStep ? 'now' : ''; li.hidden = !teach.path.includes(i); });
-  for (const k of ['left', 'right']) $('count-' + k).textContent = (setupStep === STEP[k] ? teach.tops.length : 0) + ' of 3';
+  [...$('steps').children].forEach((li, i) => { li.className = i === setupStep ? 'now' : ''; li.hidden = i !== setupStep; });
+  $('stepno').textContent = `Step ${teach.path.indexOf(setupStep) + 1} of ${teach.path.length}`;
+  const need = NEEDS[stepName(setupStep)] || 0, have = teach.count; if ($('pips').children.length !== need) $('pips').replaceChildren(...Array.from({ length: need }, () => document.createElement('i')));
+  [...$('pips').children].forEach((p, i) => p.className = i < have ? 'on' : '');
+  if (setupStep === STEP.voice) $('sayword').textContent = '“' + WAY_LIST[teach.count % 4] + '”';
 }
 function punchLearned(side) { // a punch during the lessons: note how far that arm goes until it comes back
+  const a = track.arms[side];
+  if (setupStep === STEP.hook || setupStep === STEP.upper) {
+    const { wide, dip } = a.shape, hook = setupStep === STEP.hook, good = hook ? wide > .16 && wide > dip : dip > .12 && dip > wide * .5; teach.wrong = !good;
+    if (!good && ++teach.odd > 3) { teach.wrong = false; teach.count++; sfx.hit(); drawSteps(); return; } // nobody gets stuck here: the usual settings stay
+    if (good) { teach.shapes.push(hook ? wide : dip); teach.count++; sfx.hit(); drawSteps(); } return;
+  }
   const want = setupStep === STEP.left ? 'left' : setupStep === STEP.right ? 'right' : null; if (!want) return;
-  const a = track.arms[want]; teach.wrong = side !== want && a.now.lift - a.guard.lift < .25;
-  if (!teach.wrong) teach.open = { a, until: performance.now() + 450, lift: a.now.lift, reach: a.now.reach };
+  const b = track.arms[want]; teach.wrong = side !== want && b.now.lift - b.guard.lift < .25;
+  if (!teach.wrong) { teach.open = { a: b, until: performance.now() + 450, lift: b.now.lift, reach: b.now.reach }; if (side === want) teach.plain.push(a.shape); }
+}
+// A setting halfway between the player's straight punches and this move, but never far from the usual one.
+const between = (list, k, usual) => { const plain = teach.plain.map(p => p[k]).sort((a, b) => a - b), low = plain.length > 2 ? plain[plain.length - 2] : usual * .6; return clamp((low + middle(list)) / 2, usual * .8, usual * 1.1); };
+function takeWord(w) { // one spoken word for the voice lesson
+  if (state !== 'setup' || setupStep !== STEP.voice || teach.count >= NEEDS.voice) return;
+  const T = teach.takes, way = WAY_LIST[teach.count % 4], say = t => { $('note').textContent = teach.told = t; };
+  if (w.over < 12) return say('A little louder, please.');
+  if (teach.count >= 4 && teach.odd < 2) { // does it sound like the first time?
+    const d = nearest(w.lines, T[way]), other = Math.min(...WAY_LIST.filter(o => o !== way).map(o => nearest(w.lines, T[o])));
+    if (d > other) { teach.odd++; return say(`That sounded different. Say “${way}” once more.`); }
+  }
+  T[way].push(w.lines); teach.loud.push(w.top); teach.count++; teach.odd = 0; say(teach.count >= NEEDS.voice ? 'Got them all.' : 'Heard you.'); drawSteps();
+}
+function lookForFinger(now) { // softer than in a fight: the player was asked to point
+  const v = $('video'), M = models.hand; if (!M || now < teach.next || now - track.bodyAt > 200) return;
+  const arms = Object.entries(track.arms).filter(([, a]) => heldStill(a, now) && heldAway(a)); teach.away = arms.length > 0; if (!arms.length) { teach.looks = []; teach.next = now + 60; return; }
+  const [side] = arms[(teach.turn = (teach.turn || 0) + (teach.looks.length ? 0 : 1)) % arms.length]; let m = null; try { m = lookAtHand(v, side); } catch (e) { console.warn(e); models.hand = null; return; }
+  teach.next = now + 110; if (m && isPointing(m, { index: 1.08, others: 1.3, apart: .17, long: .42 })) teach.looks.push(m); else teach.looks.pop();
 }
 function stepSetup(dt, now) {
   let done = false, note = ''; teach.since += dt; const { left, right } = track.arms, here = now - track.bodyAt < 500;
-  if (setupStep === STEP.view) { setupT = here ? setupT + dt : 0; done = setupT > .8; }
-  else if (setupStep === STEP.guard) {
+  if (setupStep === STEP.view) {
+    const fine = here && !track.place; setupT = fine ? setupT + dt : 0; done = setupT > 1 || (here && teach.since > 20); // a small room must not lock anybody out
+    note = !here ? 'I can’t see you yet.' : track.place ? track.place + '.' : 'Perfect. Stay there.';
+    $('spot').className = here ? fine ? 'good' : '' : 'none'; $('spot').firstElementChild.style.left = here ? clamp(50 - (track.sw - (TOO_FAR + TOO_NEAR) / 2) / (TOO_NEAR - TOO_FAR) * 40, 3, 97) + '%' : '50%';
+  } else if (setupStep === STEP.guard) {
     const up = here && [left, right].every(a => a.now && a.now.y > -.25 && a.now.lift < -.3) && !track.blocking;
     if (up && left.now !== teach.win.at(-1)?.left) teach.win.push({ t: now, left: left.now, right: right.now });
     teach.win = up ? teach.win.filter(o => now - o.t < 900) : [];
@@ -1277,26 +1476,41 @@ function stepSetup(dt, now) {
     const o = teach.open;
     if (o) {
       o.lift = Math.max(o.lift, o.a.now.lift); o.reach = Math.max(o.reach, o.a.now.reach);
-      if (now > o.until) { teach.tops.push({ lift: o.lift - o.a.guard.lift, reach: o.reach - o.a.guard.reach }); teach.open = null; drawSteps(); }
+      if (now > o.until) { teach.tops.push({ lift: o.lift - o.a.guard.lift, reach: o.reach - o.a.guard.reach }); teach.open = null; teach.count = teach.tops.length; sfx.hit(); drawSteps(); }
     }
     const k = setupStep === STEP.left ? 'left' : 'right';
     note = teach.wrong ? `That was the other fist. Use your ${k} one.` : teach.tops.length ? 'Nice. Bring your fist back to your chin each time.' : teach.since > 7 ? 'Punch straight out at shoulder height, all the way, then pull back.' : '';
     if (teach.tops.length >= 3) { const a = track.arms[k], gain = { lift: clamp(middle(teach.tops.map(t => t.lift)), .4, 1.1), reach: clamp(middle(teach.tops.map(t => t.reach)), .1, .3) }; a.gain = gain; a.peak = { lift: a.guard.lift + gain.lift, reach: a.guard.reach + gain.reach }; done = true; }
-  } else { // block
+  } else if (setupStep === STEP.hook) {
+    note = teach.wrong ? 'Wider. Swing your elbow out to the side.' : teach.count ? 'Good one. Again.' : '';
+    if (done = teach.count >= NEEDS.hook) learn({ wide: teach.shapes.length ? between(teach.shapes, 'wide', HABITS.wide) : HABITS.wide });
+  } else if (setupStep === STEP.upper) {
+    note = teach.wrong ? 'Drop your fist to your ribs first, then punch up.' : teach.count ? 'Good one. Again.' : '';
+    if (done = teach.count >= NEEDS.upper) learn({ dip: teach.shapes.length ? between(teach.shapes, 'dip', HABITS.dip) : HABITS.dip });
+  } else if (setupStep === STEP.block) {
     if (track.blocking) { setupT += dt; if (setupT > .25) setupBlocked = true; }
     note = setupBlocked ? 'Blocked! Now lower your arms.' : ''; done = setupBlocked && !track.blocking;
+  } else if (setupStep === STEP.point) {
+    lookForFinger(now); const L = teach.looks; note = L.length ? 'I see your finger. Hold it.' : teach.since > 5 ? teach.away ? 'Point straight up, with your other fingers closed. Step a little closer if it doesn’t work.' : 'Hold your hand out beside your head, away from your chin.' : '';
+    if (done = L.length >= 5) { const m = k => middle(L.map(o => o[k])), P = HABITS.point; learn({ point: { index: clamp(m('index') - .1, 1.1, P.index), others: clamp(m('others') + .1, P.others, 1.25), apart: clamp(m('apart') * .6, .18, P.apart), long: clamp(m('long') * .75, .45, P.long) } }); }
+    if (!models.hand) done = true;
+  } else if (setupStep === STEP.over) {
+    const b = track.pose, high = here && b ? Math.min(b[0].y - b[15].y, b[0].y - b[16].y) / track.sw : 0; if (high > .3) { setupT += dt; teach.tops.push(high); } else { setupT = 0; teach.tops = []; }
+    note = setupT ? 'Yes! Hold it.' : teach.since > 5 ? 'Both hands well above your head, elbows up too.' : ''; if (done = setupT > .6) learn({ up: clamp(middle(teach.tops) * .5, .28, .5) });
+  } else if (setupStep === STEP.voice) {
+    note = teach.told && teach.count + teach.odd ? teach.told : teach.since > 6 ? ears.on ? 'I can’t hear you yet. Speak up a little, or check which microphone your browser uses.' : 'The microphone stopped. Skip this step to play on.' : '';
+    if (teach.count >= NEEDS.voice && (setupT += dt) > .5) { ears.quietest = Math.min(...teach.loud) - 9; keepWords(teach.takes); done = true; }
   }
   if ($('note').textContent !== note) $('note').textContent = note;
   if (done) advance();
 }
 function advance() {
-  const next = teach.path.find(n => n > setupStep);
-  Object.assign(teach, { win: [], tops: [], open: null, wrong: false, since: 0 }); setupT = 0; sfx.ding(); $('note').textContent = '';
+  const next = teach.path.find(n => n > setupStep); sfx.ding(); ears.deafTill = performance.now() + 700; ears.onTake = null; teach.told = '';
   if (next === undefined) {
     const { left, right } = track.arms; if (left.gain && right.gain) store.set('fists', { v: 1, left: left.gain, right: right.gain });
-    setupStep = STEP.block + 1; newGame(); countdown = 3; return;
+    setupStep = 10; if (!ears.words && ears.on) voiceStop(); voiceStart(); newGame(); countdown = 3; return;
   }
-  setupStep = next; drawSteps();
+  enter(next);
 }
 
 // ---------- screens ----------
@@ -1311,7 +1525,7 @@ function show(s) {
 function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
 function pause() { if (state === 'play' || state === 'setup') { before = state; show('pause'); } }
 function resume() { if (state === 'pause') { show(before); if (before === 'play') countdown = input === 'cam' ? 2 : 0; } }
-function toTitle() { voiceStop(); if (room.n !== 0) buildRoom(0); wantFull = false; $('relearn').hidden = !savedFists(); closeCamera(); input = 'mouse'; game = null; bits = []; $('load').hidden = true; $('play').disabled = false; show('title'); }
+function toTitle() { voiceStop(); if (room.n !== 0) buildRoom(0); wantFull = false; $('relearn').hidden = !savedFists(); ears.onTake = null; closeCamera(); input = 'mouse'; game = null; bits = []; $('load').hidden = true; $('play').disabled = false; show('title'); }
 function again() { newGame(); if (input === 'cam') countdown = 3; }
 
 let wantFull = false; // set by the title's Teach button
@@ -1323,7 +1537,7 @@ $('play').onclick = async () => {
     say(e.name === 'NotFoundError' ? 'No webcam was found. Plug one in and try again, or practise without it.' : e.name === 'NotReadableError' ? 'Another app is using the webcam. Close it and try again.' : e.name === 'NotAllowedError' ? 'The camera is blocked here. Open this page in Chrome, Edge or Safari and allow the camera, or practise without it.' : 'The webcam did not start (' + e.name + ').');
     return;
   }
-  voiceStart(); say('Loading body tracking, about 28 MB the first time.'); $('load').hidden = false;
+  ears.words = null; await openEars(); voiceStart(); say('Loading body tracking, about 28 MB the first time.'); $('load').hidden = false;
   try { await loadModels(p => { $('load').firstElementChild.style.width = Math.min(100, p * 100) + '%'; if (p > .98) say('Starting the tracker. This can freeze for a few seconds.'); }); }
   catch (e) { console.error(e); closeCamera(); voiceStop(); $('play').disabled = false; $('load').hidden = true; say('The tracking files could not load. Check your connection and try again. Details: ' + String(e?.message || e).slice(0, 140)); return; }
   if (!stream?.active) return;
@@ -1332,7 +1546,7 @@ $('play').onclick = async () => {
 $('mouse').onclick = () => { audio(); if ($('play').disabled) return; say(''); input = 'mouse'; newGame(); };
 $('skip').onclick = () => { if (state === 'setup') advance(); };
 $('sword').onclick = () => switchWeapon('right'); $('ult').onclick = () => startUlt();
-$('gear').onclick = pause; $('resume').onclick = resume; $('recal').onclick = () => startSetup(true); $('relearn').onclick = () => { wantFull = true; $('play').click(); }; $('quit').onclick = $('home').onclick = toTitle;
+$('gear').onclick = pause; $('resume').onclick = resume; $('recal').onclick = async () => { const had = ears.on; if (!had) { voiceStop(); await openEars(); } startSetup(true); }; $('relearn').onclick = () => { wantFull = true; $('play').click(); }; $('quit').onclick = $('home').onclick = toTitle;
 $('again').onclick = again;
 $('sound').value = settings.sound; $('sound').oninput = () => { settings.sound = $('sound').value; store.set('settings', settings); };
 track.onPunch = throwPunch; voice.onWord = walk;
@@ -1351,7 +1565,7 @@ stage.addEventListener('pointercancel', e => touches.delete(e.pointerId));
 $('shield').onpointerdown = e => { e.preventDefault(); $('shield').setPointerCapture(e.pointerId); mouse.block = true; };
 $('shield').onpointerup = $('shield').onpointercancel = $('shield').onlostpointercapture = () => { mouse.block = false; };
 $('shield').oncontextmenu = e => e.preventDefault();
-if (TOUCH) { $('play').textContent = 'Play with camera'; $('mouse').textContent = 'Practise with touch'; $('stand').textContent = 'Prop the phone up at chest height and stand about two metres back in good light, with your head, elbows and hips in view. Turn the sound up. Say “straight”, “left”, “right” or “backward” to move. Your video stays on this phone. Your browser turns your voice into words and may send it to its maker for that.'; }
+if (TOUCH) { $('play').textContent = 'Play with camera'; $('mouse').textContent = 'Practise with touch'; $('stand').textContent = 'Prop the phone up at chest height and stand about two metres back in good light, with your head, elbows and hips in view. Turn the sound up. Say “straight”, “left”, “right” or “backward” to move. The game first learns your moves and your voice, which takes a minute or two. Your video and your recorded words stay on this phone.'; }
 stage.addEventListener('pointermove', e => { mouse.x = e.clientX / W; mouse.y = e.clientY / H; });
 stage.addEventListener('contextmenu', e => { if (state === 'play') e.preventDefault(); });
 stage.addEventListener('pointerdown', e => {
@@ -1399,8 +1613,8 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 resize(); buildRoom(0);
-store.drop('faces'); $('relearn').hidden = !savedFists(); show('title'); requestAnimationFrame(loop);
-window.deadPunch = { POINT, startUlt, switchWeapon, loadModels, track, teach, voice, hero, walk, buildRoom, view, gloves, throwPunch, settings, get models() { return models; }, get state() { return state; }, get game() { return game; }, get step() { return setupStep; } }; // for testing from the console
+store.drop('faces'); $('relearn').hidden = !savedFists(); useMoves(); show('title'); requestAnimationFrame(loop);
+window.deadPunch = { POINT, STEP, ears, habits, told,  startUlt, switchWeapon, loadModels, track, teach, voice, hero, walk, buildRoom, view, gloves, throwPunch, settings, get models() { return models; }, get state() { return state; }, get game() { return game; }, get step() { return setupStep; } }; // for testing from the console
 </script>
 </body>
 </html>
