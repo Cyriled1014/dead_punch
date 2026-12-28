@@ -83,18 +83,6 @@ body.setup #cambox{left:clamp(16px,4vw,60px);top:50%;bottom:auto;transform:trans
 #stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px}
 #stats b{display:block;font:400 43px/1.1 "Jersey 10",Impact,sans-serif;color:var(--sun)}
 @media(max-width:760px){#hearts{height:18px;background-size:24px 18px}#score{font-size:26px}#title p{max-width:34em}body.setup #cambox{top:70px;transform:none;left:16px;width:min(calc(100vw - 32px),46vh)}#setup{width:100%;justify-content:flex-end;padding:16px}#wave{top:56px;right:20px}#hint{bottom:auto;top:96px;max-width:80%}#steps li:not(.now){display:none}}
-#faces{display:grid;gap:8px;text-shadow:0 1px 3px var(--plum)}
-#facesay{font-size:15px;max-width:min(30em,46vw)}
-.slot{width:62px;height:77px;padding:0;border-radius:50%;overflow:hidden;border:3px solid var(--cream);background:#1b1428c0;color:var(--cream);font-size:30px;line-height:1}
-.slot:hover{border-color:var(--sun);background:var(--plum);color:#fff}
-.slot canvas{display:block;width:100%;height:100%}
-#crop{border:0;border-radius:0;background:var(--plum);color:var(--cream);padding:22px;max-width:calc(100vw - 24px);text-align:center}
-#crop::backdrop{background:#1b1428c0}
-#crop h2{font-size:28px}
-#cropview{display:block;margin:14px auto;width:min(360px,100%);border-radius:0;cursor:grab;touch-action:none}
-#crop input{width:min(270px,70%);height:44px;vertical-align:middle;margin-left:10px;accent-color:var(--blood)}
-#crop .row{justify-content:center}
-@media(max-width:760px){#facesay{max-width:34em}}
 @media(max-height:700px){#title{gap:12px}#title h1{font-size:clamp(44px,8vw,86px);max-width:none}}
 #title{background:linear-gradient(90deg,#1b1428ee,#1b1428b0 42%,#1b142800 66%)}
 @media(max-width:760px){#title{background:#1b1428a8}}
@@ -110,7 +98,7 @@ body.play:has(#shield:not([hidden])) #hint{bottom:122px;max-width:92%;width:max-
 @media(max-width:760px) and (orientation:portrait){#cam{max-height:40vh;object-fit:contain;width:auto;max-width:100%}body.setup #cambox{width:auto;max-width:calc(100vw - 32px)}#setup{gap:10px;padding-bottom:24px}#steps li{padding:7px 12px}#steps li:not(.now):not(.done){display:none}}
 @media(max-height:480px){.screen{padding-block:14px;gap:9px}#title p{font-size:15px}#title .small{font-size:13px}#setup{padding-top:14px;gap:8px}#steps{gap:5px}#steps li{padding:5px 12px}#steps li b{font-size:16px}#steps li:not(.now){display:none}body.setup #cambox{width:min(50vw,calc((100vh - 70px)*1.33))}#panel{gap:12px}#stats b{font-size:24px}}
 @media(max-width:760px){#hint,body.play:has(#shield:not([hidden])) #hint{top:auto}}
-@media(max-width:760px),(max-height:480px){#title .row{order:1}#title #load,#title #msg{order:2}#title #faces{order:3}#title .small{order:4}#title #slots{order:0}}
+@media(max-width:760px),(max-height:480px){#title .row{order:1}#title #load,#title #msg{order:2}#title .small{order:4}}
 @media(max-height:480px){#score{left:20px;top:50px;transform:none;font-size:24px}#call{top:16%;font-size:clamp(26px,5vw,40px)}#shield{left:auto;right:18px;bottom:16px;transform:none;width:120px;height:92px}body.play:has(#shield:not([hidden])) #hint,#hint{bottom:14px;font-size:15px;max-width:60%}#hint{padding:6px 12px}}
 #world{position:fixed;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
 #mic{position:fixed;right:16px;top:68px;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;font-size:15px;background:var(--plum);color:var(--cream)}
@@ -126,12 +114,23 @@ body.play #shield{left:auto;right:18px;transform:none}
 /* square pixel edges instead of round corners */
 button,select,#msg,#hint,#steps li,#cam,#load{box-shadow:0 -3px 0 var(--plum),0 3px 0 var(--plum),-3px 0 0 var(--plum),3px 0 0 var(--plum)}
 button:active{transform:translateY(2px)}#shield:active{transform:none}
-button.quiet,.slot,#pad button{box-shadow:none}
-#steps li b,#note,#hint,#wave,#faces b,#camsay{font-family:"Jersey 10",system-ui,sans-serif;font-weight:400;letter-spacing:.02em}
-#hint,#wave,#camsay,#note,#faces b{font-size:23px;line-height:1.15}#steps li b{font-size:25px;line-height:1.1}#wave{font-size:27px}
+button.quiet,#pad button{box-shadow:none}
+#steps li b,#note,#hint,#wave,#camsay{font-family:"Jersey 10",system-ui,sans-serif;font-weight:400;letter-spacing:.02em}
+#hint,#wave,#camsay,#note{font-size:23px;line-height:1.15}#steps li b{font-size:25px;line-height:1.1}#wave{font-size:27px}
 h1{line-height:.82}
 @media(max-width:760px){#call{top:max(13%,112px)}#combo{top:178px}#hint,body.play:has(#shield:not([hidden])) #hint{font-size:20px;padding:6px 12px}}
 @media(max-height:480px){#call{top:16%}#combo{top:104px}#hint,body.play:has(#shield:not([hidden])) #hint{font-size:19px}}
+#power{left:20px;top:54px;display:flex;align-items:center;gap:8px;font:400 22px/1 "Jersey 10",sans-serif;text-shadow:0 2px 0 var(--plum)}#power b{font-weight:400}
+#power span{width:150px;height:15px;background:var(--plum);border:3px solid var(--plum);box-shadow:0 0 0 2px var(--cream)}
+#fill{display:block;height:100%;width:0;background:linear-gradient(#ffe37a 40%,#ff9d3a 40%);transition:width .15s steps(4)}
+#power.full{color:var(--sun)}#power.full #fill{background:linear-gradient(#fff 40%,#ffe37a 40%);animation:full .5s steps(2) infinite}@keyframes full{50%{background:linear-gradient(#ffe37a 40%,#ff4f6a 40%)}}
+#tools{position:fixed;right:20px;bottom:24px;display:flex;flex-direction:column;align-items:flex-end;gap:14px}#tools button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body:has(#shield:not([hidden])) #tools{bottom:126px;right:22px}
+body.ult #hud>:not(#call),body.ult #pad,body.ult #shield,body.ult #cambox,body.ult #mic,body.ult #tools{display:none!important}body.ult #call{top:auto;bottom:4%}
+@media(prefers-reduced-motion:reduce){#power.full #fill{animation:none}}
+@media(max-width:760px),(max-height:480px){#power{top:86px;font-size:19px}#power span{width:92px;height:12px}}
+@media(max-height:480px){#power{top:80px}body:has(#shield:not([hidden])) #tools{flex-direction:row;right:160px;bottom:78px}}
+@media(max-width:760px) and (min-height:481px){body:has(#shield:not([hidden])) #tools{flex-direction:row}body.play:has(#sword:not([hidden])) #hint{bottom:196px}}
 </style>
 </head>
 <body>
@@ -140,9 +139,7 @@ h1{line-height:.82}
 
 <section id="title" class="screen">
   <h1>Dead Punch</h1>
-  <p id="intro">Zombie inmates have taken over the cell block. Let them come close, then throw jabs, hooks and uppercuts. They punch back harder each level, so cross your arms in an X to block.</p>
-  <div id="faces"><b id="faceask">Or fight faces you choose</b><div id="slots" class="row"></div><span id="facesay" role="status">Add up to 4 pictures. They stay in this browser and are never sent anywhere.</span></div>
-  <input id="pick" type="file" accept="image/*" hidden>
+  <p id="intro">Zombie inmates have taken over the cell block. Let them come close, then throw jabs, hooks and uppercuts, and cross your arms in an X to block. Level 2 unlocks a sword, level 3 your ultimate.</p>
   <div class="row"><button id="play" class="go">Play with webcam</button><button id="mouse">Practise with mouse</button><button id="relearn" class="quiet" hidden>Teach my punches again</button></div>
   <div id="load" hidden><i></i></div>
   <p id="msg" role="status" hidden></p>
@@ -150,13 +147,6 @@ h1{line-height:.82}
   <p class="small"><a href="how-to-play/">How to play and privacy</a></p>
   <noscript><p>Dead Punch needs JavaScript to run.</p></noscript>
 </section>
-
-<dialog id="crop" aria-label="Fit the face in the oval">
-  <h2>Fit the face</h2>
-  <canvas id="cropview" width="360" height="380" tabindex="0" aria-label="Picture. Drag or use the arrow keys to move it."></canvas>
-  <label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="8" step="0.05">
-  <div class="row"><button id="cropdone" class="go">Done</button><button id="cropnew">Other picture</button><button id="cropgone" class="quiet">Remove</button></div>
-</dialog>
 
 <section id="setup" class="screen" hidden>
   <ol id="steps">
@@ -172,11 +162,13 @@ h1{line-height:.82}
 
 <div id="hud" hidden>
   <div id="hearts" role="img"></div><div id="score" class="big">0</div><div id="wave"></div><div id="combo" class="big" hidden></div>
+  <div id="power" role="meter" aria-label="Power" aria-valuemin="0" aria-valuemax="100" hidden><b>Power</b><span><i id="fill"></i></span></div>
   <div id="call" class="big" role="status"></div><div id="hint" hidden></div>
 </div>
 <button id="mic" hidden><i></i><span id="mictext">Turn on voice</span></button>
 <div id="pad" hidden><button data-way="straight" aria-label="Straight">&#9650;</button><button data-way="left" aria-label="Left">&#9664;</button><button data-way="right" aria-label="Right">&#9654;</button><button data-way="backward" aria-label="Backward">&#9660;</button></div>
 <button id="shield" hidden>Block</button>
+<div id="tools"><button id="ult" class="go" hidden>Ultimate</button><button id="sword" hidden>Sword</button></div>
 <div id="cambox" hidden><canvas id="cam" width="480" height="360"></canvas><div id="camsay"></div></div>
 
 <section id="panel" class="screen" hidden>
@@ -202,6 +194,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('deadpunch.' + k)) ?? d; } catch { return d; } },
+  drop(k) { try { localStorage.removeItem('deadpunch.' + k); } catch {} }, // pictures saved by an older version
   set(k, v) { try { localStorage.setItem('deadpunch.' + k, JSON.stringify(v)); } catch {} },
 };
 const settings = { sound: 'on', ...store.get('settings', {}) };
@@ -238,6 +231,12 @@ const sfx = {
   hurt() { tone(220, 60, .4, .4); noise(.25, 400, .7); },
   block() { noise(.12, 900, .8, 'bandpass'); tone(180, 90, .18, .5, 'square'); tone(620, 310, .12, .15, 'triangle'); },
   drink() { [0, .1, .2].forEach((w, i) => tone(300 + i * 90, 520 + i * 120, .09, .3, 'sine', w)); tone(660, 990, .3, .18, 'triangle', .32); },
+  sword() { noise(.25, 4200, .25, 'bandpass'); tone(1400, 2600, .35, .12, 'triangle', .04); tone(2100, 2100, .5, .06, 'sine', .12); },
+  unlock() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .2, .16, 'square', i * .09)); },
+  slash() { noise(.16, 2600, .4, 'bandpass'); tone(900, 240, .13, .12, 'sawtooth'); },
+  charge() { tone(90, 720, .5, .3, 'sawtooth'); noise(.5, 1200, .35, 'bandpass'); },
+  boom() { noise(.45, 300, 1.1); tone(110, 28, .5, .9, 'sine'); },
+  poof() { noise(.32, 1500, .35, 'bandpass'); tone(300, 90, .25, .12, 'sine'); },
   gate() { noise(.7, 260, .5); [0, .16, .32, .48].forEach(w => tone(190, 120, .09, .25, 'square', w)); },
   wave() { [220, 277, 330].forEach((f, i) => tone(f, f, .3, .14, 'triangle', i * .13)); },
 };
@@ -321,6 +320,45 @@ function isBlock(b, held, shape, sw) {
   return L < far && R < far && L + R < (held ? .1 : -.12) && b[15].y < chest && b[16].y < chest;
 }
 
+// ---------- signals: a pointing index finger and both arms over the head ----------
+// The body tracker can't see single fingers, and at two metres a hand is too small for a hand tracker to find by itself.
+// So the picture is cut around each fist the body tracker found, and only that small piece goes to Google's Hand Landmarker.
+const POINT = { side: '', since: 0, looks: 0, closed: 0, armed: true, home: 0, at: 0, next: 0, turn: 0, cost: 0, seen: '' };
+const patch = document.createElement('canvas'); patch.width = patch.height = 224;
+const patchPen = patch.getContext('2d', { willReadFrequently: true });
+function isPointing(h) { // only the index finger is straight; the thumb may do anything
+  const far = (a, b) => Math.hypot(h[a].x - h[b].x, h[a].y - h[b].y, h[a].z - h[b].z), out = (mid, tip) => far(tip, 0) / far(mid, 0); // above 1: straight, below 1: curled
+  const index = out(6, 8), others = Math.max(out(10, 12), out(14, 16), out(18, 20));
+  return index > 1.2 && others < 1.12 && index - others > .28 && far(8, 5) / far(5, 0) > .6;
+}
+function lookAtHand(v, side) { // true: pointing, false: another hand shape, null: no clear hand
+  const b = track.pose, [E, F] = side === 'left' ? [13, 15] : [14, 16], w = v.videoWidth, h = v.videoHeight, sw = track.sw * h, s = sw * 1.4; // track.sw is measured in picture heights
+  if (!b || (b[F].visibility ?? 1) < .4 || s < 30) return null;
+  const x = b[F].x * w, y = b[F].y * h, dx = x - b[E].x * w, dy = y - b[E].y * h, l = Math.hypot(dx, dy) || 1, k = Math.min(l, sw * .5) / l * .55; // the fist lies a little past the wrist
+  patchPen.fillStyle = '#777'; patchPen.fillRect(0, 0, 224, 224); patchPen.drawImage(v, x + dx * k - s / 2, y + dy * k - s / 2, s, s, 0, 0, 224, 224);
+  const r = models.hand.detect(patch), hand = r.worldLandmarks[0]; return hand && r.handedness[0][0].score > .6 ? isPointing(hand) : null;
+}
+function watchFinger(v, now) {
+  const G = game, P = POINT; if (!models?.hand || state !== 'play' || !G || G.wave < SWORD_LEVEL || G.ult || track.blocking || now < P.next || now - track.bodyAt > 200) return;
+  const { left, right } = track.arms, still = a => a.now && a.now.y > -.9 && now - a.firedAt > 350 && Math.abs(a.change(180)) < .2, away = a => Math.hypot(a.now.x - a.guard.x, a.now.y - a.guard.y) > .28;
+  // A hand by the chin is a guard, not a signal: only a hand held away from it is looked at. Back in the guard, the signal is ready again.
+  const own = P.side && track.arms[P.side]; if (own?.now && !away(own)) { P.home ||= now; P.looks = 0; if (now - P.home > 350) P.armed = true; } else P.home = 0;
+  const can = [['left', left], ['right', right]].filter(([, a]) => still(a) && away(a)); if (!can.length) { P.seen = ''; P.next = now + 60; return; }
+  const side = (P.looks || !P.armed) && can.some(([k]) => k === P.side) ? P.side : can[P.turn++ % can.length][0];
+  const began = performance.now(); let got = null; try { got = lookAtHand(v, side); } catch (e) { console.warn('Finger tracking stopped', e); models.hand = null; tools(); return; }
+  const ms = performance.now() - began; P.cost = P.cost ? lerp(P.cost, ms, .2) : ms; P.seen = got === null ? '' : got ? 'point' : 'fist';
+  P.next = now + Math.max(got || P.looks ? 90 : 170, P.cost * (got ? 1.3 : 2.5)); // rests in between, so that punches are never missed for long
+  if (got && !P.armed && side !== P.side) return; // the finger of the other hand, seen in the same cut-out
+  if (got) {
+    if (P.side !== side || now - P.at > 900) { P.looks = 0; P.since = now; }
+    P.side = side; P.at = now; P.closed = 0; P.looks++;
+    if (P.armed && P.looks >= 3 && now - P.since > 300) { P.armed = false; P.looks = 0; switchWeapon(side); }
+  } else if (got === false) { P.looks = 0; if (side === P.side && ++P.closed >= 2) P.armed = true; } // close the hand before signalling again
+}
+// Both wrists clearly above the head, elbows up too. Works even when the hands leave the top of the picture.
+function armsOverhead(b, sw) {
+  const top = b[0].y - sw * .45; return b[15].y < top && b[16].y < top && b[13].y < b[11].y && b[14].y < b[12].y && (b[13].visibility ?? 1) > .3 && (b[14].visibility ?? 1) > .3;
+}
 // ---------- phones ----------
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 let awake = null; // keeps the screen on while the player stands back
@@ -329,15 +367,15 @@ const buzz = ms => { if (TOUCH && input === 'mouse') navigator.vibrate?.(ms); };
 
 // ---------- following the player ----------
 const videoShape = () => $('video').videoWidth / $('video').videoHeight || 4 / 3;
-const track = { on: false, arms: { left: new Fist(), right: new Fist() }, pose: null, bodyAt: -1e9, sw: 0, blocking: false, crossAt: -1e9, punchAt: -1e9, last: '', fps: 0, cost: 0, glove: { left: null, right: null }, onPunch: null };
+const track = { on: false, arms: { left: new Fist(), right: new Fist() }, pose: null, bodyAt: -1e9, sw: 0, blocking: false, raised: false, upFor: 0, crossAt: -1e9, punchAt: -1e9, last: '', fps: 0, cost: 0, glove: { left: null, right: null }, onPunch: null };
 function resetTracking() {
   for (const k of ['left', 'right']) track.arms[k] = new Fist();
-  Object.assign(track, { sw: 0, blocking: false, crossAt: -1e9, last: '' });
+  Object.assign(track, { sw: 0, blocking: false, raised: false, upFor: 0, crossAt: -1e9, last: '' });
 }
 function useBody(res, now, dt) {
   const b = res.landmarks[0], w = res.worldLandmarks[0], shape = videoShape(); track.pose = b || null;
   if (!b || ![0, 11, 12].every(i => (b[i].visibility ?? 1) > .5)) {
-    if (now - track.bodyAt > 500) { track.blocking = false; track.arms.left.reset(); track.arms.right.reset(); }
+    if (now - track.bodyAt > 500) { track.blocking = track.raised = false; track.upFor = 0; track.arms.left.reset(); track.arms.right.reset(); }
     return;
   }
   track.bodyAt = now;
@@ -351,6 +389,7 @@ function useBody(res, now, dt) {
   }
   if (isBlock(b, track.blocking, shape, sw)) track.crossAt = now;
   track.blocking = now - track.crossAt < 220; // crossed arms hide each other, so ride out short gaps
+  if (armsOverhead(b, sw)) track.upFor += dt; else track.upFor = 0; track.raised = track.upFor > .25;
   const p = findPunch(arms);
   if (p && !track.blocking) { track.punchAt = now; track.last = p.side[0].toUpperCase() + p.side.slice(1) + ' ' + p.kind; track.onPunch?.(p); }
 }
@@ -358,14 +397,14 @@ function useBody(res, now, dt) {
 // Body tracking: Google MediaPipe Tasks Vision 0.10.35 and its Pose Landmarker models, Apache License 2.0.
 // ---------- webcam and tracking models ----------
 // The Full model follows fast fists best. The smaller Lite one steps in on computers that can't keep up.
-const SOURCES = [{ lib: './mp/vision_bundle.mjs', js: './mp/vision_wasm_internal.js', wasm: './mp/vision_wasm_internal.wasm', full: './mp/pose-full.task', lite: './mp/pose-lite.task', face: './mp/face.tflite' }];
+const SOURCES = [{ lib: './mp/vision_bundle.mjs', js: './mp/vision_wasm_internal.js', wasm: './mp/vision_wasm_internal.wasm', full: './mp/pose-full.task', lite: './mp/pose-lite.task', hand: './mp/hand.task' }];
 let models = null;
 function hasRealGpu() { // browsers without graphics acceleration track faster on the plain CPU path
   try { const gl = document.createElement('canvas').getContext('webgl2'), i = gl.getExtension('WEBGL_debug_renderer_info'); return !/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(i ? i.UNMASKED_RENDERER_WEBGL : gl.RENDERER)); } catch { return false; }
 }
 async function loadModels(progress) {
   if (models) return models;
-  const got = {}, TOTAL = 20.6e6;
+  const got = {}, TOTAL = 28.4e6;
   const grab = async url => {
     const r = await fetch(url);
     if (!r.ok) throw new Error(url + ' ' + r.status);
@@ -380,14 +419,18 @@ async function loadModels(progress) {
   let last;
   for (const s of SOURCES) try {
     const lib = await import(new URL(s.lib, document.baseURI).href);
-    const [, full] = await Promise.all([grab(s.wasm), grab(s.full)]);
+    const [, full, fingers] = await Promise.all([grab(s.wasm), grab(s.full), grab(s.hand).catch(e => { console.warn('No finger tracking', e); return null; })]);
     const files = { wasmLoaderPath: new URL(s.js, document.baseURI).href, wasmBinaryPath: new URL(s.wasm, document.baseURI).href };
     const make = async (buf, cpu) => {
       const opt = d => ({ baseOptions: { modelAssetBuffer: buf.slice(), delegate: d }, runningMode: 'VIDEO', numPoses: 1 });
       if (cpu || !hasRealGpu()) return lib.PoseLandmarker.createFromOptions(files, opt('CPU'));
       try { return await lib.PoseLandmarker.createFromOptions(files, opt('GPU')); } catch (e) { console.warn('GPU tracking unavailable, using CPU', e); return lib.PoseLandmarker.createFromOptions(files, opt('CPU')); }
     };
-    return models = { pose: await make(full), name: 'full', gpu: hasRealGpu(), lighter: async () => make(await grab(s.lite), !models.gpu), onCpu: () => make(full, true) };
+    const makeHand = async () => { // small, and only looks at a cut-out of one fist
+      if (!fingers) return null; const opt = d => ({ baseOptions: { modelAssetBuffer: fingers.slice(), delegate: d }, runningMode: 'IMAGE', numHands: 1, minHandDetectionConfidence: .3, minHandPresenceConfidence: .3 });
+      try { const h = await lib.HandLandmarker.createFromOptions(files, opt('CPU')); h.detect(patch); return h; } catch (e) { console.warn('No finger tracking', e); return null; }
+    };
+    return models = { hand: await makeHand(), pose: await make(full), name: 'full', gpu: hasRealGpu(), lighter: async () => make(await grab(s.lite), !models.gpu), onCpu: () => make(full, true) };
   } catch (e) { last = e; console.warn('Tracking source failed', e); }
   throw last;
 }
@@ -424,7 +467,7 @@ function trackFrame(now) {
   empty = res.landmarks[0] ? 0 : empty + dt; if (empty > 10 && TOUCH && models.name === 'full') { empty = 0; leaveGpu('nobody seen'); }
   if (++looks > 10) track.cost = lerp(track.cost || cost, cost, .05); // the first few looks are always slow
   if (looks > 60 && track.cost > (TOUCH ? 60 : 90) && models.name === 'full' && !settings.keepFull) useLighter();
-  useBody(res, now, dt); drawCam(v, now);
+  useBody(res, now, dt); watchFinger(v, now); drawCam(v, now);
 }
 function drawCam(v, now) {
   const el = $('cam'), c = el.getContext('2d'), W = el.width, H = Math.round(W * v.videoHeight / v.videoWidth);
@@ -441,7 +484,7 @@ function drawCam(v, now) {
     }
   }
   c.restore();
-  const text = !seen ? 'Step into view' : track.blocking ? 'Blocking' : now - track.punchAt < 700 ? track.last + '!' : 'Fists seen';
+  const text = !seen ? 'Step into view' : track.blocking ? 'Blocking' : track.raised ? 'Arms up' : POINT.seen === 'point' && now - POINT.at < 400 ? 'Pointing' : now - track.punchAt < 700 ? track.last + '!' : 'Fists seen';
   if ($('camsay').textContent !== text) $('camsay').textContent = text;
 }
 
@@ -566,40 +609,48 @@ const place = z => { const a = toScreen(z.x, z.lift || 0, z.z); return { x: a.x,
 
 // ---------- fighters ----------
 // Each one is a small skeleton turned to where it faces, then drawn part by part from back to front.
-const SKINS = ['#8fb35a', '#7fa65e', '#a3b557'], rivalShirt = z => ({ walker: '#4d6fa8', runner: '#c9404a', brute: '#6f559c', thrower: '#3f8f6b' })[z.kind];
+const SKINS = ['#8fb35a', '#7fa65e', '#a3b557'];
 const YOU = { hero: true, boxing: true, skin: '#c98a62', top: '#3a78b8', low: '#efe2c4', shoe: '#c9343f', glove: '#e0404a', hair: '#74483c' };
-const lookOf = z => { const f = hasFaces() ? faces[(z.face || 0) % faces.length].img : null, shirt = f ? rivalShirt(z) : z.shirt; return z.look?.f === f ? z.look : z.look = { f, face: f && tinyFace(f), kind: z.kind, boxing: !!f, skin: SKINS[z.face % 3], top: shirt, low: f ? '#3b4770' : shirt === STRIPES ? '#b9b0a4' : mix(shirt, '#3b2560', .12), shoe: f ? '#efe2c4' : '#6d7387', glove: f ? '#3a9db0' : SKINS[z.face % 3], hair: '#40384f' }; };
-const tiny = new WeakMap();
-function tinyFace(img) { // a photo as pixel art: few pixels and few colours, but nothing drawn on it
-  if (tiny.has(img)) return tiny.get(img);
-  const w = 24, h = 30, half = canvasOf(w * 4, h * 4), c = canvasOf(w, h), a = half.getContext('2d'), k = c.getContext('2d', { willReadFrequently: true }); a.imageSmoothingQuality = k.imageSmoothingQuality = 'high'; a.drawImage(img, 0, 0, w * 4, h * 4); k.drawImage(half, 0, 0, w, h);
-  const s = new Art(w + 2, h + 2), d = k.getImageData(0, 0, w, h).data, q = v => clamp(Math.round((v - 128) * 1.12 + 128 >> 0) / 17, 0, 15);
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = (x + .5 - w / 2) / (w / 2), v = (y + .5 - h / 2) / (h / 2), i = (y * w + x) * 4; if (u * u + v * v <= 1) s.dot(x + 1, y + 1, (255 << 24 | Math.round(q(d[i + 2])) * 17 << 16 | Math.round(q(d[i + 1])) * 17 << 8 | Math.round(q(d[i])) * 17) >>> 0); }
-  tiny.set(img, s.outline(ink)); return s;
+const lookOf = z => z.look ??= { kind: z.kind, skin: SKINS[z.skin % 3], top: z.shirt, low: z.shirt === STRIPES ? '#b9b0a4' : mix(z.shirt, '#3b2560', .12), shoe: '#6d7387', glove: SKINS[z.skin % 3], hair: '#40384f' };
+// Two bones of a fixed length: the end goes as near to its target as they allow, and the joint bends toward the pole. No limb ever stretches.
+const ARM = 8, LEG = 6.6;
+function joint(a, to, bone, pole) {
+  let dx = to.x - a.x, dy = to.y - a.y, l = Math.hypot(dx, dy) || .01; const k = Math.min(1, bone * 1.98 / l); dx *= k; dy *= k; l *= k;
+  const end = { x: a.x + dx, y: a.y + dy, d: to.d }, out = Math.sqrt(Math.max(0, bone * bone - l * l / 4)), nx = -dy / l, ny = dx / l, s = nx * (pole.x - a.x - dx / 2) + ny * (pole.y - a.y - dy / 2) < 0 ? -1 : 1;
+  return { end, mid: { x: a.x + dx / 2 + nx * out * s, y: a.y + dy / 2 + ny * out * s } };
 }
+function joint3(a, to, bone, pole) { // the same in depth, for arms at rest: [side, up, forward]
+  const v = to.map((n, i) => n - a[i]), l0 = Math.hypot(...v) || .01, l = Math.min(l0, bone * 1.98), u = v.map(n => n / l0), p = pole.map((n, i) => n - a[i]), along = p.reduce((s, n, i) => s + n * u[i], 0), side = p.map((n, i) => n - u[i] * along), m = Math.hypot(...side) || 1, out = Math.sqrt(Math.max(0, bone * bone - l * l / 4));
+  return { end: a.map((n, i) => n + u[i] * l), mid: a.map((n, i) => n + u[i] * l / 2 + side[i] / m * out) };
+}
+const blend = (c, col, k) => (255 << 24 | lerp(c >> 16 & 255, col >> 16 & 255, k) << 16 | lerp(c >> 8 & 255, col >> 8 & 255, k) << 8 | lerp(c & 255, col & 255, k)) >>> 0;
+function starOn(A, x, y, r) { x = Math.round(x); y = Math.round(y); r = Math.round(r); for (const [r1, c] of [[r + 1, INK], [r, '#ffb347'], [Math.round(r * .62), '#fff6cf']]) for (let i = -r1; i <= r1; i++) for (let j = -r1; j <= r1; j++) { const a = Math.abs(i), q = Math.abs(j); if (a + q <= r1 * .75 || (a < 2 && q <= r1) || (q < 2 && a <= r1) || (Math.abs(a - q) < 2 && a < r1 * .7)) A.dot(x + i, y + j, pack(c)); } }
 // p: x, z, lift, yaw, size, phase, stride, lean, roll, fists {1, -1: [side, up, forward]}, to: {1, -1: a point on screen and how far}, flash
 function drawFighter(A, L, p) {
-  const at = toArt(p.x, p.lift || 0, p.z), X = Math.round(at.x), Y = Math.round(at.y), S = p.size, wide = L.kind === 'brute' ? 1.28 : 1, sn = Math.sin(p.yaw), cs = Math.cos(p.yaw), light = p.flash > .4 ? [9, 9, 9] : lightAt(p.x, p.z).map((v, i) => v * (i && p.red ? 1 - p.red : 1) + (i ? 0 : p.red || 0)), tone = {};
+  const at = toArt(p.x, p.lift || 0, p.z), X = Math.round(at.x), Y = Math.round(at.y), S = p.size, wide = L.kind === 'brute' ? 1.28 : 1, sn = Math.sin(p.yaw), cs = Math.cos(p.yaw), ends = {}, drop = p.drop || 0, light = p.light || p.flash > .4 ? p.light || [9, 9, 9] : lightAt(p.x, p.z).map((v, i) => v * (i && p.red ? 1 - p.red : 1) + (i ? 0 : p.red || 0)), tone = {};
   const R = s => tone[s] ??= ramp(s).map(c => lit(c, light)), rs = Math.sin(p.roll || 0), rc = Math.cos(p.roll || 0);
-  const at3 = (a, b, c) => { const f = c + (p.lean || 0) * b, u = (a * cs + f * sn) * S, d = (f * cs - a * sn) * S, v = d * .71 - b * S; return { x: X + u * rc - v * rs, y: Y + u * rs + v * rc, d }; };
+  const at3 = (a, b, c) => { if (b >= 12) b -= drop; const f = c + (p.lean || 0) * b, u = (a * cs + f * sn) * S, d = (f * cs - a * sn) * S, v = d * .71 - b * S; return { x: X + u * rc - v * rs, y: Y + u * rs + v * rc, d }; };
   const hop = Math.abs(Math.sin(p.phase)) * 1.6 * p.stride, parts = [], part = (d, f) => parts.push([d, f]);
   const cutter = L.top === STRIPES, skin = R(L.skin), top = R(L.top), low = R(L.low), shoe = R(L.shoe), glove = R(L.glove), hair = R(L.hair);
-  for (const s of [-1, 1]) { // legs
+  if (p.feet) for (const s of [-1, 1]) { // legs in a martial arts pose
+    const F = p.feet[s], hip = at3(s * 3.4, 12, 0), r = 2.5 * S, bent = p.knee && s < 0, J = joint(hip, at3(F[0], F[1] >= 12 ? F[1] + drop : F[1], F[2]), LEG * S, at3(s * 5, bent ? 24 : 9, bent ? 22 : 16)), foot = J.end, knee = J.mid, l = Math.hypot(foot.x - knee.x, foot.y - knee.y) || 1, flat = F[1] < 6, toe = { x: foot.x + (flat ? sn * 1.8 : (foot.x - knee.x) / l * 1.5), y: foot.y + (flat ? cs * .9 : (foot.y - knee.y) / l * 1.5) };
+    ends['f' + s] = toe; ends['k' + s] = knee; part(F[1] > 9 ? 4 : hip.d - 3, () => { A.limb(hip.x, hip.y, knee.x, knee.y, r + 1, ink); A.limb(knee.x, knee.y, foot.x, foot.y, r + 1, ink); A.oval(toe.x, toe.y + .5, 3.9 * S, 3 * S, ink); A.limb(knee.x, knee.y, foot.x, foot.y, r - .4, skin); A.limb(hip.x, hip.y, knee.x, knee.y, r + .2, low); A.oval(toe.x, toe.y + .5, 2.9 * S, 2 * S, shoe); });
+  }
+  else for (const s of [-1, 1]) { // legs
     const a = Math.sin(p.phase + (s > 0 ? 0 : Math.PI)), up = Math.max(0, Math.cos(p.phase + (s > 0 ? 0 : Math.PI))) * 4 * p.stride, hip = at3(s * 3.6 * wide, 12 + hop, 0), foot = at3(s * (3.9 + (1 - p.stride)) * wide, 2 + up, a * 6 * p.stride + (1 - p.stride) * -s * 2), knee = { x: (hip.x + foot.x) / 2 + sn * 1.2, y: (hip.y + foot.y) / 2 }, toe = { x: foot.x + sn * 1.6, y: foot.y + cs * .9 }, r = 2.5 * S * (wide > 1 ? 1.2 : 1);
     part(Math.min(hip.d, foot.d) - 3, () => { A.limb(hip.x, hip.y, knee.x, knee.y, r + 1, ink); A.limb(knee.x, knee.y, foot.x, foot.y, r + 1, ink); A.oval(toe.x, toe.y + .5, 3.7 * S, 2.8 * S, ink); A.limb(knee.x, knee.y, foot.x, foot.y, r - (L.hero ? .4 : 0), L.hero ? skin : low); A.limb(hip.x, hip.y, knee.x, knee.y, r + .2, low); A.oval(toe.x, toe.y + .5, 2.8 * S, 1.9 * S, shoe); });
   }
   part(0, () => { // body
     const w = (Math.abs(cs) * 6.6 + Math.abs(sn) * 4.9) * wide * S, a = at3(0, 24 + hop, 0), b = at3(0, 12 + hop, 0); if (Math.abs(rs) > .3) { A.limb(a.x, a.y, b.x, b.y, w * .9 + 1, ink); A.limb(a.x, a.y, b.x, b.y, w * .9, top); return; }
     const y0 = Math.round(a.y), y1 = Math.round(b.y), n = Math.max(1, y1 - y0);
-    for (let y = y0 - 1; y <= y1 + 3; y++) { const k = clamp((y - y0) / n, 0, 1), mid = lerp(a.x, b.x, k), q = Math.round(w * (1 - .12 * k) - (y < y0 + 1 ? 2 : 0)), x0 = Math.round(mid - q), x1 = Math.round(mid + q); for (let x = x0 - 1; x <= x1; x++) { const edge = x < x0 || x === x1 || y < y0 || y === y1 + 3, belt = y > y1 - 1, c = belt ? low : cutter && ((y - y0) >> 1) % 2 ? R('#4a4258') : top; A.dot(x, y, edge ? ink : x > mid + q * .45 ? c[2] : y < y0 + 2 || x < x0 + 2 ? c[0] : c[1]); } if (y === y1) for (let x = x0; x < x1; x++) A.dot(x, y, R(L.hero ? '#c9343f' : L.boxing ? '#efe2c4' : '#6d7387')[1]); }
+    for (let y = y0 - 1; y <= y1 + 3; y++) { const k = clamp((y - y0) / n, 0, 1), mid = lerp(a.x, b.x, k), q = Math.round(w * (1 - .12 * k) - (y < y0 + 1 ? 2 : 0)), x0 = Math.round(mid - q), x1 = Math.round(mid + q); for (let x = x0 - 1; x <= x1; x++) { const edge = x < x0 || x === x1 || y < y0 || y === y1 + 3, belt = y > y1 - 1, c = belt ? low : cutter && ((y - y0) >> 1) % 2 ? R('#4a4258') : top; A.dot(x, y, edge ? ink : x > mid + q * .45 ? c[2] : y < y0 + 2 || x < x0 + 2 ? c[0] : c[1]); } if (y === y1) for (let x = x0; x < x1; x++) A.dot(x, y, R(L.hero ? '#c9343f' : '#6d7387')[1]); }
     const m = Math.round(a.x), yy = y0 + 4;
     if (L.hero && cs < -.3) { const o = m - 1 + Math.round(sn * 3), c = R('#fff1cf')[0]; A.rect(o - 1, yy, 4, 1, c); A.dots([[o + 2, yy + 1], [o + 1, yy + 2], [o + 1, yy + 3], [o, yy + 4], [o, yy + 5]], c); }
-    if (!L.hero && !L.boxing && cs > .2) { A.rect(m + 1, yy + 1, 5, 3, R('#efe2c4')[0]); A.dots([[m + 2, yy + 2], [m + 4, yy + 2]], ink); if (p.torn) A.dots([[m - 4, yy + 4], [m - 3, yy + 5], [m - 4, yy + 5], [m - 3, yy + 6]], skin[1]); }
-    if (L.boxing && !L.hero && cs > .2) for (let y = y0 + 1; y < y1; y++) A.dot(m, y, R('#efe2c4')[1]);
+    if (!L.hero && cs > .2) { A.rect(m + 1, yy + 1, 5, 3, R('#efe2c4')[0]); A.dots([[m + 2, yy + 2], [m + 4, yy + 2]], ink); if (p.torn) A.dots([[m - 4, yy + 4], [m - 3, yy + 5], [m - 4, yy + 5], [m - 3, yy + 6]], skin[1]); }
   });
-  const H0 = at3(0, L.face ? 35 : 32 + hop, 1.5), tilt = Math.round((p.tilt || 0) * 7); // head
+  const H0 = at3(0, 32 + hop, 1.5), tilt = Math.round((p.tilt || 0) * 7); // head
   part(cs > 0 ? 5 : L.hero ? 3 : 2, () => {
-    const x = Math.round(H0.x) + tilt, y = Math.round(H0.y); if (L.face) { A.stamp(L.face, x - 13, y - 17); return; }
+    const x = Math.round(H0.x) + tilt, y = Math.round(H0.y);
     const rx = (L.kind === 'brute' ? 9.5 : 9) * S, ry = 8.2 * S; A.oval(x, y, rx + 1, ry + 1, ink); A.oval(x, y, rx, ry, skin); const on = (a, up, f) => { const q = p.yaw + a; if (Math.cos(q) > -.12) f(Math.round(x + Math.sin(q) * rx * .8), Math.round(y + Math.cos(q) * 1.6 - up * S), Math.cos(q)); };
     if (L.hero) {
       for (let j = -Math.ceil(ry); j <= ry; j++) for (let i = -Math.ceil(rx); i <= rx; i++) if ((i / (rx + .3)) ** 2 + (j / (ry + .3)) ** 2 <= 1) { const front = i / rx * sn + (.4 + j / ry * .6) * cs; if (j < -3.5 || (front < .3 && j < 7)) A.dot(x + i, y + j, i + j < -8 ? hair[0] : i > rx * .5 ? hair[2] : (i * 5 + j * 3 & 7) === 0 ? hair[0] : hair[1]); }
@@ -615,45 +666,71 @@ function drawFighter(A, L, p) {
     }
   });
   for (const s of [-1, 1]) { // arms
-    const F = p.fists[s], sh = at3(s * 7 * wide, 22 + hop, 0); let h = at3(F[0] * (wide > 1 ? 1.15 : 1), F[1] + hop, F[2]); const to = p.to?.[s]; if (to) h = { x: lerp(h.x, to.x, to.k) + (to.bx || 0), y: lerp(h.y, to.y, to.k) + (to.by || 0), d: lerp(h.d, to.d, to.k) };
-    const out = Math.hypot(h.x - sh.x, h.y - sh.y), bend = Math.max(0, 7 - out * .35), side = at3(s * 12 * wide, 17 + hop, F[2] * .3), el = { x: lerp((sh.x + h.x) / 2, side.x, bend / 10), y: lerp((sh.y + h.y) / 2, side.y, bend / 10) }, r = 2.1 * S * (wide > 1 ? 1.25 : 1), big = (L.boxing ? 4.3 : 3.3) * S * (p.grow?.[s] || 1) * (wide > 1 ? 1.1 : 1), sleeve = L.hero ? skin : top, fore = L.boxing && !L.hero ? top : skin;
-    part((h.d + sh.d) / 2 + (cs > 0 ? 6 : 0) + (to ? to.d > 0 ? 8 : -2 : 0), () => { A.limb(sh.x, sh.y, el.x, el.y, r + 1, ink); A.limb(el.x, el.y, h.x, h.y, r + 1, ink); A.limb(sh.x, sh.y, el.x, el.y, r, cutter && !L.boxing ? R('#4a4258') : sleeve); A.limb(el.x, el.y, h.x, h.y, r - .2, fore); const cu = L.boxing ? '#fff1cf' : '#8b93a8'; A.limb(lerp(el.x, h.x, .55), lerp(el.y, h.y, .55), lerp(el.x, h.x, .62), lerp(el.y, h.y, .62), r + .3, R(cu)[1]); A.oval(h.x, h.y, big + 1, big + 1, ink); A.oval(h.x, h.y, big, big, glove); if (L.boxing) A.dots([[Math.round(h.x - big * .45), Math.round(h.y - big * .5)], [Math.round(h.x - big * .45) + 1, Math.round(h.y - big * .5)]], R('#ffffff')[0]); else if (h.d > -2) A.dots([[Math.round(h.x) - 1, Math.round(h.y)], [Math.round(h.x) + 1, Math.round(h.y)]], skin[3]); });
+    const F = p.fists[s], from = [s * 7 * wide, 22 + hop, 0], bone = ARM * (wide > 1 ? 1.15 : 1), J3 = joint3(from, [F[0] * (wide > 1 ? 1.15 : 1), F[1] + hop, F[2]], bone, [s * 15 * wide, 6, -3]), sh = at3(...from), to = p.to?.[s]; let h = at3(...J3.end), el = at3(...J3.mid);
+    if (to) { const J = joint(sh, { x: lerp(h.x, to.x, to.k) + (to.bx || 0), y: lerp(h.y, to.y, to.k) + (to.by || 0), d: lerp(h.d, to.d, to.k) }, bone * S, el); h = J.end; el = J.mid; }
+    const r = 2.1 * S * (wide > 1 ? 1.25 : 1), big = (L.hero ? 4.3 : 3.3) * S * (p.grow?.[s] || 1) * (wide > 1 ? 1.1 : 1); ends['h' + s] = h;
+    part((h.d + sh.d) / 2 + (cs > 0 ? 6 : 0) + (to ? to.d > 0 ? 8 : -2 : 0), () => {
+      A.limb(sh.x, sh.y, el.x, el.y, r + 1, ink); A.limb(el.x, el.y, h.x, h.y, r + 1, ink); A.limb(sh.x, sh.y, el.x, el.y, r, L.hero ? skin : cutter ? R('#4a4258') : top); A.limb(el.x, el.y, h.x, h.y, r - .2, skin);
+      A.limb(lerp(el.x, h.x, .5), lerp(el.y, h.y, .5), lerp(el.x, h.x, .58), lerp(el.y, h.y, .58), r + .3, R(L.hero ? '#fff1cf' : '#8b93a8')[1]);
+      if (p.blade?.s === s) { const { x, y } = p.blade, a = h.x + x * 4, b = h.y + y * 4, n = 21, steel = R('#cfe6f4'), gold = R('#ffc93c'); // the sword, held in the glove
+        A.limb(a, b, h.x + x * n, h.y + y * n, 2.6, ink); A.limb(a, b, h.x + x * (n - 1), h.y + y * (n - 1), 1.3, steel[1]); A.limb(a - y * .9, b + x * .9, h.x + x * (n - 3) - y * .9, h.y + y * (n - 3) + x * .9, .4, steel[0]); A.limb(a + y, b - x, h.x + x * (n - 3) + y, h.y + y * (n - 3) - x, .4, steel[2]);
+        A.limb(h.x + x * 5 - y * 4.5, h.y + y * 5 + x * 4.5, h.x + x * 5 + y * 4.5, h.y + y * 5 - x * 4.5, 1.9, ink); A.limb(h.x + x * 5 - y * 4, h.y + y * 5 + x * 4, h.x + x * 5 + y * 4, h.y + y * 5 - x * 4, .8, gold[1]); A.limb(h.x - x * 4, h.y - y * 4, h.x - x * 6, h.y - y * 6, 1.8, ink); A.limb(h.x - x * 5, h.y - y * 5, h.x - x * 5.5, h.y - y * 5.5, .8, gold[0]); }
+      A.oval(h.x, h.y, big + 1, big + 1, ink); A.oval(h.x, h.y, big, big, glove); if (L.hero) A.dots([[Math.round(h.x - big * .45), Math.round(h.y - big * .5)], [Math.round(h.x - big * .45) + 1, Math.round(h.y - big * .5)]], R('#ffffff')[0]); else if (h.d > -2) A.dots([[Math.round(h.x) - 1, Math.round(h.y)], [Math.round(h.x) + 1, Math.round(h.y)]], skin[3]); });
   }
-  parts.sort((a, b) => a[0] - b[0]).forEach(q => q[1]());
+  parts.sort((a, b) => a[0] - b[0]).forEach(q => q[1]()); return ends;
 }
 const ease = (o, s, v, k) => { const f = o.fists[s]; for (let i = 0; i < 3; i++) f[i] = lerp(f[i], v[i], k); };
 const newPose = () => ({ phase: 0, stride: 0, fists: { '-1': [-8, 26, 7], 1: [8, 26, 7] }, grow: { '-1': 1, 1: 1 }, px: null });
 function poseFoe(z, dt, t) {
-  const o = z.pose ??= newPose(), up = z.windup > 0 ? clamp(1 - z.windup / z.windupMax, 0, 1) : 0, gone = z.dying > 0 ? 1 - z.dying / .75 : 0, k = 1 - Math.exp(-dt * 14), jab = z.jab && z.jab.t >= 0 ? clamp(z.jab.t / JAB, 0, 1) ** 1.8 : 0;
+  const o = z.pose ??= newPose(), up = z.windup > 0 ? clamp(1 - z.windup / z.windupMax, 0, 1) : 0, gone = z.dying > 0 && !z.smoke ? 1 - z.dying / .75 : 0, k = 1 - Math.exp(-dt * 14), jab = z.jab && z.jab.t >= 0 ? clamp(z.jab.t / JAB, 0, 1) ** 1.8 : 0;
   const speed = dt && o.px !== null ? Math.hypot(z.x - o.px, z.z - o.pz) / dt : 0; o.px = z.x; o.pz = z.z; o.stride = lerp(o.stride, z.dying > 0 ? 0 : clamp(speed / 1.4, 0, 1), k); o.phase += dt * (3 + speed * 3.4);
   const bob = Math.sin(t * 5 + z.phase); let to = null;
   for (const s of [-1, 1]) {
-    o.grow[s] = lerp(o.grow[s], 1 + (s === z.side ? up * .4 + jab * .5 : 0), k);
-    if (z.dying > 0) ease(o, s, [s * 15, 27, -3], k); else if (z.guard > 0) ease(o, s, [s * 4, 31, 9], k); else if (up && s === z.side) ease(o, s, [s * lerp(10, 14, up), lerp(26, 40, up), lerp(4, -4, up)], k);
-    else if (z.d > 3 && !hasFaces()) ease(o, s, [s * 6, 24 + bob * s * 1.5, 13], k); else ease(o, s, [s * 7, 25 + bob * s * .7, 8], k);
+    o.grow[s] = lerp(o.grow[s], 1 + (s === z.side ? up * .25 + jab * .2 : 0), k);
+    if (z.dying > 0 && !z.smoke) ease(o, s, [s * 15, 27, -3], k); else if (z.guard > 0) ease(o, s, [s * 4, 31, 9], k); else if (up && s === z.side) ease(o, s, [s * lerp(10, 14, up), lerp(26, 40, up), lerp(4, -4, up)], k);
+    else if (z.d > 3) ease(o, s, [s * 6, 24 + bob * s * 1.5, 13], k); else ease(o, s, [s * 7, 25 + bob * s * .7, 8], k);
   }
-  if (jab) { const h = toArt(hero.x, 1.35, hero.z); to = { [z.side]: { x: h.x, y: h.y, d: (hero.z - z.z) * PZ, k: jab * .92 } }; }
-  return () => drawFighter(view.art, lookOf(z), { x: z.x, z: z.z, lift: z.lift, yaw: z.yaw, size: KINDS[z.kind].size * (z.rise > 0 ? 1 - clamp(z.rise, 0, 1) ** 2 : 1) * (gone > .75 ? 1 - (gone - .75) / .3 : 1), phase: o.phase, stride: o.stride, lean: z.dying > 0 ? 0 : up * -.12 + (jab ? .22 : 0) - z.reel * .7, roll: z.dying > 0 ? z.fall * Math.min(1.5, gone * 2.6) : z.reel > 0 ? z.fall * z.reel * .5 : 0, tilt: z.tilt + bob * .05, fists: o.fists, grow: o.grow, to, flash: z.flash > 0 ? 1 : 0, red: up > .5 && Math.sin(t * 22) > 0 ? .25 : 0, mouth: up > 0 || jab, torn: z.phase % 2 > 1 });
+  // arms have a fixed length, so it steps in with the punch and back again
+  o.step = jab ? clamp(z.d - .95, 0, 1) * jab : lerp(o.step || 0, 0, 1 - Math.exp(-dt * 9)); z.dx = (hero.x - z.x) / (z.d || 1) * o.step; z.dz = (hero.z - z.z) / (z.d || 1) * o.step;
+  if (jab) { const h = toArt(hero.x, 1.35, hero.z); to = { [z.side]: { x: h.x, y: h.y, d: (hero.z - z.z) * PZ, k: jab } }; }
+  return () => (z.smoke && z.dying < .62) || drawFighter(view.art, lookOf(z), { x: z.x + z.dx + (z.smoke ? Math.sin(t * 60 + z.phase) * .03 : 0), z: z.z + z.dz, lift: z.lift, yaw: z.yaw, size: KINDS[z.kind].size * (z.rise > 0 ? 1 - clamp(z.rise, 0, 1) ** 2 : 1) * (gone > .75 ? 1 - (gone - .75) / .3 : 1), phase: o.phase, stride: o.stride, lean: gone ? 0 : up * -.12 + (jab ? .22 : 0) - z.reel * .7, roll: gone ? z.fall * Math.min(1.5, gone * 2.6) : z.reel > 0 ? z.fall * z.reel * .5 : 0, tilt: z.tilt + bob * .05, fists: o.fists, grow: o.grow, to, flash: z.flash > 0 || (z.smoke && z.dying < .8) ? 1 : 0, red: up > .5 && Math.sin(t * 22) > 0 ? .25 : 0, mouth: up > 0 || jab, torn: z.phase % 2 > 1 });
 }
 const hero = { x: 0, z: 2.4, yaw: Math.PI, face: Math.PI, goal: null }, me = newPose();
 let trail = [];
 function poseYou(dt, t) {
   const o = me, k = 1 - Math.exp(-dt * 16); hero.yaw = turn(hero.yaw, hero.face, 1 - Math.exp(-dt * 13));
   const speed = dt && o.px !== null ? Math.hypot(hero.x - o.px, hero.z - o.pz) / dt : 0; o.px = hero.x; o.pz = hero.z; o.stride = lerp(o.stride, clamp(speed / 2.4, 0, 1), k); o.phase += dt * (2 + Math.min(speed, 5) * 3.4);
-  const hurt = game?.hurt > 0 ? game.hurt : 0, bob = Math.sin(t * 6), to = {}; let far = 0;
+  const hurt = game?.hurt > 0 ? game.hurt : 0, bob = Math.sin(t * 6), to = {}, G = game, hot = []; let far = 0, blade = null, slash = null;
   for (const [name, s] of [['left', 1], ['right', -1]]) {
     const q = gloves[name], e = Math.sin((q.go > .72 ? (1 - q.go) / .28 : q.go / .72) * Math.PI / 2), live = input === 'cam' && track.glove[name] && performance.now() - track.bodyAt < 400 ? track.glove[name] : null;
     let v = [s * 9, 27 + bob * s * .7, 7]; if (live) v = [lerp(v[0], clamp(-live.x * 11, -14, 14), .5), lerp(v[1], clamp(25 + live.y * 11, 12, 42), .6), 7]; v = v.map((n, i) => lerp(n, [-s * 4, 31 + s, 11][i], cover)); ease(o, s, v, k);
-    o.grow[s] = lerp(o.grow[s], 1 + (q.go > 0 ? .35 : 0), k);
-    if (q.go > 0 && q.at) { // out fast, back slower, with a curve that shows the kind of punch
+    o.grow[s] = lerp(o.grow[s], 1 + (q.go > 0 ? .15 : 0), k);
+    const holds = G?.sword === name;
+    if (holds) { // the sword rests upright and swings around the body
+      const a = hero.yaw, rest = { x: Math.cos(a) * s * .3 + Math.sin(a) * .25, y: -1 }; let dir = rest;
+      if (q.go > 0 && q.sword) {
+        const u = 1 - q.go, f = clamp(u / .55, 0, 1), sweep = q.kind === 'hook' ? 1.9 : q.kind === 'uppercut' ? .5 : .12, way = a + s * sweep * (1 - 2 * (1 - (1 - f) ** 2)), back = clamp((u - .6) / .4, 0, 1), c = toArt(hero.x, 1.05, hero.z), rise = q.kind === 'uppercut' ? lerp(9, -20, f) : 0;
+        const x = Math.sin(way), y = Math.cos(way) * .71 + rise * .045; dir = { x: lerp(x, rest.x, back), y: lerp(y, rest.y, back) }; far = Math.max(far, 1 - back);
+        to[s] = { x: c.x + x * 17, y: c.y + y * 17 + rise * .3, d: Math.cos(way) * 10, k: Math.min(1, u * 12) * (1 - back) };
+        if (u < .8) slash = { kind: q.kind, from: a + s * sweep, now: way, f, u, s };
+      }
+      const l = Math.hypot(dir.x, dir.y) || 1; blade = { s, x: dir.x / l, y: dir.y / l };
+    } else if (q.go > 0 && q.at) { // out fast, back slower, with a curve that shows the kind of punch
       const p = toArt(q.at.x, q.at.y * .82, q.at.z), bow = Math.sin(e * Math.PI) * 13, a = hero.yaw; to[s] = { x: p.x, y: p.y, d: (q.at.z - hero.z) * PZ, k: e, bx: q.kind === 'hook' ? Math.cos(a) * s * bow : 0, by: q.kind === 'hook' ? -Math.sin(a) * s * bow * .7 : q.kind === 'uppercut' ? bow : 0 }; far = Math.max(far, e);
-      if (q.go > .3) { const b = toArt(hero.x, 1.1, hero.z); trail.push({ x: lerp(b.x, p.x, e) + to[s].bx + view.x, y: lerp(b.y, p.y, e) + to[s].by + view.y, s, t: .16, kind: q.kind }); }
+      if (q.go > .3) hot.push([s, q.kind]);
     }
   }
   return bare => {
     const guard = () => { if (cover > .1) { const p = toArt(hero.x, .95, hero.z), c = pack('#ffd977'), n = 40; for (let i = 0; i < n; i++) { const a = hero.yaw + (i / n - .5) * 2.1, x = Math.round(p.x + Math.sin(a) * 19), y = Math.round(p.y + Math.cos(a) * 13); for (let j = -13; j < 13; j++) if (((x + j + (t * 20 | 0)) % 3 === 0 || Math.abs(j) > 11) && Math.random() < cover) view.art.veil(x, y + j, c, Math.abs(j) > 11 ? .9 : .5); } } };
     if (!bare && Math.cos(hero.yaw) < 0) guard();
-    drawFighter(view.art, YOU, { x: hero.x, z: hero.z, yaw: hero.yaw, size: 1.04, phase: o.phase, stride: o.stride, lean: .05 + far * .14 - hurt * .8, tilt: 0, fists: o.fists, grow: o.grow, to, flash: hurt > .26 ? 1 : 0, red: hurt });
+    const ends = drawFighter(view.art, YOU, { x: hero.x, z: hero.z, yaw: hero.yaw, size: 1.04, phase: o.phase, stride: o.stride, lean: .05 + far * .14 - hurt * .8, tilt: 0, fists: o.fists, grow: o.grow, to, blade, flash: hurt > .26 || G?.drawn > .42 ? 1 : 0, red: hurt });
+    if (!bare) for (const [s, kind] of hot) trail.push({ x: ends['h' + s].x + view.x, y: ends['h' + s].y + view.y, s, t: .16, kind }); // the fist leaves a trail
+    if (!bare && G?.drawn > .1 && blade) { const h = ends['h' + blade.s], k = (.5 - G.drawn) / .4; starOn(view.art, h.x + blade.x * 21 * k, h.y + blade.y * 21 * k, 5); }
+    if (!bare && slash) { // a bright crescent behind the blade
+      const c = toArt(hero.x, 1, hero.z), A = view.art, white = pack('#f2fdff'), blue = pack('#7fd4ff'), up = slash.kind === 'uppercut', fade = 1 - clamp((slash.u - .45) / .35, 0, 1);
+      if (slash.kind === 'straight') { const x = Math.sin(slash.now), y = Math.cos(slash.now) * .71; for (let r = 16; r < 44; r++) for (let v = -1; v <= 1; v++) A.veil(Math.round(c.x + x * r - y * v), Math.round(c.y + y * r + x * v), v ? blue : white, fade * r / 44); }
+      else { const span = slash.now - slash.from, size = up ? 34 : 41; if (Math.abs(span) > .05) for (let y = -30; y <= 30; y++) for (let x = -42; x <= 42; x++) { const r = Math.hypot(x, y / .71); if (r > size || r < size - 12) continue; const k = turn(0, Math.atan2(x, y / .71) - slash.now + span / 2, 1) / span + .5; if (k < 0 || k > 1 || r < size - 12 * k * fade) continue; A.veil(Math.round(c.x) + x, Math.round(c.y) + y - (up ? Math.round(slash.f * 14 * k) : 0), r > size - 2.2 ? white : blue, r > size - 2.2 ? .9 * fade : .5 * k * fade); } }
+    }
     if (!bare && Math.cos(hero.yaw) >= 0) guard();
   };
 }
@@ -768,6 +845,7 @@ const drops = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.rand
 function drawWorld(dt, t) {
   const G = game, A = view.art, list = G ? G.zombies : state === 'title' ? poster : [];
   if (!G) { hero.x = state === 'title' ? .1 : 0; hero.z = state === 'title' ? .5 : 1; hero.face = Math.PI - .15; hero.goal = null; }
+  if (G?.ult) { drawUlt(A, t); view.ctx.putImageData(view.img, 0, 0); return; }
   aimCamera(dt, state === 'title'); const { w, h } = A, floor = room.floor, ox = view.x + room.ox, oy = view.y + room.oy;
   A.px.fill(room.dark); for (let y = Math.max(0, -oy); y < h && y + oy < floor.h; y++) { const a = Math.max(0, -ox), b = Math.min(w, floor.w - ox); if (b > a) A.px.set(floor.px.subarray((y + oy) * floor.w + a + ox, (y + oy) * floor.w + b + ox), y * w + a); }
   // the gate slides up into the wall
@@ -776,10 +854,11 @@ function drawWorld(dt, t) {
   for (const f of room.flames) things.push([f.z + .01, () => drawFlame(A, f, t)]);
   // shadows and rings lie on the floor, below everything
   const you = poseYou(dt, t), all = [...list.map(z => [z, poseFoe(z, dt, t)])];
-  for (const z of [...list, hero]) { const q = toArt(z.x, 0, z.z), s = z === hero ? 1 : KINDS[z.kind].size * (z.rise > 0 ? 1 - clamp(z.rise, 0, 1) : 1); A.shade(q.x + 2, q.y + 1, 10.5 * s, 4.2 * s); }
+  for (const z of [...list, hero]) { if (z.smoke && z.dying < .62) continue; const q = toArt(z.x + (z.dx || 0), 0, z.z + (z.dz || 0)), s = z === hero ? 1 : KINDS[z.kind].size * (z.rise > 0 ? 1 - clamp(z.rise, 0, 1) : 1); A.shade(q.x + 2, q.y + 1, 10.5 * s, 4.2 * s); }
   if (G) for (const z of list) if (!z.dying && z.rise <= .2) { const q = toArt(z.x, 0, z.z), s = KINDS[z.kind].size, up = z.windup > 0 ? clamp(1 - z.windup / z.windupMax, 0, 1) : 0; if (up) A.shade(q.x, q.y, 14 * s * up, 9 * s * up, .55, pack('#ff4238')); if (inReach(z) || z.windup > 0 || z.jab) A.ring(q.x, q.y, 14 * s, 9 * s, pack(z.windup > 0 || z.jab ? '#ff4238' : z.open > 0 ? '#8dffb0' : '#ffd977'), z.windup > 0 || z.jab ? 0 : 1 + t * 2 % 2); }
-  things.push([hero.z, you]); for (const [z, f] of all) things.push([z.z + (z.jab ? .3 : 0), f]);
-  if (G) for (const b of G.bones) things.push([b.z, () => { const s = toArt(b.x, 0, b.z), q = toArt(b.x, b.y * .8, b.z); A.shade(s.x, s.y, 5, 2); A.oval(q.x, q.y, 5, 5, ink); A.oval(q.x, q.y, 4, 4, ramp(hasFaces() ? '#ffb347' : '#6b7690')); const a = t * 9; for (let i = 0; i < 3; i++) A.rect(q.x + Math.cos(a) * (6 + i * 3), q.y + Math.sin(a) * (6 + i * 3), 2, 2, pack(i % 2 ? '#8b93a8' : '#4a5068')); }]);
+  things.push([hero.z, you]); for (const [z, f] of all) things.push([z.z + z.dz + (z.jab ? .1 : 0), f]);
+  if (G) { for (const p of G.puffs) { p.t += dt; p.x += p.vx * dt * (1 - p.t / p.life); p.y += p.vy * dt; things.push([p.z + .2, () => drawPuff(A, p)]); } G.puffs = G.puffs.filter(p => p.t < p.life); }
+  if (G) for (const b of G.bones) things.push([b.z, () => { const s = toArt(b.x, 0, b.z), q = toArt(b.x, b.y * .8, b.z); A.shade(s.x, s.y, 5, 2); A.oval(q.x, q.y, 5, 5, ink); A.oval(q.x, q.y, 4, 4, ramp('#6b7690')); const a = t * 9; for (let i = 0; i < 3; i++) A.rect(q.x + Math.cos(a) * (6 + i * 3), q.y + Math.sin(a) * (6 + i * 3), 2, 2, pack(i % 2 ? '#8b93a8' : '#4a5068')); }]);
   const b = G?.bottle; if (b) things.push([b.wz, () => { const s = toArt(b.wx, 0, b.wz), q = toArt(b.wx, b.wy, b.wz); A.ring(s.x, s.y, 10 + Math.sin(t * 5) * 1.5, 6, pack('#8fe0dc')); A.shade(s.x, s.y, 5, 2); A.stamp(BOTTLE, q.x - 5, q.y - 9); if (b.wy > .8) A.stamp(CHUTE, q.x - 14, q.y - 34); }]);
   things.sort((p, q) => p[0] - q[0]).forEach(q => q[1]());
   if (all.some(([z]) => z.z > hero.z && z.z - hero.z < 2.2 && Math.abs(z.x - hero.x) < 1.1)) { // someone stands in front of you: your outline stays visible
@@ -791,28 +870,100 @@ function drawWorld(dt, t) {
   // hits, trails and bars
   for (const s of [-1, 1]) { const l = trail.filter(p => p.s === s); for (let i = 1; i < l.length; i++) { const p = l[i - 1], q = l[i]; if (Math.hypot(p.x - q.x, p.y - q.y) > 50) continue; const n = Math.ceil(Math.hypot(p.x - q.x, p.y - q.y)), r = q.t / .16 * 3; for (let j = 0; j <= n; j++) for (let v = -r; v <= r; v++) A.veil(Math.round(lerp(p.x, q.x, j / n || 0) - view.x), Math.round(lerp(p.y, q.y, j / n || 0) + v - view.y), pack(q.kind === 'straight' ? '#fff1cf' : '#ffd977'), .55); } }
   for (const p of trail) p.t -= dt; trail = trail.filter(p => p.t > 0);
-  if (G && state !== 'over') for (const z of G.zombies) if (!z.dying && z.hp < z.max && z.rise <= 0) { const q = toArt(z.x, z.lift, z.z), y = q.y - (L => L ? 58 : 50)(hasFaces()) * KINDS[z.kind].size, n = Math.round(9 + z.max); A.rect(q.x - n / 2 - 1, y - 1, n + 2, 4, ink); A.rect(q.x - n / 2, y, n, 2, pack('#5a2a3c')); A.rect(q.x - n / 2, y, Math.max(0, n * z.hp / z.max), 2, pack('#ff5a5a')); }
+  if (G && state !== 'over') for (const z of G.zombies) if (!z.dying && z.hp < z.max && z.rise <= 0) { const q = toArt(z.x, z.lift, z.z), y = q.y - 50 * KINDS[z.kind].size, n = Math.round(9 + z.max); A.rect(q.x - n / 2 - 1, y - 1, n + 2, 4, ink); A.rect(q.x - n / 2, y, n, 2, pack('#5a2a3c')); A.rect(q.x - n / 2, y, Math.max(0, n * z.hp / z.max), 2, pack('#ff5a5a')); }
   const u = view.scale;
-  for (const s of stars) { s.t -= dt; const x = Math.round(s.x / u), y = Math.round(s.y / u), r = Math.round(s.r / u * (1.3 - s.t * 2)); for (const [r1, c] of [[r + 1, INK], [r, '#ffb347'], [Math.round(r * .62), '#fff6cf']]) for (let i = -r1; i <= r1; i++) for (let j = -r1; j <= r1; j++) { const a = Math.abs(i), q = Math.abs(j); if (a + q <= r1 * .75 || (a < 2 && q <= r1) || (q < 2 && a <= r1) || (Math.abs(a - q) < 2 && a < r1 * .7)) A.dot(x + i, y + j, pack(c)); } }
+  for (const s of stars) { s.t -= dt; starOn(A, s.x / u, s.y / u, s.r / u * (1.3 - s.t * 2)); }
   stars = stars.filter(s => s.t > 0);
   for (const q of bits) if (!q.text) { const s = Math.max(1, Math.round(q.r / u * 1.4)); A.rect(q.x / u, q.y / u, s, s, pack(q.col)); }
   if (G?.hurt > 0) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const e = Math.min(x, y, w - 1 - x, h - 1 - y); if (e < G.hurt * 48 && BAYER[(y & 3) * 4 + (x & 3)] / 16 > e / (G.hurt * 48 + .01)) A.veil(x, y, pack('#e0303c'), .75); }
   if (G?.travel > 0) { const k = clamp(1 - Math.abs(G.travel - .45) / .4, 0, 1); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (((x >> 2 & 3) + (y >> 2 & 3)) / 7 < k * 1.2 - .1) A.px[y * w + x] = ink; } // blocky fade between rooms
   view.ctx.putImageData(view.img, 0, 0);
 }
+// ---------- the ultimate: a martial arts show, alone on the screen ----------
+// Each line: when it starts, its name, and the pose it snaps into. Hands and feet are [side, up, forward], measured from the feet.
+// L and R are the left and right hand, l and r the left and right foot; reach makes that limb the one that hits.
+const Q = Math.PI / 2, GUARD_L = [3, 27, 13], GUARD_R = [-3, 26, 9];
+const MOVES = [
+  [0, '', { yaw: 0, x: -6, L: [2, 21, 11], R: [-2, 21, 11], l: [3, 1, 0], r: [-3, 1, 0], lean: .3 }],
+  [.5, '', { yaw: Q, x: -8, L: GUARD_L, R: GUARD_R, l: [3, 1, 6], r: [-3, 1, -5], drop: 1 }],
+  [.8, 'Jab', { yaw: Q, x: -5, L: [1, 27, 24], R: GUARD_R, l: [3, 1, 7], r: [-3, 1, -5], lean: .08, hit: 'L' }],
+  [1.1, 'Cross', { yaw: Q + .3, x: -2, L: GUARD_L, R: [0, 27, 24], l: [3, 1, 6], r: [-3, 1, -6], lean: .16, hit: 'R' }],
+  [1.42, 'Low kick', { yaw: Q, x: 0, L: [6, 25, 4], R: [-6, 22, -6], l: [2, 1, 0], r: [0, 7, 13], lean: -.22, hit: 'r' }],
+  [1.78, 'Roundhouse', { yaw: Q, x: 2, L: [5, 24, 8], R: [-6, 18, -9], l: [2, 1, -1], r: [0, 24, 13], lean: -.42, hit: 'r' }],
+  [2.2, 'Spinning kick', { yaw: Q + 4 * Q, x: 5, up: 5, L: [6, 25, 5], R: [-6, 24, -6], l: [2, 3, -5], r: [0, 18, 15], lean: -.34, hit: 'r' }],
+  [2.68, 'Flying knee', { yaw: Q + 4 * Q, x: 9, up: 11, L: [4, 18, 6], R: [-4, 33, 10], l: [2, 0, -8], r: [0, 11, 7], lean: .16, knee: 1, hit: 'k' }],
+  [3.1, 'Uppercut', { yaw: Q + 4 * Q, x: 10, up: 12, L: [4, 20, 6], R: [0, 44, 7], l: [2, 1, 3], r: [-2, 3, -4], lean: -.05, hit: 'R' }],
+  [3.5, '', { yaw: Q + 3.4 * Q, x: 6, drop: 5, L: [8, 21, -4], R: [-3, 8, 9], l: [5, 1, 6], r: [-5, 1, -7], lean: .34, hit: 'R', ground: 1 }],
+  [4.05, 'Finish!', { yaw: 4 * Q, x: 0, L: [8, 42, 3], R: [-8, 42, 3], l: [6, 1, 0], r: [-6, 1, 0], hit: 'both' }],
+], SHOW = 4.95;
+const flip = { art: null, ghosts: [] };
+function startUlt() {
+  const G = game; if (state !== 'play' || !G || G.ult || G.travel || countdown > 0 || G.wave < ULT_LEVEL || G.power < FULL_POWER) return;
+  Object.assign(G, { power: 0, ult: { t: 0, n: 0, hitAt: -9, spin: 0 }, combo: 0, wasBlock: false, hurt: 0, slow: 0 }); G.ults++; hero.goal = null; mouse.block = false; for (const o of Object.values(gloves)) o.go = 0;
+  flip.ghosts = []; bits = []; stars = []; trail = []; document.body.classList.add('ult'); call('', 0); $('hint').hidden = true; sfx.charge(); buzz([40, 40, 120]); hud(); tools();
+}
+function stepUlt(dt) {
+  const G = game, u = G.ult; u.t += dt; G.callT -= dt;
+  while (u.n + 1 < MOVES.length && u.t >= MOVES[u.n + 1][0]) { u.n++; const [, name, p] = MOVES[u.n]; call(name, 9, false, true); u.landed = false; if (p.hit) sfx.whoosh(); }
+  const p = MOVES[u.n][2]; if (p.hit && !u.landed && u.t > MOVES[u.n][0] + .13) { u.landed = true; u.hitAt = u.t; p.ground || p.hit === 'both' ? sfx.boom() : /[rk]/.test(p.hit) ? sfx.heavy() : sfx.hit(); buzz(20); }
+  if (u.t < SHOW) return;
+  // back in the room: everyone goes up in smoke, one after the other
+  G.ult = null; document.body.classList.remove('ult'); let n = 0, sum = 0;
+  for (const z of G.zombies.filter(z => !z.dying).sort((a, b) => a.d - b.d)) { Object.assign(z, { smoke: true, dying: .85 + n * .13, rise: 0, windup: 0, jab: null, guard: 0, reel: 0 }); n++; sum += KINDS[z.kind].points; }
+  G.kills += n; G.score += sum * 2; G.bones = []; G.attack = 1.5; G.next = Math.max(G.next, 1.6); G.idle = 0; shake = calm ? 0 : 14;
+  call(n ? n + (n > 1 ? ' zombies' : ' zombie') + ' vanished! +' + sum * 2 : 'Nobody left standing', 1.8, false, true); hud(); tools();
+}
+function drawUlt(A, t) {
+  const u = game.ult, w = Math.ceil(A.w / 2), h = Math.ceil(A.h / 2), fresh = !flip.art || flip.art.w !== w || flip.art.h !== h; if (fresh) { flip.art = new Art(w, h); flip.who = new Art(w, h); flip.ghosts = []; }
+  const B = flip.art, M = flip.who, cx = w >> 1, floor = Math.round(h * .5 + 20), hit = clamp(1 - (u.t - u.hitAt) / .13, 0, 1), last = u.n === MOVES.length - 1;
+  // backdrop: a spot of light in the dark, with speed lines rushing past
+  const deep = ['#120d22', '#1d1438', '#2c1b52', '#43276f', '#613684'].map(pack), warm = [deep[0], deep[1], '#5a1f4a', '#a3344f', '#f0713c'].map(c => typeof c === 'number' ? c : pack(c)), tones = last ? warm : deep;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (x - cx) / Math.max(46, w * .42), dy = (y - floor + 18) / (h * .5), v = 4.3 - Math.hypot(dx, dy) * 3.6 + (last && !calm ? Math.sin(Math.atan2(dy, dx) * 12 + t * 5) * .7 : 0) + (BAYER[(y & 3) * 4 + (x & 3)] / 16 - .5) * .7; B.px[y * w + x] = tones[clamp(Math.round(v), 0, 4)]; }
+  if (!last && !calm) for (let i = 0; i < 26; i++) { const y = i * 37 % h, l = 10 + i * 13 % 26, x = w + 30 - (t * (150 + i * 23 % 130) + i * 61) % (w + 70); for (let j = 0; j < l; j++) B.veil(x + j, y, pack(i % 5 ? '#8a6ad0' : '#ffd977'), .5); }
+  for (let y = -7; y <= 7; y++) for (let x = -44; x <= 44; x++) if ((x / 44) ** 2 + (y / 7) ** 2 <= 1) B.veil(cx + x, floor + 1 + y, pack(last ? '#ffd977' : '#b490ff'), (x / 32) ** 2 + (y / 5) ** 2 <= 1 ? .34 : .16);
+  // the pose: snaps from one move into the next
+  const [t0, , to] = MOVES[u.n], from = u.n ? MOVES[u.n - 1][2] : to, k = clamp((u.t - t0) / (to.yaw - from.yaw > 5 ? .26 : .15), 0, 1), e = 1 - (1 - k) ** 3, at = (n, d = 0) => lerp(from[n] ?? d, to[n] ?? d, e), pt = n => to[n].map((v, i) => lerp(from[n][i], v, e));
+  const breathe = Math.sin(t * 7) * .5, x = clamp(at('x'), -w / 2 + 24, w / 2 - 24), up = at('up'), yaw = at('yaw');
+  const old = [view.x, view.y]; view.x = -cx; view.y = -floor; M.px.fill(0);
+  M.shade(cx + x + 1, floor + 1, 12 - up * .2, 4 - up * .08, 1); const hands = drawFighter(M, YOU, { x: x / PX, z: 0, lift: up / PY, yaw, size: 1.04, phase: t * 5, stride: 0, lean: at('lean'), tilt: 0, light: [1.12, 1.05, 1.1], flash: 0, drop: at('drop') - breathe * .4, fists: { 1: pt('L'), '-1': pt('R') }, feet: { 1: pt('l'), '-1': pt('r') }, knee: to.knee, grow: { 1: 1, '-1': 1 } });
+  [view.x, view.y] = old;
+  if (u.t - (flip.at ?? -1) > .035 || u.t < flip.at) { flip.at = u.t; flip.ghosts.push(M.px.slice()); if (flip.ghosts.length > 5) flip.ghosts.shift(); }
+  if (k < 1 || u.t - t0 < .28) flip.ghosts.slice(0, -1).forEach((q, n) => { const c = pack(['#3f6fe0', '#7a52e0', '#c044c0', '#ff5a7a'][n]); for (let i = 0; i < q.length; i++) if (q[i] && q[i] !== ink) B.px[i] = blend(B.px[i], c, .22 + n * .1); });
+  // the blow: a burst where the limb ends
+  if (hit > 0 && to.hit) { const key = { L: hands.h1, R: hands['h-1'], r: hands['f-1'], k: hands['k-1'] }, list = to.hit === 'both' ? [hands.h1, hands['h-1']] : [key[to.hit]]; for (const q of list) starOn(B, q.x + (to.hit === 'both' ? 0 : to.ground ? 1 : 6), q.y - (n1(u.n) ? 5 : 0), 5 + hit * 6);
+    if (to.ground) for (let i = -30; i <= 30; i++) { const r = (1 - hit) * 40; if (Math.abs(Math.abs(i) - r * .7) < 3) B.rect(cx + x + i, floor + 2 - (i * i % 5), 2, 2, pack('#ffd977')); } }
+  for (let i = 0; i < M.px.length; i++) if (M.px[i]) B.px[i] = M.px[i];
+  if (last) for (let i = 0; i < 22; i++) { const q = (t * .9 + i * .37) % 1, a = i * 2.4; B.rect(cx + Math.cos(a) * (10 + i % 7 * 3), floor - q * 52, 1, 2 + i % 2, pack(q < .5 ? '#fff6cf' : '#ffb347')); }
+  const jolt = hit > 0 && !calm ? Math.round((Math.random() - .5) * hit * 5) : 0;
+  for (let y = 0; y < A.h; y++) { const row = clamp((y >> 1) + jolt, 0, h - 1) * w; for (let x = 0; x < A.w; x++) A.px[y * A.w + x] = B.px[row + (x >> 1)]; }
+  const cut = Math.max(1 - u.t / .22, (u.t - SHOW + .2) / .2); if (cut > 0) for (let y = 0; y < A.h; y++) for (let x = 0; x < A.w; x++) if (((x >> 3 & 3) * 3 + (y >> 3 & 3) * 5) % 8 / 8 < cut) A.px[y * A.w + x] = pack(calm ? '#2c1b52' : '#fff6cf');
+}
+const n1 = n => MOVES[n][1] === 'Uppercut';
+// ---------- smoke ----------
+function puffs(z) {
+  const s = KINDS[z.kind].size; for (let i = 0; i < 15; i++) { const a = i * 2.4; game.puffs.push({ x: z.x + Math.cos(a) * .32 * s, z: z.z + Math.sin(a) * .16 + .05, y: (i / 14) * 1.75 * s, vx: Math.cos(a) * rand(.3, .9), vy: rand(.25, .9), r: rand(5, 9) * s, t: -i % 4 * .03, life: rand(.7, 1.25) }); }
+}
+function drawPuff(A, p) {
+  if (p.t < 0) return; const k = p.t / p.life, q = toArt(p.x, p.y, p.z), r = p.r * (.45 + Math.min(1, k * 3) * .55 + k * .35), R = PUFF; const cx = Math.round(q.x), cy = Math.round(q.y), n = Math.ceil(r);
+  for (let y = -n; y <= n; y++) for (let x = -n; x <= n; x++) { const d = (x * x + y * y) / (r * r); if (d > 1 || BAYER[((cy + y) & 3) * 4 + ((cx + x) & 3)] / 16 < (k - .35) * 1.7 - (1 - d) * .25) continue; const t = (x * .5 + y * .85) / r; A.dot(cx + x, cy + y, d > .82 && k < .5 ? R[3] : t < -.35 ? R[0] : t < .35 ? R[1] : R[2]); }
+}
+const PUFF = ['#f4eefc', '#cfc3e4', '#9a8cba', '#5d4f80'].map(pack);
 // ---------- game ----------
 let state = 'title', input = 'mouse', before = 'play', game = null, bits = [], shake = 0, stars = [], cover = 0, countdown = 0, overAt = 0, overPunches = 0;
 const mouse = { x: .5, y: .5, block: false, side: 'left' }, keys = new Set();
-const MAXHP = 7, REACH = 2.6, NEAR = 1.3, JAB = .26; // metres and seconds
+const SWORD_LEVEL = 2, ULT_LEVEL = 3, FULL_POWER = 24;
+const MAXHP = 7, REACH = 2.6, SWORD_REACH = 3.1, NEAR = 1.3, JAB = .26; // metres and seconds
 const HIT = { straight: { dmg: 1, push: 1.2, pts: 10 }, hook: { dmg: 2, push: 2.2, pts: 20 }, uppercut: { dmg: 3, push: 2.6, pts: 30 } };
+const CUT = { straight: { dmg: 2, push: .8, pts: 15 }, hook: { dmg: 3, push: 1.6, pts: 25 }, uppercut: { dmg: 4, push: 2, pts: 35 } }; // the same moves with the sword
 // The two fists: how far through a punch they are (go: 1 to 0) and what they are aimed at.
 const gloves = { left: { go: 0 }, right: { go: 0 } };
 
 function newGame() {
   if (room.n !== 0) buildRoom(0);
-  game = { hp: 5, score: 0, wave: 0, queue: [], zombies: [], bones: [], next: 0, turn: Math.floor(rand(0, SLOTS)), rest: 1.2, exit: null, travel: 0, bottle: null, bottleIn: 0, thrown: 0, landed: 0, dodged: 0, combo: 0, comboT: 0, best: 0, kinds: { straight: 0, hook: 0, uppercut: 0 }, kills: 0, blocks: 0, wasBlock: false, blockFor: 0, call: '', callT: 0, attack: 0, idle: 0, slow: 0, t: 0 };
+  game = { hp: 5, score: 0, wave: 0, queue: [], zombies: [], bones: [], next: 0, turn: Math.floor(rand(0, 3)), rest: 1.2, exit: null, travel: 0, bottle: null, bottleIn: 0, thrown: 0, landed: 0, dodged: 0, combo: 0, comboT: 0, best: 0, kinds: { straight: 0, hook: 0, uppercut: 0 }, kills: 0, blocks: 0, wasBlock: false, blockFor: 0, call: '', callT: 0, attack: 0, idle: 0, slow: 0, t: 0, sword: '', drawn: 0, power: 0, ult: null, ults: 0, puffs: [] };
+  Object.assign(POINT, { side: '', looks: 0, closed: 0, armed: true });
   Object.assign(hero, { x: 0, z: 3.7, face: Math.PI, yaw: Math.PI, goal: { x: 0, z: 1 }, since: 0 });
-  bits = []; stars = []; trail = []; show('play'); hud();
+  bits = []; stars = []; trail = []; show('play'); hud(); tools();
 }
 // How hard the enemies fight. n is the level.
 const FIGHT = {
@@ -822,14 +973,21 @@ const FIGHT = {
   guard: n => n < 2 ? 0 : Math.min(.6, .12 * n), // chance of covering up when it comes close or gets hit
   flight: n => Math.max(1.1, 1.7 - n * .08),
 };
-const LEVELS = { 1: 'They rush in and punch, sometimes twice. Cross your arms when a fist goes up', 2: 'New: they cover up. Hooks and uppercuts break a guard', 3: 'New: three punches in a row. Keep blocking until all are done', 5: 'New: four punches in a row', 6: 'They are tougher now', 7: 'Full speed' };
+const byCam = () => input === 'cam' && models?.hand;
+const LEVELS = {
+  1: () => 'They rush in and punch, sometimes twice. ' + (input === 'cam' ? 'Cross your arms when a fist goes up' : 'Block when a fist goes up'),
+  2: () => (byCam() ? 'Raise your index finger beside your head to draw it. Do it again for fists' : TOUCH || input === 'cam' ? 'Tap Sword to switch' : 'Press E to switch between sword and fists'),
+  3: () => 'Land hits to fill the power bar. Fists fill it faster than the sword',
+  4: () => 'They punch three times in a row now. Keep blocking until all are done', 5: () => 'New: four punches in a row', 6: () => 'They are tougher now', 7: () => 'Full speed',
+};
 function nextWave() {
   const n = ++game.wave, list = [];
   for (let i = 0; i < 3 + n * 2; i++) { const r = Math.random(); list.push(n >= 4 && r < .14 ? 'brute' : n >= 2 && r < .32 ? 'thrower' : n >= 3 && r < .58 ? 'runner' : 'walker'); }
   if (n === 2) list[1] = 'thrower';
   if (n === 3) list[list.length - 1] = 'brute';
-  game.queue = list; game.next = 0; game.bottleIn = rand(5, 11); game.news = LEVELS[n] || (n > 8 ? 'Faster again. How long can you last?' : ''); game.newsT = 5; call('Level ' + n, 1.6); sfx.wave(); hud();
+  game.queue = list; game.next = 0; game.bottleIn = rand(5, 11); game.news = LEVELS[n]?.() || (n > 8 ? 'Faster again. How long can you last?' : ''); game.newsT = n === SWORD_LEVEL || n === ULT_LEVEL ? 8 : 5; call('Level ' + n, 1.6); sfx.wave(); hud(); tools(); announce(n);
 }
+function announce(n) { game.unlock = n === SWORD_LEVEL ? { t: 1.7, text: 'Sword unlocked!' } : n === ULT_LEVEL ? { t: 1.7, text: 'Ultimate unlocked!' } : null; }
 function call(text, secs, alarm, now) {
   if (!alarm && !now && game.alarm && game.callT > 0) return; // nothing covers up a warning
   game.alarm = alarm; game.call = text; game.callT = secs; $('call').textContent = text; $('call').className = 'big' + (alarm ? ' alarm' : '');
@@ -838,12 +996,12 @@ function call(text, secs, alarm, now) {
 const DOORS = [[0, -4.6], [-.8, -4.5], [.8, -4.5], [-5.6, -2.6], [-5.6, .2], [-5.6, 2.2], [5.6, -2.6], [5.6, -.4], [5.6, 2]];
 function spawn(kind) {
   const K = KINDS[kind], from = DOORS.map(([x, z]) => ({ x, z, far: Math.hypot(x - hero.x, z - hero.z) })).filter(q => q.z < hero.z + 1.2).map(q => ({ ...q, rank: Math.abs(q.far - 4.8) + rand(0, 2.6) })).sort((a, b) => a.rank - b.rank)[0];
-  const z = { kind, face: game.turn++, hp: K.hp + (game.wave >= 6 ? 2 : game.wave >= 3 ? 1 : 0), x: from.x + rand(-.3, .3), z: from.z + rand(-.3, .3), d: 9, lift: 0, yaw: 0, angle: 0, phase: rand(0, 6), shirt: K.shirts[Math.floor(rand(0, K.shirts.length))], side: 1, left: 0, jab: null, guard: 0, cracks: 0, tilt: rand(-.16, .16), speed: K.speed * rand(.9, 1.1) * (1.6 + game.wave * .08), rise: 1, windup: 0, windupMax: 1, wait: rand(0, .3), throws: 2, push: 0, reel: 0, open: 0, flash: 0, dying: 0, fall: 1 };
+  const z = { kind, skin: game.turn++, hp: K.hp + (game.wave >= 6 ? 2 : game.wave >= 3 ? 1 : 0), x: from.x + rand(-.3, .3), z: from.z + rand(-.3, .3), d: 9, lift: 0, yaw: 0, angle: 0, phase: rand(0, 6), shirt: K.shirts[Math.floor(rand(0, K.shirts.length))], side: 1, left: 0, jab: null, guard: 0, cracks: 0, tilt: rand(-.16, .16), speed: K.speed * rand(.9, 1.1) * (1.6 + game.wave * .08), rise: 1, windup: 0, windupMax: 1, wait: rand(0, .3), throws: 2, push: 0, reel: 0, open: 0, flash: 0, dying: 0, fall: 1 };
   z.max = z.hp; z.d = Math.hypot(z.x - hero.x, z.z - hero.z); z.yaw = Math.atan2(hero.x - z.x, hero.z - z.z);
   // each one picks its own place around the player: in front or to the sides, never behind, where nobody could see it
   const taken = game.zombies.filter(o => !o.dying).map(o => o.angle), now = Math.atan2(z.x - hero.x, hero.z - z.z);
   z.angle = [-1.5, -1, -.5, 0, .5, 1, 1.5].map(a => ({ a, rank: Math.abs(a - now) * .5 - Math.min(1.2, ...taken.map(b => Math.abs(b - a))) * 1.4 })).sort((a, b) => a.rank - b.rank)[0].a;
-  game.zombies.push(z); if (!hasFaces() && Math.random() < .6) sfx.groan();
+  game.zombies.push(z); if (Math.random() < .6) sfx.groan();
 }
 function burst(x, y, n, col, size) { for (let i = 0; i < n; i++) bits.push({ x, y, vx: rand(-1, 1) * size * 9, vy: rand(-1.4, .5) * size * 9, r: rand(.4, 1) * size, life: rand(.3, .7), col }); }
 function pop(x, y, text) { bits.push({ x, y, vx: 0, vy: -50, life: .8, text }); }
@@ -875,87 +1033,6 @@ function moveHero(dt) {
   const near = target || G.zombies.filter(z => !z.dying && z.d < 4).sort((a, b) => urgent(a) - urgent(b))[0];
   hero.face = near ? Math.atan2(near.x - hero.x, near.z - hero.z) : vx || vz ? Math.atan2(vx, vz) : Math.PI;
 }
-// ---------- your own faces ----------
-// Up to four pictures become the faces of the opponents. They are kept in this browser only.
-const SLOTS = 4, FACE_W = 320, FACE_H = 400;
-const faces = []; // { img: canvas with the cropped face, src: the picture it was cut from, box }
-const hasFaces = () => faces.length > 0;
-function canvasOf(w, h) { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; }
-function cutFace(f) { // box: middle and width of the oval, in pixels of the source picture
-  const c = f.img = canvasOf(FACE_W, FACE_H), k = c.getContext('2d'), w = f.box.w, h = w * FACE_H / FACE_W;
-  k.fillStyle = '#fff1cf'; k.fillRect(0, 0, FACE_W, FACE_H); k.imageSmoothingQuality = 'high';
-  k.drawImage(f.src, (w / 2 - f.box.x) * FACE_W / w, (h / 2 - f.box.y) * FACE_H / h, f.src.width * FACE_W / w, f.src.height * FACE_H / h);
-}
-function fitBox(src, box) { // keep the oval filled by the picture
-  const most = Math.min(src.width, src.height * FACE_W / FACE_H), w = clamp(box.w, most * .12, most), h = w * FACE_H / FACE_W;
-  return { w, x: clamp(box.x, w / 2, src.width - w / 2), y: clamp(box.y, h / 2, src.height - h / 2) };
-}
-const keepFaces = () => store.set('faces', faces.map(f => f.img.toDataURL('image/jpeg', .85)));
-async function loadFaces() {
-  for (const url of (store.get('faces', []) || []).slice(0, SLOTS)) try {
-    const im = new Image(); im.src = url; await im.decode();
-    const src = canvasOf(im.width, im.height); src.getContext('2d').drawImage(im, 0, 0);
-    const f = { src, box: fitBox(src, { x: src.width / 2, y: src.height / 2, w: src.width }) }; cutFace(f); faces.push(f);
-  } catch {}
-  drawSlots();
-}
-let finder = null; // finds the face in a picture so that it is cropped by itself; without it the middle is used
-function faceFinder() {
-  return finder ??= (async () => {
-    const s = SOURCES[0], lib = await import(new URL(s.lib, document.baseURI).href), r = await fetch(s.face); if (!r.ok) throw new Error('face finder ' + r.status);
-    const buf = s.face.endsWith('.json') ? Uint8Array.from(atob((await r.json())[0]), q => q.charCodeAt(0)) : new Uint8Array(await r.arrayBuffer());
-    return lib.FaceDetector.createFromOptions({ wasmLoaderPath: new URL(s.js, document.baseURI).href, wasmBinaryPath: new URL(s.wasm, document.baseURI).href }, { baseOptions: { modelAssetBuffer: buf, delegate: 'CPU' }, runningMode: 'IMAGE', minDetectionConfidence: .4 });
-  })().catch(e => { console.warn('Face finder unavailable', e); return null; });
-}
-async function addPictures(files, slot) {
-  const swap = slot < faces.length, list = [...files].slice(0, swap ? 1 : SLOTS - faces.length); let bad = 0, missed = 0; if (!list.length) return;
-  faceSay('Finding the face…');
-  const find = await Promise.race([faceFinder(), new Promise(r => setTimeout(r, 15000, null))]);
-  for (const file of list) try {
-    const im = await createImageBitmap(file), k = Math.min(1, 1000 / Math.max(im.width, im.height)), src = canvasOf(im.width * k, im.height * k);
-    const c = src.getContext('2d'); c.fillStyle = '#fff1cf'; c.fillRect(0, 0, src.width, src.height); c.drawImage(im, 0, 0, src.width, src.height); im.close();
-    let hit = null; try { hit = find?.detect(src).detections.map(d => d.boundingBox).sort((a, b) => b.width - a.width)[0]; } catch (e) { console.warn('Face finder failed, using the middle', e); }
-    if (!hit) missed++;
-    const f = { src, box: fitBox(src, hit ? { x: hit.originX + hit.width / 2, y: hit.originY + hit.height * .42, w: hit.width * 1.4 } : { x: src.width / 2, y: src.height * .45, w: src.width * .7 }) };
-    cutFace(f); if (swap) faces[slot] = f; else if (faces.length < SLOTS) faces.push(f);
-  } catch (e) { console.warn('Picture not readable', e); bad++; }
-  keepFaces(); drawSlots();
-  faceSay(bad ? 'One picture could not be opened. Try a JPG or PNG.' : missed ? 'No face was found in a picture. Select it to place the oval yourself.' : 'Select a face to move, zoom or remove it. Pictures stay in this browser.');
-}
-function faceSay(t) { $('facesay').textContent = t; }
-function drawSlots() {
-  const box = $('slots'); box.textContent = '';
-  for (let i = 0; i < Math.min(SLOTS, faces.length + 1); i++) {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; const f = faces[i];
-    b.setAttribute('aria-label', f ? `Face ${i + 1}: adjust or remove` : 'Add a picture');
-    if (f) { const c = canvasOf(FACE_W / 2, FACE_H / 2); c.getContext('2d').drawImage(f.img, 0, 0, c.width, c.height); b.append(c); b.onclick = () => openCrop(i); }
-    else { b.textContent = '+'; b.onclick = () => pickFor(i); }
-    box.append(b);
-  }
-  $('intro').textContent = `${hasFaces() ? 'Your own opponents run' : 'Zombie inmates have taken over'} the cell block. Let them come close, then throw jabs, hooks and uppercuts. They punch back harder each level, so cross your arms in an X to block.`;
-  $('faceask').textContent = hasFaces() ? 'Your opponents' : 'Or fight faces you choose';
-}
-let slotFor = 0, crop = null;
-function pickFor(i) { slotFor = i; $('pick').multiple = i >= faces.length; $('pick').value = ''; $('pick').click(); }
-function openCrop(i) { const f = faces[i], most = Math.min(f.src.width, f.src.height * FACE_W / FACE_H); crop = { i, f, most, was: { ...f.box } }; $('zoom').value = most / f.box.w; paintCrop(); $('crop').showModal(); }
-function paintCrop() {
-  const el = $('cropview'), c = el.getContext('2d'), { f } = crop, s = 260 / f.box.w, x = el.width / 2, y = el.height / 2;
-  c.fillStyle = '#1b1428'; c.fillRect(0, 0, el.width, el.height); const put = () => c.drawImage(f.src, x - f.box.x * s, y - f.box.y * s, f.src.width * s, f.src.height * s);
-  c.globalAlpha = .35; put(); c.globalAlpha = 1; c.save(); c.beginPath(); c.ellipse(x, y, 130, 162, 0, 0, 7); c.clip(); put(); c.restore();
-  c.lineWidth = 5; c.strokeStyle = '#ffd27a'; c.beginPath(); c.ellipse(x, y, 130, 162, 0, 0, 7); c.stroke();
-}
-function moveCrop(dx, dy) { const { f } = crop; f.box = fitBox(f.src, { ...f.box, x: f.box.x - dx * f.box.w / 260, y: f.box.y - dy * f.box.w / 260 }); paintCrop(); }
-function closeCrop(save) { if (!crop) return; const { f, was } = crop; if (save) { cutFace(f); keepFaces(); drawSlots(); } else f.box = was; crop = null; $('crop').close(); }
-$('pick').onchange = e => addPictures(e.target.files, slotFor);
-$('zoom').oninput = e => { const { f, most } = crop; f.box = fitBox(f.src, { ...f.box, w: most / +e.target.value }); paintCrop(); };
-$('cropview').onpointerdown = e => e.target.setPointerCapture(e.pointerId);
-$('cropview').onpointermove = e => { if (e.buttons && crop) { const k = e.target.width / e.target.getBoundingClientRect().width; moveCrop(e.movementX * k, e.movementY * k); } };
-$('cropview').onkeydown = e => { const d = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[e.key]; if (d) { e.preventDefault(); moveCrop(...d); } };
-$('cropdone').onclick = () => closeCrop(true);
-$('cropnew').onclick = () => { const i = crop.i; closeCrop(false); pickFor(i); };
-$('cropgone').onclick = () => { const i = crop.i; closeCrop(false); faces.splice(i, 1); keepFaces(); drawSlots(); faceSay('Your pictures stay in this browser and are never sent anywhere.'); };
-$('crop').addEventListener('cancel', e => { e.preventDefault(); closeCrop(false); });
-
 // ---------- the water bottle: one comes down by parachute each level ----------
 const BOTTLE_SECS = 13;
 function updateBottle(G, dt) {
@@ -970,45 +1047,64 @@ function drinkBottle() { // the one place that turns a bottle into a life
   burst(b.x, b.y, 22, '#8fe0dc', H * .009); sfx.drink(); hud();
 }
 // ---------- throwing punches ----------
-const inReach = z => !z.dying && z.rise <= .2 && z.d < REACH;
+const inReach = z => !z.dying && z.rise <= .2 && z.d < REACH, armed = side => !!game?.sword && (input === 'mouse' || game.sword === side);
 function throwPunch({ side, kind }) {
-  audio(); const glove = gloves[side], way = side === 'left' ? -1 : 1;
-  const front = { x: hero.x + Math.sin(hero.face) * 1.3, y: 1.5, z: hero.z + Math.cos(hero.face) * 1.3 }, swing = (at, foe) => Object.assign(glove, { go: 1, kind, at, foe });
+  audio(); if (game?.ult || track.raised) return;
+  const sword = state === 'play' && armed(side); if (sword) side = game.sword; // one hand holds the sword, the other one still punches
+  const glove = gloves[side], way = side === 'left' ? -1 : 1;
+  const front = { x: hero.x + Math.sin(hero.face) * 1.3, y: 1.5, z: hero.z + Math.cos(hero.face) * 1.3 }, swing = (at, foe) => Object.assign(glove, { go: 1, kind, at, foe, sword });
   if (state === 'setup') { swing(front); sfx.whoosh(); punchLearned(side, kind); return; }
   if (state === 'over') { if (input === 'cam' && performance.now() - overAt > 1800) { swing(front); sfx.hit(); overPunches++; overLine(); if (overPunches >= 3) again(); } return; }
   if (state !== 'play' || countdown > 0 || game.wasBlock) return;
-  const G = game, aim = input === 'mouse' ? mouse.x * W : toScreen(hero.x, 1, hero.z).x + way * W * .08; G.thrown++; G.idle = 0;
+  const G = game, aim = input === 'mouse' ? mouse.x * W : toScreen(hero.x, 1, hero.z).x + way * W * .08, far = sword ? SWORD_REACH : REACH; G.thrown++; G.idle = 0;
   // Anything close enough counts. The fist only decides which one, so nobody has to aim while moving fast.
-  const bone = G.bones.filter(b => b.t > .3).sort((a, b) => b.t - a.t)[0];
-  const rank = z => z.d + Math.abs(place(z).x - aim) / W * (input === 'mouse' ? 5 : 2) - (z.windup > 0 ? .3 : 0);
-  const near = G.zombies.filter(inReach).sort((a, b) => rank(a) - rank(b))[0], bottle = G.bottle && G.bottle.wy < 1.9 && G.bottle.d < REACH && (!near || G.bottle.d < near.d);
-  if (bone) {
-    swing({ x: bone.x, y: bone.y, z: bone.z }); bone.gone = true; landed(); G.score += 75; burst(bone.sx, bone.sy, 14, '#fff1cf', 7); pop(bone.sx, bone.sy, 'Smashed +75'); sfx.block(); return hud();
-  }
+  const bone = G.bones.filter(b => b.t > .4 && !b.hitBy).sort((a, b) => b.t - a.t)[0];
+  const rank = z => z.d + Math.abs(place(z).x - aim) / W * (input === 'mouse' ? 5 : 2) - (z.windup > 0 ? .3 : 0), close = z => !z.dying && z.rise <= .2 && z.d < far;
+  const near = G.zombies.filter(close).sort((a, b) => rank(a) - rank(b))[0], bottle = G.bottle && G.bottle.wy < 1.9 && G.bottle.d < REACH && (!near || G.bottle.d < near.d);
+  if (bone) { bone.hitBy = { side, kind, sword }; swing({ x: bone.x, y: 1.4, z: bone.z }); sfx.whoosh(); return; } // smashed as soon as it is within an arm's length
   if (bottle) { swing({ x: G.bottle.wx, y: G.bottle.wy, z: G.bottle.wz }); lunge(G.bottle.wx, G.bottle.wz, .8); landed(); return drinkBottle(); }
-  if (!near) { swing(front); sfx.whoosh(); return; }
-  const z = near, K = HIT[kind], p = place(z), low = kind === 'uppercut' ? .78 : .84, x = p.x, y = p.y - p.h * low, times = 1 + Math.min(4, Math.floor(G.combo / 5));
-  swing({ x: z.x, y: (kind === 'uppercut' ? 1.5 : 1.62) * KINDS[z.kind].size, z: z.z }, z); lunge(z.x, z.z, 1.05);
-  if (z.guard > 0 && kind === 'straight' && ++z.cracks < 3) { // covered up: straight punches bounce off, the third one gets through
+  if (sword) sfx.slash();
+  if (!near) { swing(front); if (!sword) sfx.whoosh(); return; }
+  swing({ x: near.x, y: (kind === 'uppercut' ? 1.5 : 1.62) * KINDS[near.kind].size, z: near.z }, near); lunge(near.x, near.z, sword ? 1.35 : .95);
+  hitFoe(near, side, kind, sword);
+  if (sword && kind === 'hook') for (const z of G.zombies) if (z !== near && close(z) && Math.abs(turn(0, Math.atan2(z.x - hero.x, z.z - hero.z) - hero.face, 1)) < 1.7) hitFoe(z, side, kind, true); // a wide slash hits everyone in front
+  hud();
+}
+function hitFoe(z, side, kind, sword) {
+  const G = game, way = side === 'left' ? -1 : 1, K = (sword ? CUT : HIT)[kind], p = place(z), low = kind === 'uppercut' ? .78 : .84, x = p.x, y = p.y - p.h * low, times = 1 + Math.min(4, Math.floor(G.combo / 5));
+  if (z.guard > 0 && kind === 'straight' && !sword && ++z.cracks < 3) { // covered up: straight punches bounce off, the third one gets through
     G.comboT = 2.6; z.reel = .1; sfx.block(); stars.push({ x, y, t: .1, r: H * .05 }); pop(x, y - 24, 'Guarded'); return;
   }
   if (z.guard > 0) { pop(x, y - 60, 'Guard broken'); z.guard = 0; z.cracks = 0; z.wait = 1; }
-  landed(kind);
+  landed(kind); charge(sword ? 1 : kind === 'straight' ? 2 : 3);
   if (z.open > 0) pop(x, y - 60, 'Double damage');
   z.hp -= K.dmg * (z.open > 0 ? 2 : 1); z.flash = .09; z.reel = .35; z.fall = kind === 'uppercut' ? (Math.random() > .5 ? 1 : -1) : -way; z.push = K.push * (z.kind === 'brute' ? .45 : 1);
-  shake = Math.max(shake, calm ? 0 : 4 + K.dmg * 4); stars.push({ x, y, t: .16, r: H * (.06 + K.dmg * .025) }); burst(x, y, 5 + K.dmg * 5, hasFaces() ? '#ffd27a' : '#d9343a', p.h * .012 + 2);
+  shake = Math.max(shake, calm ? 0 : 4 + K.dmg * 4); stars.push({ x, y, t: .16, r: H * (sword ? .06 : .05 + K.dmg * .02) }); burst(x, y, 5 + K.dmg * 5, sword ? '#d8f4ff' : '#d9343a', p.h * .012 + 2);
   if (kind === 'straight') sfx.hit(); else sfx.heavy();
   const pts = K.pts * times;
   if (z.hp <= 0) {
-    const all = pts + KINDS[z.kind].points; if (z.windup > 0 || z.jab) { G.attack = Math.min(1, FIGHT.gap(G.wave)); call('Countered!', .7, false, true); } z.jab = null; z.guard = 0; z.dying = .75; z.launch = kind === 'uppercut'; z.thrown = kind === 'straight' ? 3 : 5.5; z.windup = 0; G.kills++; G.score += all; pop(x, y - 24, (kind === 'straight' ? 'Down' : kind === 'hook' ? 'Hooked' : 'Launched') + ' +' + all);
+    const all = pts + KINDS[z.kind].points; if (z.windup > 0 || z.jab) { G.attack = Math.min(1, FIGHT.gap(G.wave)); call('Countered!', .7, false, true); } z.jab = null; z.guard = 0; z.dying = .75; z.launch = kind === 'uppercut'; z.thrown = kind === 'straight' ? 3 : 5.5; z.windup = 0; G.kills++; G.score += all; pop(x, y - 24, (sword ? 'Sliced' : kind === 'straight' ? 'Down' : kind === 'hook' ? 'Hooked' : 'Launched') + ' +' + all);
     if (kind !== 'straight') G.slow = calm ? 0 : .12;
   } else {
-    G.score += pts; pop(x, y - 24, (kind === 'straight' ? '' : kind === 'hook' ? 'Hook ' : 'Uppercut ') + '+' + pts);
+    G.score += pts; pop(x, y - 24, (sword ? 'Cut ' : kind === 'straight' ? '' : kind === 'hook' ? 'Hook ' : 'Uppercut ') + '+' + pts);
     if (z.windup > (G.wave < 2 ? 0 : z.windupMax * .45) && kind !== 'straight') { // from level 2 only while the fist is still going up
       z.windup = 0; z.jab = null; z.wait = rand(1, 2); G.attack = Math.min(1, FIGHT.gap(G.wave)); call('Countered!', .7, false, true); } // big punches break up a swing
     else if (!z.windup && !z.jab && z.kind !== 'thrower' && Math.random() < FIGHT.guard(G.wave) * .6) coverUp(z);
   }
-  hud();
+}
+function smash(b) {
+  const { side, kind, sword } = b.hitBy; b.gone = true; Object.assign(gloves[side], { go: .85, kind, sword, foe: null, at: { x: b.x, y: 1.4, z: b.z } });
+  landed(); charge(2); game.score += 75; burst(b.sx, b.sy, 14, '#fff1cf', 7); stars.push({ x: b.sx, y: b.sy, t: .16, r: H * .08 }); pop(b.sx, b.sy, 'Smashed +75'); sfx.block(); hud();
+}
+// ---------- sword and power ----------
+function switchWeapon(side) { // the same signal draws the sword and puts it away
+  const G = game; if (state !== 'play' || !G || G.wave < SWORD_LEVEL || G.ult) return;
+  G.sword = G.sword ? '' : side || 'right'; G.drawn = .5; G.swaps = (G.swaps || 0) + 1; for (const o of Object.values(gloves)) o.go = 0;
+  call(G.sword ? 'Sword!' : 'Fists!', .9, false, true); G.sword ? sfx.sword() : sfx.ding(); buzz(30); hud(); tools();
+}
+function charge(n) {
+  const G = game; if (G.wave < ULT_LEVEL || G.power >= FULL_POWER) return;
+  G.power = Math.min(FULL_POWER, G.power + n); if (G.power >= FULL_POWER) { G.newsT = 0; call('Power full!', 1.1, false, true); sfx.combo(4); tools(); }
 }
 function lunge(x, z, stop) { // step in with the punch
   const dx = x - hero.x, dz = z - hero.z, l = Math.hypot(dx, dz) || .01, go = Math.min(1.5, l - stop); hero.face = Math.atan2(dx, dz); hero.yaw = turn(hero.yaw, hero.face, .75);
@@ -1029,7 +1125,8 @@ function strike(z) {
   hud();
 }
 function update(dt) {
-  const G = game; G.t += dt; G.idle += dt;
+  const G = game; if (G.ult) return stepUlt(dt); G.t += dt; G.idle += dt;
+  G.drawn = Math.max(0, G.drawn - dt); if (G.unlock && (G.unlock.t -= dt) <= 0) { call(G.unlock.text, 1.8, false, true); sfx.unlock(); G.unlock = null; } if (input === 'cam' && track.raised && G.power >= FULL_POWER && !G.travel) return startUlt();
   const block = input === 'cam' ? track.blocking : mouse.block;
   if (block && !G.wasBlock) { G.blocks++; G.blockFor = 0; }
   G.wasBlock = block; if (block) { G.blockFor += dt; G.idle = 0; }
@@ -1059,6 +1156,7 @@ function update(dt) {
     z.flash -= dt; z.reel = Math.max(0, z.reel - dt); z.open = Math.max(0, z.open - dt);
     const tx = hero.x - z.x, tz = hero.z - z.z; z.d = Math.hypot(tx, tz) || .01; const ux = tx / z.d, uz = tz / z.d; if (z.dying <= 0) z.yaw = turn(z.yaw, Math.atan2(tx, tz), 1 - Math.exp(-dt * 9));
     if (z.push > 0) { z.x -= ux * z.push * dt * 1.8; z.z -= uz * z.push * dt * 1.8; z.push = Math.max(0, z.push - dt * 6); clear(z, .3); }
+    if (z.dying > 0 && z.smoke) { const was = z.dying; z.dying -= dt; if (was > .7 && z.dying <= .7) { puffs(z); sfx.poof(); } if (z.dying <= 0) z.gone = true; continue; } // struck by the ultimate
     if (z.dying > 0) { z.dying -= dt; const k = 1 - z.dying / .75; z.x -= ux * z.thrown * dt * (1 - k); z.z -= uz * z.thrown * dt * (1 - k); z.lift = Math.sin(clamp(k * 1.15, 0, 1) * Math.PI) * (z.launch ? 1.7 : .45); clear(z, .2); if (z.dying <= 0) z.gone = true; continue; }
     if (z.rise > 0) { z.rise -= dt * 1.8; continue; }
     if (z.jab) { // the fist is on its way
@@ -1100,6 +1198,7 @@ function update(dt) {
     const was = b.t; b.t += dt / FIGHT.flight(G.wave);
     if (was < .3 && b.t >= .3) { call('Punch it or block!', 1.2, true); sfx.warn(); }
     b.x = lerp(b.fx, b.tx, b.t); b.z = lerp(b.fz, b.tz, b.t); b.y = lerp(1.9, 1.35, b.t) + Math.sin(b.t * Math.PI) * 1.5; const q = toScreen(b.x, b.y, b.z); b.sx = q.x; b.sy = q.y;
+    if (b.hitBy && Math.hypot(b.x - hero.x, b.z - hero.z) < (b.hitBy.sword ? 1.5 : 1.1)) { smash(b); continue; }
     if (b.t >= 1) { b.gone = true; if (Math.hypot(hero.x - b.tx, hero.z - b.tz) > .95) dodged(b.tx, b.tz); else strike(null); if (state !== 'play') return; }
   }
   G.zombies = G.zombies.filter(z => !z.gone); G.bones = G.bones.filter(b => !b.gone);
@@ -1112,12 +1211,14 @@ function update(dt) {
   } else if (G.t < 6) tip = TOUCH ? 'Tap to punch, swipe sideways for a hook, swipe up for an uppercut' : 'Click to punch, right-click for a hook, hold Space to block';
   else if (G.t < 11) tip = TOUCH ? 'The arrows move you out of the way' : 'W, A, S and D or the arrow keys move you';
   else if (G.bottle) tip = 'Go to the water bottle and punch it for an extra life';
+  if (G.power >= FULL_POWER && !G.exit) tip = 'Power full! ' + (input === 'cam' ? 'Raise both arms over your head' : TOUCH ? 'Tap Ultimate' : 'Press Q');
   if (G.newsT > 0 && !G.exit) { G.newsT -= dt; tip = G.news || tip; }
   $('hint').hidden = !tip; if ($('hint').textContent !== tip) $('hint').textContent = tip;
 }
 function hud() {
   $('hearts').textContent = '♥'.repeat(Math.max(0, game.hp)); $('hearts').style.width = innerWidth > 760 ? game.hp * 36 + 'px' : game.hp * 24 + 'px'; $('hearts').setAttribute('aria-label', game.hp + ' lives left');
   $('score').textContent = game.score.toLocaleString('en'); $('wave').textContent = game.wave ? 'Level ' + game.wave : '';
+  $('power').hidden = game.wave < ULT_LEVEL; $('power').className = game.power >= FULL_POWER ? 'full' : ''; $('fill').style.width = game.power / FULL_POWER * 100 + '%'; $('power').setAttribute('aria-valuenow', Math.round(game.power / FULL_POWER * 100));
   const c = game.combo; $('combo').hidden = c < 2; $('combo').innerHTML = `<b>${c}</b> hits${c >= 5 ? ' &times;' + (1 + Math.min(4, Math.floor(c / 5))) : ''}`;
 }
 function overLine() { $('overtip').textContent = input === 'cam' ? overPunches ? 3 - overPunches + ' more to play again' : 'Throw 3 punches to play again.' : ''; }
@@ -1125,10 +1226,13 @@ function finish() {
   const best = store.get('best', 0), G = game; G.hurt = 0; hud(); call('', 0); $('hint').hidden = true;
   if (G.score > best) store.set('best', G.score);
   $('overhead').textContent = G.score > best ? 'New best score' : 'They got you';
-  $('stats').innerHTML = [['Score', G.score.toLocaleString('en')], ['Best', Math.max(best, G.score).toLocaleString('en')], ['Level', G.wave], [hasFaces() ? 'Knockouts' : 'Zombies', G.kills], ['Punches landed', G.landed + ' of ' + G.thrown], ['Hooks', G.kinds.hook], ['Uppercuts', G.kinds.uppercut], ['Best combo', G.best], ['Blocks', G.blocks], ['Dodges', G.dodged]].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
+  $('stats').innerHTML = [['Score', G.score.toLocaleString('en')], ['Best', Math.max(best, G.score).toLocaleString('en')], ['Level', G.wave], ['Zombies', G.kills], ['Punches landed', G.landed + ' of ' + G.thrown], ['Hooks', G.kinds.hook], ['Uppercuts', G.kinds.uppercut], ['Best combo', G.best], ['Blocks', G.blocks], ['Dodges', G.dodged], ...(G.ults ? [['Ultimates', G.ults]] : [])].map(([k, v]) => `<div><b>${v}</b>${k}</div>`).join('');
   overAt = performance.now(); overPunches = 0; overLine(); show('over');
 }
-
+function tools() { // buttons for playing without a camera, or when the finger can't be followed
+  const G = game, on = state === 'play' && G && !G.ult, hands = !(input === 'cam' && models?.hand);
+  $('sword').hidden = !(on && hands && G.wave >= SWORD_LEVEL); $('sword').textContent = G?.sword ? 'Fists' : 'Sword'; $('ult').hidden = !(on && input === 'mouse' && G.power >= FULL_POWER);
+}
 // ---------- webcam setup: the player teaches the game their own punches ----------
 const STEP = { view: 0, guard: 1, left: 2, right: 3, block: 4 }, FULL = [0, 1, 2, 3, 4], QUICK = [0, 1];
 let setupStep = 0, setupT = 0, setupBlocked = false;
@@ -1201,7 +1305,7 @@ function show(s) {
   $('title').hidden = s !== 'title'; $('setup').hidden = s !== 'setup'; $('panel').hidden = s !== 'pause'; $('over').hidden = s !== 'over';
   $('hud').hidden = !(s === 'play' || s === 'pause' || s === 'over'); $('gear').hidden = !(s === 'play' || s === 'setup');
   $('shield').hidden = !(TOUCH && input === 'mouse' && s === 'play'); stayAwake(input === 'cam' && s !== 'title' && s !== 'pause');
-  $('pad').hidden = !(TOUCH && input === 'mouse' && s === 'play'); keys.clear(); micShow();
+  $('pad').hidden = !(TOUCH && input === 'mouse' && s === 'play'); keys.clear(); micShow(); tools();
   $('cambox').hidden = input !== 'cam' || s === 'title'; $('recal').hidden = input !== 'cam';
 }
 function say(t) { $('msg').textContent = t; $('msg').hidden = !t; }
@@ -1219,7 +1323,7 @@ $('play').onclick = async () => {
     say(e.name === 'NotFoundError' ? 'No webcam was found. Plug one in and try again, or practise without it.' : e.name === 'NotReadableError' ? 'Another app is using the webcam. Close it and try again.' : e.name === 'NotAllowedError' ? 'The camera is blocked here. Open this page in Chrome, Edge or Safari and allow the camera, or practise without it.' : 'The webcam did not start (' + e.name + ').');
     return;
   }
-  voiceStart(); say('Loading body tracking, about 21 MB the first time.'); $('load').hidden = false;
+  voiceStart(); say('Loading body tracking, about 28 MB the first time.'); $('load').hidden = false;
   try { await loadModels(p => { $('load').firstElementChild.style.width = Math.min(100, p * 100) + '%'; if (p > .98) say('Starting the tracker. This can freeze for a few seconds.'); }); }
   catch (e) { console.error(e); closeCamera(); voiceStop(); $('play').disabled = false; $('load').hidden = true; say('The tracking files could not load. Check your connection and try again. Details: ' + String(e?.message || e).slice(0, 140)); return; }
   if (!stream?.active) return;
@@ -1227,6 +1331,7 @@ $('play').onclick = async () => {
 };
 $('mouse').onclick = () => { audio(); if ($('play').disabled) return; say(''); input = 'mouse'; newGame(); };
 $('skip').onclick = () => { if (state === 'setup') advance(); };
+$('sword').onclick = () => switchWeapon('right'); $('ult').onclick = () => startUlt();
 $('gear').onclick = pause; $('resume').onclick = resume; $('recal').onclick = () => startSetup(true); $('relearn').onclick = () => { wantFull = true; $('play').click(); }; $('quit').onclick = $('home').onclick = toTitle;
 $('again').onclick = again;
 $('sound').value = settings.sound; $('sound').oninput = () => { settings.sound = $('sound').value; store.set('settings', settings); };
@@ -1259,6 +1364,7 @@ addEventListener('blur', () => keys.clear());
 addEventListener('keydown', e => {
   const way = KEYS[e.key.toLowerCase()]; if (way && state === 'play' && !e.ctrlKey && !e.metaKey) { keys.add(way); game.moved = true; e.preventDefault(); }
   if (e.key === 'Escape' || e.key === 'p') { state === 'pause' ? resume() : pause(); }
+  if (state === 'play' && !e.repeat && !e.ctrlKey && !e.metaKey && input === 'mouse') { if (e.key.toLowerCase() === 'e') switchWeapon('right'); if (e.key.toLowerCase() === 'q') startUlt(); }
   if (e.key === ' ' && state === 'play' && input === 'mouse') { mouse.block = true; e.preventDefault(); }
 });
 addEventListener('keyup', e => { keys.delete(KEYS[e.key.toLowerCase()]); if (e.key === ' ') mouse.block = false; });
@@ -1266,7 +1372,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { mou
 addEventListener('resize', resize); visualViewport?.addEventListener('resize', resize);
 
 // ---------- drawing ----------
-const poster = [['walker', -1.15, -1.3, .7], ['brute', 1.7, -1.5, -.6], ['runner', .3, -2.9, 0], ['thrower', 3, -3, -.5], ['walker', -2.4, -3.3, .5]].map(([kind, x, z, yaw], i) => ({ kind, face: i, x, z, yaw, d: 2, shirt: KINDS[kind].shirts[i % KINDS[kind].shirts.length], phase: i * 2, tilt: (i % 3 - 1) * .14, side: 1, windup: i === 0 ? .3 : 0, windupMax: 1, reel: 0, flash: 0, dying: 0, rise: 0, guard: 0, open: 0, jab: null }));
+const poster = [['walker', -1.15, -1.3, .7], ['brute', 1.7, -1.5, -.6], ['runner', .3, -2.9, 0], ['thrower', 3, -3, -.5], ['walker', -2.4, -3.3, .5]].map(([kind, x, z, yaw], i) => ({ kind, skin: i, x, z, yaw, d: 2, shirt: KINDS[kind].shirts[i % KINDS[kind].shirts.length], phase: i * 2, tilt: (i % 3 - 1) * .14, side: 1, windup: i === 0 ? .3 : 0, windupMax: 1, reel: 0, flash: 0, dying: 0, rise: 0, guard: 0, open: 0, jab: null }));
 let sinceWorld = 0;
 function render(t, dt) {
   shake = Math.max(0, shake - dt * 50); cover = lerp(cover, (state === 'setup' ? track.blocking : game?.wasBlock) ? 1 : 0, 1 - Math.exp(-dt * 18));
@@ -1293,8 +1399,8 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 resize(); buildRoom(0);
-drawSlots(); loadFaces(); $('relearn').hidden = !savedFists(); show('title'); requestAnimationFrame(loop);
-window.deadPunch = { faces, loadModels, track, teach, voice, hero, walk, buildRoom, view, gloves, throwPunch, settings, get models() { return models; }, get state() { return state; }, get game() { return game; }, get step() { return setupStep; } }; // for testing from the console
+store.drop('faces'); $('relearn').hidden = !savedFists(); show('title'); requestAnimationFrame(loop);
+window.deadPunch = { POINT, startUlt, switchWeapon, loadModels, track, teach, voice, hero, walk, buildRoom, view, gloves, throwPunch, settings, get models() { return models; }, get state() { return state; }, get game() { return game; }, get step() { return setupStep; } }; // for testing from the console
 </script>
 </body>
 </html>
