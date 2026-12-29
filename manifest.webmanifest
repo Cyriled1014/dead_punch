@@ -1,7 +1,7 @@
 {
   "name": "Dead Punch",
   "short_name": "Dead Punch",
-  "description": "Fight zombie inmates with your real fists. Dead Punch follows your punches and blocks through your webcam or phone camera, and you move by voice. Free, no download, no sign-up.",
+  "description": "Fight zombie inmates with your real fists. Dead Punch follows your punches and blocks through your webcam or phone camera, and you walk by leaning. Free, no download, no sign-up.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

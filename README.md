@@ -1,6 +1,6 @@
 # Dead Punch
 
-A free pixel art boxing game that runs in the browser. The webcam or phone camera follows your arms, so you fight by really punching, and you move by saying "straight", "left", "right" or "backward".
+A free pixel art boxing game that runs in the browser. The webcam or phone camera follows your arms, so you fight by really punching, and you lean left, right, forward or backward to walk.
 
 Play: https://cyriled1014.github.io/dead_punch/
 
